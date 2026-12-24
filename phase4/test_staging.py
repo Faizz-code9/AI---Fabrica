@@ -1,0 +1,120 @@
+"""Isolated Phase 4 live-HTTP verification for phase4/staging_server.py (port 8766).
+Spawns uvicorn in a subprocess with a temporary LOCALAPPDATA, runs end-to-end checks
+via requests (no httpx needed), and tears down cleanly. Zero impact on live port 8765.
+"""
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+PORT = 8766
+BASE = f"http://127.0.0.1:{PORT}"
+SAMPLES = {"Denim": "Denim_01", "Satin": "Satin_09", "Velvet": "Velvet_00", "Lace": "Lace_00"}
+
+with tempfile.TemporaryDirectory() as tmp:
+    env = os.environ.copy()
+    env["LOCALAPPDATA"] = tmp
+    proc = subprocess.Popen(
+        [sys.executable, str(ROOT / "phase4/staging_server.py")],
+        cwd=str(ROOT), env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    try:
+        # Wait for /health
+        for _ in range(40):
+            try:
+                r = requests.get(f"{BASE}/health", timeout=2)
+                if r.status_code == 200:
+                    break
+            except Exception:
+                time.sleep(0.5)
+        else:
+            out, err = proc.communicate(timeout=2)
+            raise RuntimeError(f"Staging server failed to start:\n{out.decode()}\n{err.decode()}")
+
+        assert r.headers.get("x-model-version") == "unfreeze_last2_fp32_q10", r.headers
+        assert r.headers.get("x-frame-options") == "DENY"
+        print("PASS health + headers:", r.json())
+
+        s = requests.Session()
+        s.headers["Origin"] = BASE
+
+        # Auth guards
+        assert s.post(f"{BASE}/scan", data=b"123").status_code == 401
+        assert s.get(f"{BASE}/projects").status_code == 401
+        print("PASS auth required on /scan and /projects")
+
+        # Origin CSRF guard
+        assert requests.post(f"{BASE}/register", json={}, headers={"Origin": "https://evil.example"}).status_code == 403
+        print("PASS CSRF origin guard (403)")
+
+        # Register isolated test user
+        r = s.post(f"{BASE}/register", json={"name": "Stage Tester", "email": "stage@example.com", "password": "StrongStagingPassword123"})
+        assert r.status_code == 200, r.text
+        print("PASS register isolated user:", r.json())
+
+        # Catalog check (50 project guides)
+        projs = s.get(f"{BASE}/projects").json()
+        assert len(projs) == 50, len(projs)
+        print("PASS catalog intact: 50 projects")
+
+        # All 4 studio sample swatches
+        for expected, fname in SAMPLES.items():
+            raw = (ROOT / "visual_pilot" / f"{fname}.jpg").read_bytes()
+            r = s.post(f"{BASE}/scan", data=raw, timeout=30)
+            assert r.status_code == 200, r.text
+            d = r.json()
+            print(f"  /sample/{expected:6} -> {d}")
+            assert d["matches"] and d["matches"][0] == expected and not d["warning"], d
+        print("PASS all 4 studio sample swatches recognized at rank 1")
+
+        # Dark Velvet q10 rescue
+        dark_raw = (ROOT / "visual_pilot/Velvet_10.jpg").read_bytes()
+        r = s.post(f"{BASE}/scan", data=dark_raw, timeout=30)
+        assert r.status_code == 200 and r.json()["matches"][0] == "Velvet", r.text
+        print("PASS dark Velvet rescued (q10):", r.json())
+
+        # Real Kaggle phone denim + hard negative rejection
+        for fname, expect in [
+            ("denim_D1_denim30.jpg", "Denim"),
+            ("fleece_D2_fleece117.jpg", None),
+            ("cord_D2_cord211.jpg", None),
+            ("canvas_D2_canvas311.jpg", None),
+        ]:
+            raw = (ROOT / "phone_test/kaggle" / fname).read_bytes()
+            r = s.post(f"{BASE}/scan", data=raw, timeout=30)
+            assert r.status_code == 200, r.text
+            d = r.json()
+            print(f"  kaggle/{fname:26} -> {d}")
+            if expect:
+                assert d["matches"] and d["matches"][0] == expect, d
+            else:
+                assert not d["matches"] and d["warning"], d
+        print("PASS Kaggle phone denim accepted & hard negatives rejected")
+
+        # Corrupt (422) and oversized (413) upload guards
+        assert s.post(f"{BASE}/scan", data=b"not an image").status_code == 422
+        assert s.post(f"{BASE}/scan", data=b"\x00" * (10 * 1024 * 1024 + 10)).status_code == 413
+        print("PASS corrupt (422) and oversized (413) upload guards")
+
+        # Dashboard history (no image storage)
+        dash = s.get(f"{BASE}/dashboard").json()
+        assert dash["count"] == 9, dash["count"]
+        print("PASS dashboard history count:", dash["count"])
+
+        # Logout
+        assert s.post(f"{BASE}/logout").status_code == 200
+        assert s.get(f"{BASE}/dashboard").status_code == 401
+        print("PASS logout revokes session")
+
+        print("\nALL PHASE 4 LIVE-HTTP STAGING CHECKS PASSED.")
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except Exception:
+            proc.kill()

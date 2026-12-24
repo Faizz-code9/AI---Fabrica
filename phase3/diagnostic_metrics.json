@@ -1,0 +1,130 @@
+{
+  "model": "unfreeze_last2_best.pt (fp32, q10, m=0, CPU)",
+  "holdout_49": {
+    "supported_correct": "30/35",
+    "supported_acc": 0.8571,
+    "supported_ci95": [
+      0.7062,
+      0.9374
+    ],
+    "unsupported_withheld": "12/15",
+    "unsupported_fp": "3/15",
+    "unsupported_fp_ci95": [
+      0.0705,
+      0.4519
+    ],
+    "macro_f1": 0.8647,
+    "per_class": {
+      "Denim": {
+        "P": 1.0,
+        "R": 0.75,
+        "n": 8
+      },
+      "Lace": {
+        "P": 1.0,
+        "R": 1.0,
+        "n": 4
+      },
+      "Satin": {
+        "P": 0.667,
+        "R": 0.909,
+        "n": 11
+      },
+      "Velvet": {
+        "P": 0.909,
+        "R": 0.833,
+        "n": 12
+      },
+      "Other": {
+        "P": 0.857,
+        "R": 0.8,
+        "n": 15
+      }
+    },
+    "confusion_matrix": [
+      [
+        6,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        10,
+        1
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        12
+      ]
+    ],
+    "end_to_end_cpu_ms": {
+      "median": 178.8,
+      "p95": 219.2
+    }
+  },
+  "texture_check_24": {
+    "blotchy -> W:Possible non-fabric photo": 1,
+    "blotchy -> W:Possible unsupported fabric": 3,
+    "crosshatched -> W:Possible non-fabric photo": 1,
+    "crosshatched -> W:Possible unsupported fabric": 3,
+    "knitted -> W:Possible unsupported fabric": 4,
+    "lacelike -> Lace": 4,
+    "meshed -> Denim": 1,
+    "meshed -> W:Possible unsupported fabric": 3,
+    "woven -> W:Possible unsupported fabric": 4
+  },
+  "mendeley_spot_30": {
+    "Possible unsupported fabric": 23,
+    "Lace": 2,
+    "Denim": 2,
+    "Possible non-fabric photo": 2,
+    "Satin": 1
+  },
+  "kaggle_phone_parity": {
+    "denim_correct": "18/20",
+    "unsupported_fp": "0/24",
+    "detail": {
+      "canvas->Other": 8,
+      "cord->Other": 8,
+      "denim->Denim": 18,
+      "denim->Lace": 1,
+      "denim->Other": 1,
+      "fleece->Other": 8
+    }
+  },
+  "pilot_test_parity": {
+    "supported_correct": "43/44",
+    "unsupported_fp": "2/16"
+  },
+  "non_fabric_check": {
+    "china.jpg": {
+      "top": "Other",
+      "warning": "Possible non-fabric photo"
+    },
+    "flower.jpg": {
+      "top": "Other",
+      "warning": "Possible non-fabric photo"
+    }
+  }
+}
