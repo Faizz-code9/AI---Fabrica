@@ -90,7 +90,8 @@ class StagingModel:
     @torch.no_grad()
     def analyze_bytes(self, raw: bytes) -> dict:
         with Image.open(BytesIO(raw)) as im:
-            if im.format not in ("JPEG", "PNG", "WEBP") or im.width * im.height > 24_000_000:
+            # Some phone JPEGs contain an auxiliary image (MPO). Use frame zero only.
+            if im.format not in ("JPEG", "MPO", "PNG", "WEBP") or im.width * im.height > 24_000_000:
                 raise ValueError("Choose a JPEG, PNG or WebP under 24 megapixels.")
             im.verify()
         warn = quality_q10(BytesIO(raw), self.dark_thresh)

@@ -80,3 +80,28 @@ main.grid{min-height:calc(100svh - 254px);padding:34px 0}
 .finished{margin:20px auto 8px;text-align:center;color:#53655d;font-size:12px}
 .finished .productPic{width:min(100%,240px);margin:0 auto 6px;border-radius:18px}
 @media(max-width:520px){.historyItem .productPic{width:48px}.historyItem{gap:8px}.historyItem small{font-size:12px}}
+
+.viewfinder{position:relative;width:min(100%,42svh);aspect-ratio:1;margin:16px auto;border-radius:18px;overflow:hidden;background:var(--ink)}
+.viewfinder video{display:block;margin:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.viewfinder:after{content:"";position:absolute;inset:7%;border:1px dashed #ffffffbc;border-radius:12px;box-shadow:0 0 0 80px #102f2a24;pointer-events:none}
+#cameraTip{font-size:14px;color:var(--ink);text-align:center}
+#snap:disabled{opacity:.6;cursor:wait}
+select:focus-visible,input:focus-visible{outline:3px solid #45765f;outline-offset:2px}
+.options button,.historyItem span,.dashboard>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){
+  header.flex{flex-wrap:wrap;gap:12px}
+  header.flex nav{flex:1;justify-content:flex-end;white-space:nowrap}
+  header.flex>a{font-size:16px;gap:5px;white-space:nowrap}
+  header.flex>a svg{width:32px;height:32px}
+  .chip,.shortcuts button,header button{min-height:44px}
+  .panel,dialog{padding:18px}
+  #dimensions{gap:10px}
+}
+@media(max-width:370px){
+  header.flex nav{flex-basis:100%;justify-content:space-between}
+  .options{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .swatch:hover,.swatch:focus-visible{transform:translateY(var(--y)) rotate(var(--r))}
+  .primary:hover,.options button:hover,button:active{transform:none}
+}

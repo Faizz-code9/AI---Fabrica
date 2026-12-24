@@ -35,21 +35,18 @@ def wilson_ci(k: int, n: int, z: float = 1.96):
 
 
 def load_holdout_49():
-    """Exact same 49-item holdout exclusion + dedup as train_heads.py / experiment/REPORT.md."""
-    exclude = {"Denim_02", "Denim_05", "Denim_07", "Lace_01", "Satin_09",
-               "Knitted_00", "Knitted_01", "Knitted_02", "Chiffon_01", "Chiffon_10"}
-    active = {"Denim", "Lace", "Satin", "Velvet"}
+    """Use the actual baseline file list, which also excludes the Lace_05 duplicate."""
     seen, rows = set(), []
-    for name, _ in csv.reader((ROOT / "holdout/sources.csv").open(encoding="utf-8-sig")):
-        p = ROOT / "holdout" / name
-        if p.stem in exclude or not p.exists():
-            continue
-        h = hashlib.sha256(p.read_bytes()).digest()
-        if h in seen:
-            continue
-        seen.add(h)
-        lbl = name.split("_")[0]
-        rows.append((p, lbl if lbl in active else "Other"))
+    with (ROOT / "experiment/holdout_live.csv").open(encoding="utf-8-sig") as f:
+        for record in csv.DictReader(f):
+            p = ROOT / "holdout" / record["image"]
+            digest = hashlib.sha256(p.read_bytes()).digest()
+            if digest in seen:
+                raise ValueError(f"Repeated holdout content: {p.name}")
+            seen.add(digest)
+            rows.append((p, record["tag"]))
+    if len(rows) != 49 or sum(label == "Other" for _, label in rows) != 15:
+        raise ValueError("Historical baseline cohort changed")
     return rows
 
 
@@ -80,6 +77,8 @@ def main():
     cm_h = confusion_matrix(yt, yp, labels=LABELS).tolist()
     rep_h = classification_report(yt, yp, labels=LABELS, output_dict=True, zero_division=0)
     report["holdout_49"] = {
+        "predictions": [dict(image=p.name, tag=lbl, first=pred, warning=w)
+                        for (p, lbl), pred, w in zip(h_rows, yp, warns)],
         "supported_correct": f"{sup_ok}/{sup_n}", "supported_acc": round(sup_ok / sup_n, 4),
         "supported_ci95": wilson_ci(sup_ok, sup_n),
         "unsupported_withheld": f"{wh_ok}/{unsup_n}", "unsupported_fp": f"{fp_n}/{unsup_n}",
@@ -157,8 +156,8 @@ def main():
     report["non_fabric_check"] = nonfab
     print(f"\n[non_fabric_check] {nonfab}")
 
-    (OUT / "diagnostic_metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"\nSaved -> {OUT / 'diagnostic_metrics.json'}")
+    (OUT / "paired_metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"\nSaved -> {OUT / 'paired_metrics.json'}")
 
 
 if __name__ == "__main__":

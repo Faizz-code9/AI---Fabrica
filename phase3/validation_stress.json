@@ -1,0 +1,3732 @@
+{
+  "checkpoint": "dcc2cd291171b0d528819bd56b5a1a12987251443ce91db719ce5490f8d3a266",
+  "split_sha256": "485d9cab3df000674844dadd9544857c8dbc1d43ed0228bf942daedea77860c5",
+  "summary": {
+    "original": {
+      "changed": 0,
+      "supported": 28,
+      "correct": 26,
+      "withheld": 0,
+      "wrong_style": 2,
+      "Denim": 6,
+      "Lace": 8,
+      "Velvet": 5,
+      "Satin": 7,
+      "unsupported": 9,
+      "false_suggestions": 1
+    },
+    "jpeg35": {
+      "changed": 3,
+      "supported": 28,
+      "correct": 24,
+      "withheld": 3,
+      "wrong_style": 1,
+      "Denim": 6,
+      "Lace": 8,
+      "Velvet": 5,
+      "Satin": 5,
+      "unsupported": 9,
+      "false_suggestions": 1
+    },
+    "dim": {
+      "changed": 5,
+      "supported": 28,
+      "correct": 22,
+      "withheld": 4,
+      "wrong_style": 2,
+      "Denim": 5,
+      "Lace": 8,
+      "Velvet": 4,
+      "Satin": 5,
+      "unsupported": 9,
+      "false_suggestions": 1
+    },
+    "bright": {
+      "changed": 4,
+      "supported": 28,
+      "correct": 23,
+      "withheld": 2,
+      "wrong_style": 3,
+      "Denim": 6,
+      "Lace": 8,
+      "Velvet": 3,
+      "Satin": 6,
+      "unsupported": 9,
+      "false_suggestions": 1
+    },
+    "blur": {
+      "changed": 12,
+      "supported": 28,
+      "correct": 18,
+      "withheld": 8,
+      "wrong_style": 2,
+      "Denim": 4,
+      "Lace": 8,
+      "Velvet": 2,
+      "Satin": 4,
+      "unsupported": 9,
+      "false_suggestions": 0
+    },
+    "rotate90": {
+      "changed": 8,
+      "supported": 28,
+      "correct": 22,
+      "withheld": 3,
+      "wrong_style": 3,
+      "Denim": 5,
+      "Lace": 8,
+      "Velvet": 3,
+      "Satin": 6,
+      "unsupported": 9,
+      "false_suggestions": 2
+    }
+  },
+  "results": {
+    "original": [
+      {
+        "path": "visual_pilot/Denim_00.jpg",
+        "label": "Denim",
+        "matches": [
+          "Satin",
+          "Denim",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0111,
+          "Lace": 0.0031,
+          "Satin": 0.6428,
+          "Velvet": 0.0027,
+          "Other": 0.3404
+        }
+      },
+      {
+        "path": "visual_pilot/Denim_06.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.8446,
+          "Lace": 0.0047,
+          "Satin": 0.0185,
+          "Velvet": 0.0339,
+          "Other": 0.0984
+        }
+      },
+      {
+        "path": "visual_pilot/Denim_10.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.8863,
+          "Lace": 0.0023,
+          "Satin": 0.0206,
+          "Velvet": 0.0024,
+          "Other": 0.0885
+        }
+      },
+      {
+        "path": "visual_pilot/Lace_09.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9988,
+          "Satin": 0.0003,
+          "Velvet": 0.0002,
+          "Other": 0.0007
+        }
+      },
+      {
+        "path": "visual_pilot/Velvet_02.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0005,
+          "Lace": 0.0007,
+          "Satin": 0.1264,
+          "Velvet": 0.8559,
+          "Other": 0.0165
+        }
+      },
+      {
+        "path": "visual_pilot/Velvet_04.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.0005,
+          "Satin": 0.0248,
+          "Velvet": 0.9699,
+          "Other": 0.0048
+        }
+      },
+      {
+        "path": "visual_pilot/Satin_13.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.0001,
+          "Satin": 0.9992,
+          "Velvet": 0.0,
+          "Other": 0.0007
+        }
+      },
+      {
+        "path": "expanded/Fleece_01.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0234,
+          "Lace": 0.0041,
+          "Satin": 0.0062,
+          "Velvet": 0.3429,
+          "Other": 0.6234
+        }
+      },
+      {
+        "path": "expanded/Mesh_04.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0033,
+          "Lace": 0.0052,
+          "Satin": 0.3385,
+          "Velvet": 0.0029,
+          "Other": 0.6501
+        }
+      },
+      {
+        "path": "expanded/Mesh_12.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0006,
+          "Lace": 0.3766,
+          "Satin": 0.1863,
+          "Velvet": 0.0055,
+          "Other": 0.431
+        }
+      },
+      {
+        "path": "expanded/Chiffon_02.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0008,
+          "Lace": 0.0013,
+          "Satin": 0.4846,
+          "Velvet": 0.0067,
+          "Other": 0.5066
+        }
+      },
+      {
+        "path": "expanded/Knitted_03.jpg",
+        "label": "Other",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.8348,
+          "Satin": 0.0056,
+          "Velvet": 0.0006,
+          "Other": 0.159
+        }
+      },
+      {
+        "path": "phase1/fabnet/Velvet_002.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.0004,
+          "Satin": 0.0951,
+          "Velvet": 0.9001,
+          "Other": 0.0044
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_000.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.3303,
+          "Satin": 0.3508,
+          "Velvet": 0.0094,
+          "Other": 0.3094
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_008.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0005,
+          "Lace": 0.1078,
+          "Satin": 0.7661,
+          "Velvet": 0.0058,
+          "Other": 0.1198
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_009.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.0615,
+          "Satin": 0.7538,
+          "Velvet": 0.0311,
+          "Other": 0.1534
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_019.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0046,
+          "Lace": 0.0056,
+          "Satin": 0.5961,
+          "Velvet": 0.1236,
+          "Other": 0.2701
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_020.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0009,
+          "Lace": 0.0043,
+          "Satin": 0.882,
+          "Velvet": 0.0174,
+          "Other": 0.0954
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_034.jpg",
+        "label": "Satin",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.0003,
+          "Satin": 0.1706,
+          "Velvet": 0.8207,
+          "Other": 0.0084
+        }
+      },
+      {
+        "path": "phase1/fabnet/Chiffon_008.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0105,
+          "Lace": 0.0012,
+          "Satin": 0.4817,
+          "Velvet": 0.0033,
+          "Other": 0.5034
+        }
+      },
+      {
+        "path": "phase1/met/Lace_213017.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9985,
+          "Satin": 0.0003,
+          "Velvet": 0.0001,
+          "Other": 0.001
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_006.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.8042,
+          "Lace": 0.0087,
+          "Satin": 0.0028,
+          "Velvet": 0.0097,
+          "Other": 0.1746
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_012.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9903,
+          "Lace": 0.0025,
+          "Satin": 0.0009,
+          "Velvet": 0.0009,
+          "Other": 0.0055
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_021.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.7985,
+          "Lace": 0.0214,
+          "Satin": 0.0761,
+          "Velvet": 0.0107,
+          "Other": 0.0933
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_023.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9761,
+          "Lace": 0.0053,
+          "Satin": 0.0037,
+          "Velvet": 0.005,
+          "Other": 0.0098
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_013.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0003,
+          "Lace": 0.9227,
+          "Satin": 0.0551,
+          "Velvet": 0.0081,
+          "Other": 0.0137
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_015.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0003,
+          "Lace": 0.9921,
+          "Satin": 0.0022,
+          "Velvet": 0.0011,
+          "Other": 0.0043
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_017.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.9939,
+          "Satin": 0.001,
+          "Velvet": 0.0017,
+          "Other": 0.0032
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_021.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.9892,
+          "Satin": 0.0031,
+          "Velvet": 0.0016,
+          "Other": 0.006
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_022.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0004,
+          "Lace": 0.9733,
+          "Satin": 0.0043,
+          "Velvet": 0.0015,
+          "Other": 0.0204
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_075.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9979,
+          "Satin": 0.0006,
+          "Velvet": 0.0009,
+          "Other": 0.0006
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Velvet_023.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Denim",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.147,
+          "Lace": 0.0148,
+          "Satin": 0.0597,
+          "Velvet": 0.7495,
+          "Other": 0.0289
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Velvet_024.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Denim",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.3768,
+          "Lace": 0.0734,
+          "Satin": 0.1033,
+          "Velvet": 0.4029,
+          "Other": 0.0437
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Satin_007.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0008,
+          "Lace": 0.0516,
+          "Satin": 0.9041,
+          "Velvet": 0.0085,
+          "Other": 0.0349
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Other_053.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0096,
+          "Lace": 0.0035,
+          "Satin": 0.0019,
+          "Velvet": 0.0003,
+          "Other": 0.9848
+        }
+      },
+      {
+        "path": "phase1/wikimedia_t2/Other_013.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0079,
+          "Lace": 0.0179,
+          "Satin": 0.0156,
+          "Velvet": 0.0219,
+          "Other": 0.9367
+        }
+      },
+      {
+        "path": "phase1/wikimedia_t2/Other_015.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0007,
+          "Lace": 0.0043,
+          "Satin": 0.0087,
+          "Velvet": 0.0005,
+          "Other": 0.9858
+        }
+      }
+    ],
+    "jpeg35": [
+      {
+        "path": "visual_pilot/Denim_00.jpg",
+        "label": "Denim",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0176,
+          "Lace": 0.0028,
+          "Satin": 0.1651,
+          "Velvet": 0.0124,
+          "Other": 0.8021
+        }
+      },
+      {
+        "path": "visual_pilot/Denim_06.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.5971,
+          "Lace": 0.0035,
+          "Satin": 0.0131,
+          "Velvet": 0.0506,
+          "Other": 0.3357
+        }
+      },
+      {
+        "path": "visual_pilot/Denim_10.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.882,
+          "Lace": 0.0012,
+          "Satin": 0.0058,
+          "Velvet": 0.0024,
+          "Other": 0.1087
+        }
+      },
+      {
+        "path": "visual_pilot/Lace_09.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.9956,
+          "Satin": 0.0008,
+          "Velvet": 0.0002,
+          "Other": 0.0032
+        }
+      },
+      {
+        "path": "visual_pilot/Velvet_02.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Denim"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0005,
+          "Lace": 0.0004,
+          "Satin": 0.1668,
+          "Velvet": 0.821,
+          "Other": 0.0113
+        }
+      },
+      {
+        "path": "visual_pilot/Velvet_04.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.0013,
+          "Satin": 0.0256,
+          "Velvet": 0.8879,
+          "Other": 0.085
+        }
+      },
+      {
+        "path": "visual_pilot/Satin_13.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.0002,
+          "Satin": 0.9916,
+          "Velvet": 0.0001,
+          "Other": 0.008
+        }
+      },
+      {
+        "path": "expanded/Fleece_01.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0216,
+          "Lace": 0.0013,
+          "Satin": 0.0018,
+          "Velvet": 0.3106,
+          "Other": 0.6647
+        }
+      },
+      {
+        "path": "expanded/Mesh_04.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0059,
+          "Lace": 0.0011,
+          "Satin": 0.026,
+          "Velvet": 0.0013,
+          "Other": 0.9657
+        }
+      },
+      {
+        "path": "expanded/Mesh_12.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0012,
+          "Lace": 0.2826,
+          "Satin": 0.2013,
+          "Velvet": 0.0078,
+          "Other": 0.5071
+        }
+      },
+      {
+        "path": "expanded/Chiffon_02.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0011,
+          "Lace": 0.0006,
+          "Satin": 0.0284,
+          "Velvet": 0.001,
+          "Other": 0.969
+        }
+      },
+      {
+        "path": "expanded/Knitted_03.jpg",
+        "label": "Other",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.6272,
+          "Satin": 0.0054,
+          "Velvet": 0.0005,
+          "Other": 0.3668
+        }
+      },
+      {
+        "path": "phase1/fabnet/Velvet_002.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0004,
+          "Lace": 0.001,
+          "Satin": 0.3173,
+          "Velvet": 0.6632,
+          "Other": 0.018
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_000.jpg",
+        "label": "Satin",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.1875,
+          "Satin": 0.1226,
+          "Velvet": 0.0088,
+          "Other": 0.681
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_008.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0012,
+          "Lace": 0.1394,
+          "Satin": 0.558,
+          "Velvet": 0.0056,
+          "Other": 0.2959
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_009.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0006,
+          "Lace": 0.1014,
+          "Satin": 0.4269,
+          "Velvet": 0.056,
+          "Other": 0.4152
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_019.jpg",
+        "label": "Satin",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0057,
+          "Lace": 0.0016,
+          "Satin": 0.4447,
+          "Velvet": 0.0364,
+          "Other": 0.5116
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_020.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0036,
+          "Lace": 0.0048,
+          "Satin": 0.7093,
+          "Velvet": 0.0568,
+          "Other": 0.2255
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_034.jpg",
+        "label": "Satin",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.0001,
+          "Satin": 0.0662,
+          "Velvet": 0.9228,
+          "Other": 0.0108
+        }
+      },
+      {
+        "path": "phase1/fabnet/Chiffon_008.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0184,
+          "Lace": 0.0017,
+          "Satin": 0.0971,
+          "Velvet": 0.0113,
+          "Other": 0.8714
+        }
+      },
+      {
+        "path": "phase1/met/Lace_213017.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9967,
+          "Satin": 0.0007,
+          "Velvet": 0.0003,
+          "Other": 0.0022
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_006.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.8743,
+          "Lace": 0.0044,
+          "Satin": 0.0026,
+          "Velvet": 0.0046,
+          "Other": 0.1141
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_012.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Lace",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9937,
+          "Lace": 0.0014,
+          "Satin": 0.0007,
+          "Velvet": 0.0005,
+          "Other": 0.0038
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_021.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.893,
+          "Lace": 0.0048,
+          "Satin": 0.0279,
+          "Velvet": 0.0016,
+          "Other": 0.0726
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_023.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9893,
+          "Lace": 0.0011,
+          "Satin": 0.002,
+          "Velvet": 0.0017,
+          "Other": 0.006
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_013.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0005,
+          "Lace": 0.951,
+          "Satin": 0.0187,
+          "Velvet": 0.0066,
+          "Other": 0.0232
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_015.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0004,
+          "Lace": 0.9921,
+          "Satin": 0.0018,
+          "Velvet": 0.0008,
+          "Other": 0.0048
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_017.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.9934,
+          "Satin": 0.0011,
+          "Velvet": 0.0018,
+          "Other": 0.0035
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_021.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.9878,
+          "Satin": 0.0029,
+          "Velvet": 0.0013,
+          "Other": 0.0078
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_022.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.9881,
+          "Satin": 0.0011,
+          "Velvet": 0.001,
+          "Other": 0.0096
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_075.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9978,
+          "Satin": 0.0005,
+          "Velvet": 0.0005,
+          "Other": 0.0011
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Velvet_023.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Denim",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.1763,
+          "Lace": 0.0118,
+          "Satin": 0.0351,
+          "Velvet": 0.7326,
+          "Other": 0.0441
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Velvet_024.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Denim",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.4088,
+          "Lace": 0.018,
+          "Satin": 0.043,
+          "Velvet": 0.4621,
+          "Other": 0.068
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Satin_007.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0014,
+          "Lace": 0.0655,
+          "Satin": 0.862,
+          "Velvet": 0.0108,
+          "Other": 0.0604
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Other_053.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0099,
+          "Lace": 0.002,
+          "Satin": 0.0005,
+          "Velvet": 0.0003,
+          "Other": 0.9872
+        }
+      },
+      {
+        "path": "phase1/wikimedia_t2/Other_013.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0105,
+          "Lace": 0.0222,
+          "Satin": 0.0142,
+          "Velvet": 0.0153,
+          "Other": 0.9378
+        }
+      },
+      {
+        "path": "phase1/wikimedia_t2/Other_015.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.001,
+          "Lace": 0.0031,
+          "Satin": 0.009,
+          "Velvet": 0.0006,
+          "Other": 0.9864
+        }
+      }
+    ],
+    "dim": [
+      {
+        "path": "visual_pilot/Denim_00.jpg",
+        "label": "Denim",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.007,
+          "Lace": 0.0022,
+          "Satin": 0.0771,
+          "Velvet": 0.0073,
+          "Other": 0.9064
+        }
+      },
+      {
+        "path": "visual_pilot/Denim_06.jpg",
+        "label": "Denim",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.2754,
+          "Lace": 0.0036,
+          "Satin": 0.0121,
+          "Velvet": 0.0171,
+          "Other": 0.6918
+        }
+      },
+      {
+        "path": "visual_pilot/Denim_10.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.8097,
+          "Lace": 0.001,
+          "Satin": 0.0058,
+          "Velvet": 0.0034,
+          "Other": 0.1801
+        }
+      },
+      {
+        "path": "visual_pilot/Lace_09.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.996,
+          "Satin": 0.0008,
+          "Velvet": 0.0012,
+          "Other": 0.0019
+        }
+      },
+      {
+        "path": "visual_pilot/Velvet_02.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0015,
+          "Lace": 0.0019,
+          "Satin": 0.3199,
+          "Velvet": 0.5378,
+          "Other": 0.1388
+        }
+      },
+      {
+        "path": "visual_pilot/Velvet_04.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.0007,
+          "Satin": 0.0256,
+          "Velvet": 0.9539,
+          "Other": 0.0197
+        }
+      },
+      {
+        "path": "visual_pilot/Satin_13.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Denim",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0034,
+          "Lace": 0.0021,
+          "Satin": 0.6292,
+          "Velvet": 0.0029,
+          "Other": 0.3624
+        }
+      },
+      {
+        "path": "expanded/Fleece_01.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0184,
+          "Lace": 0.0029,
+          "Satin": 0.0052,
+          "Velvet": 0.185,
+          "Other": 0.7885
+        }
+      },
+      {
+        "path": "expanded/Mesh_04.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0019,
+          "Lace": 0.0015,
+          "Satin": 0.0382,
+          "Velvet": 0.0085,
+          "Other": 0.95
+        }
+      },
+      {
+        "path": "expanded/Mesh_12.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0006,
+          "Lace": 0.2993,
+          "Satin": 0.2107,
+          "Velvet": 0.0073,
+          "Other": 0.482
+        }
+      },
+      {
+        "path": "expanded/Chiffon_02.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0009,
+          "Lace": 0.0009,
+          "Satin": 0.1671,
+          "Velvet": 0.0019,
+          "Other": 0.8292
+        }
+      },
+      {
+        "path": "expanded/Knitted_03.jpg",
+        "label": "Other",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9061,
+          "Satin": 0.0048,
+          "Velvet": 0.0011,
+          "Other": 0.0879
+        }
+      },
+      {
+        "path": "phase1/fabnet/Velvet_002.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.0015,
+          "Satin": 0.2874,
+          "Velvet": 0.6892,
+          "Other": 0.0218
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_000.jpg",
+        "label": "Satin",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.252,
+          "Satin": 0.1708,
+          "Velvet": 0.0604,
+          "Other": 0.5166
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_008.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0009,
+          "Lace": 0.0757,
+          "Satin": 0.7522,
+          "Velvet": 0.0058,
+          "Other": 0.1654
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_009.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.0576,
+          "Satin": 0.7941,
+          "Velvet": 0.0278,
+          "Other": 0.1203
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_019.jpg",
+        "label": "Satin",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0033,
+          "Lace": 0.0039,
+          "Satin": 0.3799,
+          "Velvet": 0.0915,
+          "Other": 0.5215
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_020.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0035,
+          "Lace": 0.0072,
+          "Satin": 0.5324,
+          "Velvet": 0.0409,
+          "Other": 0.4161
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_034.jpg",
+        "label": "Satin",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.0003,
+          "Satin": 0.1388,
+          "Velvet": 0.8315,
+          "Other": 0.0293
+        }
+      },
+      {
+        "path": "phase1/fabnet/Chiffon_008.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0085,
+          "Lace": 0.0015,
+          "Satin": 0.3195,
+          "Velvet": 0.0038,
+          "Other": 0.6668
+        }
+      },
+      {
+        "path": "phase1/met/Lace_213017.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9975,
+          "Satin": 0.0007,
+          "Velvet": 0.0007,
+          "Other": 0.001
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_006.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.822,
+          "Lace": 0.0036,
+          "Satin": 0.0012,
+          "Velvet": 0.0125,
+          "Other": 0.1607
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_012.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9799,
+          "Lace": 0.0035,
+          "Satin": 0.0007,
+          "Velvet": 0.0055,
+          "Other": 0.0104
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_021.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.8667,
+          "Lace": 0.0098,
+          "Satin": 0.0502,
+          "Velvet": 0.0066,
+          "Other": 0.0667
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_023.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9762,
+          "Lace": 0.0026,
+          "Satin": 0.0017,
+          "Velvet": 0.0043,
+          "Other": 0.0153
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_013.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0003,
+          "Lace": 0.9467,
+          "Satin": 0.0195,
+          "Velvet": 0.0231,
+          "Other": 0.0104
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_015.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0004,
+          "Lace": 0.9897,
+          "Satin": 0.0026,
+          "Velvet": 0.003,
+          "Other": 0.0043
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_017.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.993,
+          "Satin": 0.0008,
+          "Velvet": 0.0031,
+          "Other": 0.003
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_021.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.9869,
+          "Satin": 0.0008,
+          "Velvet": 0.0053,
+          "Other": 0.0067
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_022.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0006,
+          "Lace": 0.9833,
+          "Satin": 0.0015,
+          "Velvet": 0.0022,
+          "Other": 0.0124
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_075.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9981,
+          "Satin": 0.0004,
+          "Velvet": 0.0006,
+          "Other": 0.0009
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Velvet_023.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Denim",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.1503,
+          "Lace": 0.0105,
+          "Satin": 0.0746,
+          "Velvet": 0.7277,
+          "Other": 0.0367
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Velvet_024.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.441,
+          "Lace": 0.0208,
+          "Satin": 0.0776,
+          "Velvet": 0.3842,
+          "Other": 0.0764
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Satin_007.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0023,
+          "Lace": 0.0774,
+          "Satin": 0.7703,
+          "Velvet": 0.0386,
+          "Other": 0.1114
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Other_053.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0127,
+          "Lace": 0.0033,
+          "Satin": 0.0013,
+          "Velvet": 0.0013,
+          "Other": 0.9814
+        }
+      },
+      {
+        "path": "phase1/wikimedia_t2/Other_013.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0124,
+          "Lace": 0.0315,
+          "Satin": 0.0438,
+          "Velvet": 0.0181,
+          "Other": 0.8943
+        }
+      },
+      {
+        "path": "phase1/wikimedia_t2/Other_015.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0005,
+          "Lace": 0.0029,
+          "Satin": 0.0071,
+          "Velvet": 0.0004,
+          "Other": 0.9891
+        }
+      }
+    ],
+    "bright": [
+      {
+        "path": "visual_pilot/Denim_00.jpg",
+        "label": "Denim",
+        "matches": [],
+        "warning": "Very dark or bright image. Try even lighting.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "visual_pilot/Denim_06.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9275,
+          "Lace": 0.0029,
+          "Satin": 0.0051,
+          "Velvet": 0.0159,
+          "Other": 0.0487
+        }
+      },
+      {
+        "path": "visual_pilot/Denim_10.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.8587,
+          "Lace": 0.0027,
+          "Satin": 0.0103,
+          "Velvet": 0.0053,
+          "Other": 0.123
+        }
+      },
+      {
+        "path": "visual_pilot/Lace_09.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.999,
+          "Satin": 0.0003,
+          "Velvet": 0.0001,
+          "Other": 0.0006
+        }
+      },
+      {
+        "path": "visual_pilot/Velvet_02.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0003,
+          "Lace": 0.0004,
+          "Satin": 0.2818,
+          "Velvet": 0.7107,
+          "Other": 0.0067
+        }
+      },
+      {
+        "path": "visual_pilot/Velvet_04.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.0005,
+          "Satin": 0.0294,
+          "Velvet": 0.9676,
+          "Other": 0.0025
+        }
+      },
+      {
+        "path": "visual_pilot/Satin_13.jpg",
+        "label": "Satin",
+        "matches": [],
+        "warning": "Very dark or bright image. Try even lighting.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "expanded/Fleece_01.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0252,
+          "Lace": 0.0033,
+          "Satin": 0.0029,
+          "Velvet": 0.3243,
+          "Other": 0.6442
+        }
+      },
+      {
+        "path": "expanded/Mesh_04.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Very dark or bright image. Try even lighting.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "expanded/Mesh_12.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0007,
+          "Lace": 0.3203,
+          "Satin": 0.1731,
+          "Velvet": 0.0028,
+          "Other": 0.5031
+        }
+      },
+      {
+        "path": "expanded/Chiffon_02.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Very dark or bright image. Try even lighting.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "expanded/Knitted_03.jpg",
+        "label": "Other",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.504,
+          "Satin": 0.0022,
+          "Velvet": 0.0002,
+          "Other": 0.4935
+        }
+      },
+      {
+        "path": "phase1/fabnet/Velvet_002.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.0004,
+          "Satin": 0.0437,
+          "Velvet": 0.9526,
+          "Other": 0.0033
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_000.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.2975,
+          "Satin": 0.3672,
+          "Velvet": 0.0128,
+          "Other": 0.3225
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_008.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0009,
+          "Lace": 0.1639,
+          "Satin": 0.6835,
+          "Velvet": 0.0126,
+          "Other": 0.139
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_009.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.0684,
+          "Satin": 0.7503,
+          "Velvet": 0.0192,
+          "Other": 0.162
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_019.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0051,
+          "Lace": 0.0057,
+          "Satin": 0.584,
+          "Velvet": 0.107,
+          "Other": 0.2982
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_020.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0008,
+          "Lace": 0.0037,
+          "Satin": 0.8822,
+          "Velvet": 0.0579,
+          "Other": 0.0555
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_034.jpg",
+        "label": "Satin",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.0002,
+          "Satin": 0.1306,
+          "Velvet": 0.8647,
+          "Other": 0.0044
+        }
+      },
+      {
+        "path": "phase1/fabnet/Chiffon_008.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0163,
+          "Lace": 0.001,
+          "Satin": 0.3653,
+          "Velvet": 0.0021,
+          "Other": 0.6154
+        }
+      },
+      {
+        "path": "phase1/met/Lace_213017.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9983,
+          "Satin": 0.0006,
+          "Velvet": 0.0002,
+          "Other": 0.0009
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_006.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.7521,
+          "Lace": 0.035,
+          "Satin": 0.0056,
+          "Velvet": 0.0348,
+          "Other": 0.1725
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_012.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9877,
+          "Lace": 0.0042,
+          "Satin": 0.0007,
+          "Velvet": 0.0016,
+          "Other": 0.0057
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_021.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.889,
+          "Lace": 0.0127,
+          "Satin": 0.0214,
+          "Velvet": 0.0055,
+          "Other": 0.0713
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_023.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9386,
+          "Lace": 0.0142,
+          "Satin": 0.0081,
+          "Velvet": 0.0192,
+          "Other": 0.02
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_013.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0005,
+          "Lace": 0.9691,
+          "Satin": 0.0129,
+          "Velvet": 0.0052,
+          "Other": 0.0123
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_015.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.9947,
+          "Satin": 0.0016,
+          "Velvet": 0.0008,
+          "Other": 0.0028
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_017.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.9931,
+          "Satin": 0.0011,
+          "Velvet": 0.0024,
+          "Other": 0.0033
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_021.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.9929,
+          "Satin": 0.0016,
+          "Velvet": 0.0026,
+          "Other": 0.0027
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_022.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0003,
+          "Lace": 0.989,
+          "Satin": 0.0015,
+          "Velvet": 0.0023,
+          "Other": 0.0069
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_075.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9968,
+          "Satin": 0.0003,
+          "Velvet": 0.0024,
+          "Other": 0.0004
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Velvet_023.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.6708,
+          "Lace": 0.0242,
+          "Satin": 0.0311,
+          "Velvet": 0.2436,
+          "Other": 0.0302
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Velvet_024.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.7006,
+          "Lace": 0.0701,
+          "Satin": 0.0339,
+          "Velvet": 0.1318,
+          "Other": 0.0637
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Satin_007.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0013,
+          "Lace": 0.334,
+          "Satin": 0.5675,
+          "Velvet": 0.025,
+          "Other": 0.0721
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Other_053.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0133,
+          "Lace": 0.0044,
+          "Satin": 0.001,
+          "Velvet": 0.0004,
+          "Other": 0.9808
+        }
+      },
+      {
+        "path": "phase1/wikimedia_t2/Other_013.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.006,
+          "Lace": 0.0212,
+          "Satin": 0.0135,
+          "Velvet": 0.0164,
+          "Other": 0.9429
+        }
+      },
+      {
+        "path": "phase1/wikimedia_t2/Other_015.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0013,
+          "Lace": 0.0049,
+          "Satin": 0.0134,
+          "Velvet": 0.0007,
+          "Other": 0.9797
+        }
+      }
+    ],
+    "blur": [
+      {
+        "path": "visual_pilot/Denim_00.jpg",
+        "label": "Denim",
+        "matches": [],
+        "warning": "Little visible detail. Refocus on a textured area.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "visual_pilot/Denim_06.jpg",
+        "label": "Denim",
+        "matches": [],
+        "warning": "Little visible detail. Refocus on a textured area.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "visual_pilot/Denim_10.jpg",
+        "label": "Denim",
+        "matches": [],
+        "warning": "Little visible detail. Refocus on a textured area.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "visual_pilot/Lace_09.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.9732,
+          "Satin": 0.0021,
+          "Velvet": 0.0005,
+          "Other": 0.024
+        }
+      },
+      {
+        "path": "visual_pilot/Velvet_02.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Satin",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0004,
+          "Lace": 0.0007,
+          "Satin": 0.9419,
+          "Velvet": 0.0422,
+          "Other": 0.0149
+        }
+      },
+      {
+        "path": "visual_pilot/Velvet_04.jpg",
+        "label": "Velvet",
+        "matches": [],
+        "warning": "Little visible detail. Refocus on a textured area.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "visual_pilot/Satin_13.jpg",
+        "label": "Satin",
+        "matches": [],
+        "warning": "Little visible detail. Refocus on a textured area.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "expanded/Fleece_01.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Little visible detail. Refocus on a textured area.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "expanded/Mesh_04.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Little visible detail. Refocus on a textured area.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "expanded/Mesh_12.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0032,
+          "Lace": 0.2244,
+          "Satin": 0.3647,
+          "Velvet": 0.0085,
+          "Other": 0.3992
+        }
+      },
+      {
+        "path": "expanded/Chiffon_02.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Little visible detail. Refocus on a textured area.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "expanded/Knitted_03.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.0936,
+          "Satin": 0.0029,
+          "Velvet": 0.0002,
+          "Other": 0.9031
+        }
+      },
+      {
+        "path": "phase1/fabnet/Velvet_002.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Satin",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0004,
+          "Lace": 0.0021,
+          "Satin": 0.7945,
+          "Velvet": 0.1858,
+          "Other": 0.0172
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_000.jpg",
+        "label": "Satin",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0006,
+          "Lace": 0.1214,
+          "Satin": 0.09,
+          "Velvet": 0.0103,
+          "Other": 0.7778
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_008.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Denim"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0116,
+          "Lace": 0.2404,
+          "Satin": 0.5232,
+          "Velvet": 0.0056,
+          "Other": 0.2192
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_009.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0111,
+          "Lace": 0.1411,
+          "Satin": 0.4451,
+          "Velvet": 0.0364,
+          "Other": 0.3664
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_019.jpg",
+        "label": "Satin",
+        "matches": [],
+        "warning": "Little visible detail. Refocus on a textured area.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "phase1/fabnet/Satin_020.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0062,
+          "Lace": 0.0062,
+          "Satin": 0.8981,
+          "Velvet": 0.0132,
+          "Other": 0.0763
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_034.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0003,
+          "Lace": 0.0005,
+          "Satin": 0.7216,
+          "Velvet": 0.2613,
+          "Other": 0.0163
+        }
+      },
+      {
+        "path": "phase1/fabnet/Chiffon_008.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Little visible detail. Refocus on a textured area.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "phase1/met/Lace_213017.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9982,
+          "Satin": 0.0004,
+          "Velvet": 0.0001,
+          "Other": 0.0013
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_006.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9064,
+          "Lace": 0.0013,
+          "Satin": 0.0004,
+          "Velvet": 0.0053,
+          "Other": 0.0866
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_012.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9844,
+          "Lace": 0.0016,
+          "Satin": 0.0005,
+          "Velvet": 0.0059,
+          "Other": 0.0075
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_021.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.94,
+          "Lace": 0.0109,
+          "Satin": 0.0175,
+          "Velvet": 0.0041,
+          "Other": 0.0275
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_023.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9955,
+          "Lace": 0.0008,
+          "Satin": 0.0001,
+          "Velvet": 0.0005,
+          "Other": 0.003
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_013.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0016,
+          "Lace": 0.9349,
+          "Satin": 0.0487,
+          "Velvet": 0.0024,
+          "Other": 0.0124
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_015.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0009,
+          "Lace": 0.9669,
+          "Satin": 0.0096,
+          "Velvet": 0.001,
+          "Other": 0.0217
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_017.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0003,
+          "Lace": 0.9804,
+          "Satin": 0.0047,
+          "Velvet": 0.0015,
+          "Other": 0.0132
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_021.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.9881,
+          "Satin": 0.0029,
+          "Velvet": 0.0015,
+          "Other": 0.0073
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_022.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0003,
+          "Lace": 0.984,
+          "Satin": 0.0052,
+          "Velvet": 0.0006,
+          "Other": 0.0098
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_075.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9925,
+          "Satin": 0.0004,
+          "Velvet": 0.0005,
+          "Other": 0.0066
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Velvet_023.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Denim",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.1043,
+          "Lace": 0.0137,
+          "Satin": 0.0234,
+          "Velvet": 0.7594,
+          "Other": 0.0992
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Velvet_024.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Denim",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.1521,
+          "Lace": 0.0129,
+          "Satin": 0.0185,
+          "Velvet": 0.5573,
+          "Other": 0.2592
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Satin_007.jpg",
+        "label": "Satin",
+        "matches": [],
+        "warning": "Little visible detail. Refocus on a textured area.",
+        "top": "Other",
+        "scores": {}
+      },
+      {
+        "path": "phase1/wikimedia/Other_053.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0015,
+          "Lace": 0.0012,
+          "Satin": 0.0009,
+          "Velvet": 0.0001,
+          "Other": 0.9963
+        }
+      },
+      {
+        "path": "phase1/wikimedia_t2/Other_013.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0155,
+          "Lace": 0.02,
+          "Satin": 0.0161,
+          "Velvet": 0.0057,
+          "Other": 0.9427
+        }
+      },
+      {
+        "path": "phase1/wikimedia_t2/Other_015.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0016,
+          "Lace": 0.0042,
+          "Satin": 0.0047,
+          "Velvet": 0.0005,
+          "Other": 0.9891
+        }
+      }
+    ],
+    "rotate90": [
+      {
+        "path": "visual_pilot/Denim_00.jpg",
+        "label": "Denim",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0071,
+          "Lace": 0.0036,
+          "Satin": 0.1323,
+          "Velvet": 0.0022,
+          "Other": 0.8549
+        }
+      },
+      {
+        "path": "visual_pilot/Denim_06.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.7069,
+          "Lace": 0.0046,
+          "Satin": 0.0118,
+          "Velvet": 0.0047,
+          "Other": 0.272
+        }
+      },
+      {
+        "path": "visual_pilot/Denim_10.jpg",
+        "label": "Denim",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.4524,
+          "Lace": 0.003,
+          "Satin": 0.0033,
+          "Velvet": 0.0045,
+          "Other": 0.5368
+        }
+      },
+      {
+        "path": "visual_pilot/Lace_09.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.9951,
+          "Satin": 0.0002,
+          "Velvet": 0.0005,
+          "Other": 0.0041
+        }
+      },
+      {
+        "path": "visual_pilot/Velvet_02.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0003,
+          "Lace": 0.0008,
+          "Satin": 0.11,
+          "Velvet": 0.8798,
+          "Other": 0.0091
+        }
+      },
+      {
+        "path": "visual_pilot/Velvet_04.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.0008,
+          "Satin": 0.0778,
+          "Velvet": 0.9159,
+          "Other": 0.0055
+        }
+      },
+      {
+        "path": "visual_pilot/Satin_13.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.0002,
+          "Satin": 0.994,
+          "Velvet": 0.0005,
+          "Other": 0.0051
+        }
+      },
+      {
+        "path": "expanded/Fleece_01.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0227,
+          "Lace": 0.0048,
+          "Satin": 0.0075,
+          "Velvet": 0.3732,
+          "Other": 0.5918
+        }
+      },
+      {
+        "path": "expanded/Mesh_04.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0032,
+          "Lace": 0.0043,
+          "Satin": 0.1187,
+          "Velvet": 0.0158,
+          "Other": 0.858
+        }
+      },
+      {
+        "path": "expanded/Mesh_12.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0008,
+          "Lace": 0.1621,
+          "Satin": 0.0372,
+          "Velvet": 0.0031,
+          "Other": 0.7969
+        }
+      },
+      {
+        "path": "expanded/Chiffon_02.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0008,
+          "Lace": 0.0008,
+          "Satin": 0.1354,
+          "Velvet": 0.001,
+          "Other": 0.862
+        }
+      },
+      {
+        "path": "expanded/Knitted_03.jpg",
+        "label": "Other",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.5523,
+          "Satin": 0.0062,
+          "Velvet": 0.0003,
+          "Other": 0.4411
+        }
+      },
+      {
+        "path": "phase1/fabnet/Velvet_002.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Velvet",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Velvet",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.0004,
+          "Satin": 0.0336,
+          "Velvet": 0.9581,
+          "Other": 0.0077
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_000.jpg",
+        "label": "Satin",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.4379,
+          "Satin": 0.2185,
+          "Velvet": 0.0052,
+          "Other": 0.3384
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_008.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0006,
+          "Lace": 0.095,
+          "Satin": 0.8247,
+          "Velvet": 0.0058,
+          "Other": 0.0739
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_009.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.1144,
+          "Satin": 0.5085,
+          "Velvet": 0.0138,
+          "Other": 0.3631
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_019.jpg",
+        "label": "Satin",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0027,
+          "Lace": 0.0077,
+          "Satin": 0.3313,
+          "Velvet": 0.0289,
+          "Other": 0.6294
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_020.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0004,
+          "Lace": 0.0052,
+          "Satin": 0.8172,
+          "Velvet": 0.0039,
+          "Other": 0.1733
+        }
+      },
+      {
+        "path": "phase1/fabnet/Satin_034.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.0004,
+          "Satin": 0.6431,
+          "Velvet": 0.3453,
+          "Other": 0.0111
+        }
+      },
+      {
+        "path": "phase1/fabnet/Chiffon_008.jpg",
+        "label": "Other",
+        "matches": [
+          "Satin",
+          "Denim",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0067,
+          "Lace": 0.0018,
+          "Satin": 0.5474,
+          "Velvet": 0.0032,
+          "Other": 0.4408
+        }
+      },
+      {
+        "path": "phase1/met/Lace_213017.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0001,
+          "Lace": 0.999,
+          "Satin": 0.0002,
+          "Velvet": 0.0002,
+          "Other": 0.0005
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_006.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.7353,
+          "Lace": 0.0095,
+          "Satin": 0.003,
+          "Velvet": 0.017,
+          "Other": 0.2352
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_012.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9762,
+          "Lace": 0.0024,
+          "Satin": 0.0037,
+          "Velvet": 0.001,
+          "Other": 0.0167
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_021.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Satin",
+          "Lace"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.8666,
+          "Lace": 0.0183,
+          "Satin": 0.0444,
+          "Velvet": 0.0036,
+          "Other": 0.0671
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Denim_023.jpg",
+        "label": "Denim",
+        "matches": [
+          "Denim",
+          "Lace",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.9661,
+          "Lace": 0.0101,
+          "Satin": 0.0051,
+          "Velvet": 0.0023,
+          "Other": 0.0165
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_013.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0011,
+          "Lace": 0.8595,
+          "Satin": 0.1204,
+          "Velvet": 0.0041,
+          "Other": 0.0149
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_015.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.9945,
+          "Satin": 0.0023,
+          "Velvet": 0.002,
+          "Other": 0.001
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_017.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0004,
+          "Lace": 0.9952,
+          "Satin": 0.0014,
+          "Velvet": 0.0013,
+          "Other": 0.0017
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_021.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0002,
+          "Lace": 0.9928,
+          "Satin": 0.002,
+          "Velvet": 0.0009,
+          "Other": 0.0042
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_022.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Satin",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0005,
+          "Lace": 0.9853,
+          "Satin": 0.0031,
+          "Velvet": 0.0019,
+          "Other": 0.0091
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Lace_075.jpg",
+        "label": "Lace",
+        "matches": [
+          "Lace",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Lace",
+        "scores": {
+          "Denim": 0.0,
+          "Lace": 0.9975,
+          "Satin": 0.0004,
+          "Velvet": 0.0018,
+          "Other": 0.0003
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Velvet_023.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.6495,
+          "Lace": 0.0493,
+          "Satin": 0.0794,
+          "Velvet": 0.0874,
+          "Other": 0.1344
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Velvet_024.jpg",
+        "label": "Velvet",
+        "matches": [
+          "Denim",
+          "Velvet",
+          "Satin"
+        ],
+        "warning": "",
+        "top": "Denim",
+        "scores": {
+          "Denim": 0.7809,
+          "Lace": 0.035,
+          "Satin": 0.0404,
+          "Velvet": 0.0416,
+          "Other": 0.1021
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Satin_007.jpg",
+        "label": "Satin",
+        "matches": [
+          "Satin",
+          "Lace",
+          "Velvet"
+        ],
+        "warning": "",
+        "top": "Satin",
+        "scores": {
+          "Denim": 0.0003,
+          "Lace": 0.0341,
+          "Satin": 0.9475,
+          "Velvet": 0.0026,
+          "Other": 0.0155
+        }
+      },
+      {
+        "path": "phase1/wikimedia/Other_053.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0858,
+          "Lace": 0.0098,
+          "Satin": 0.0027,
+          "Velvet": 0.0011,
+          "Other": 0.9006
+        }
+      },
+      {
+        "path": "phase1/wikimedia_t2/Other_013.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0306,
+          "Lace": 0.0377,
+          "Satin": 0.0513,
+          "Velvet": 0.0603,
+          "Other": 0.8201
+        }
+      },
+      {
+        "path": "phase1/wikimedia_t2/Other_015.jpg",
+        "label": "Other",
+        "matches": [],
+        "warning": "Possible unsupported fabric",
+        "top": "Other",
+        "scores": {
+          "Denim": 0.0028,
+          "Lace": 0.0129,
+          "Satin": 0.0324,
+          "Velvet": 0.0022,
+          "Other": 0.9497
+        }
+      }
+    ]
+  }
+}

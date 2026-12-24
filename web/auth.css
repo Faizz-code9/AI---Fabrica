@@ -26,6 +26,10 @@ input::placeholder{color:#727d74}
 @keyframes exit{to{transform:translateY(-13px) scale(.985);opacity:0}}
 @keyframes stitch{to{stroke-dashoffset:-260}}
 @keyframes drift{to{transform:scale(1.13) translateX(3%)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  button:hover,button:active{transform:none}
+}
 @media(max-width:800px){
 body{padding:14px}.shell{grid-template-columns:100%;max-width:520px;border-radius:23px}
 .art{min-height:113px;padding:26px;justify-content:center}.story{display:none}.thread{top:-36%;width:64%;left:52%}

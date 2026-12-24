@@ -60,6 +60,12 @@ phase1/review-*.png
 phase1/review-*.html
 
 phase4/staging_data/
+phase1/v5_review/*.jpg
+phase3/phone_review/*.jpg
+phase3/phone_review/**/*.json
+!phase3/phone_review/shortlist.json
+phase3/phone_review/batch2/*.jpg
+!phase3/phone_review/batch2/shortlist.json
 
 # Temporary UI screenshots in root (optional local checks)
 desktop-check.png

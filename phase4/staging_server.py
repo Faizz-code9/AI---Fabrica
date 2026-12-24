@@ -5,11 +5,12 @@ Run in conda env 'aifabric':
 """
 import os
 import sys
-from functools import lru_cache
+from threading import Lock
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from PIL import Image
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -17,9 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 # Isolate staging accounts DB completely from live user accounts.
-staging_data = ROOT / "phase4" / "staging_data"
-staging_data.mkdir(parents=True, exist_ok=True)
-os.environ.setdefault("LOCALAPPDATA", str(staging_data))
+staging_data = Path(os.environ.get("LOOP_STAGE_DIR", ROOT / "phase4" / "staging_data"))
 
 import accounts  # noqa: E402
 from catalog import CATALOG as PROJECTS  # noqa: E402
@@ -29,6 +28,8 @@ SAMPLES = {"Denim": "Denim_01", "Satin": "Satin_09", "Velvet": "Velvet_00", "Lac
 STATIC = {"projects-a.png", "projects-b.png", "tailwind.js", "tailwind-license.txt", "studio.js", "studio.css", "auth.js", "auth.css"}
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+accounts.DB = staging_data / "TextileLoopAI" / "accounts.sqlite3"
+accounts.COOKIE = "loop_staging_session"
 accounts.initialize()
 app.include_router(accounts.router)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
@@ -43,12 +44,20 @@ async def local_only(request: Request, call_next):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Model-Version"] = "unfreeze_last2_fp32_q10"
+    response.headers["X-Fabric-Review"] = "satin"
     return response
 
 
-@lru_cache(maxsize=1)
+_model = None
+_load_lock = Lock()
+
+
 def model() -> StagingModel:
-    return StagingModel(device="cpu", dark_thresh=10.0, margin=0.0)
+    global _model
+    with _load_lock:
+        if _model is None:
+            _model = StagingModel(device="cpu", dark_thresh=10.0, margin=0.0)
+        return _model
 
 
 @app.get("/health")
@@ -85,11 +94,15 @@ def projects():
 
 def analyze(raw: bytes) -> dict:
     try:
-        out = model().analyze_bytes(raw)
+        backend = model()
+    except Exception as exc:
+        raise HTTPException(503, "Scanner unavailable. Choose your fabric manually or retry later.") from exc
+    try:
+        out = backend.analyze_bytes(raw)
         return {"matches": out["matches"], "warning": out["warning"]}
     except ValueError as e:
         raise HTTPException(422, str(e))
-    except Exception:
+    except (OSError, SyntaxError, Image.DecompressionBombError):
         raise HTTPException(422, "Could not read that photo. Try another file.")
 
 
@@ -114,4 +127,4 @@ def static_file(asset: str):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=8766)
+    uvicorn.run(app, host="127.0.0.1", port=int(os.environ.get("LOOP_STAGE_PORT", 8766)))

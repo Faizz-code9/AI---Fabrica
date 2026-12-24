@@ -5,6 +5,33 @@
 
 > **Honest scope note:** All datasets below are historical diagnostics or pilot splits — **none** were trained on during Phase 1 v4 (`holdout`, `texture_check`, `mendeley`, `kaggle` are strictly excluded from `train`). A fresh, openly licensed phone-photo set with `≥50` distinct physical items for **each** of Denim, Lace, Satin, Velvet, and unsupported fabrics is still required before claiming full production accuracy.
 
+## Current comparison on identical files
+
+[Paired results](paired_metrics.json) use the exact 49 filenames in [the baseline log](../experiment/holdout_live.csv). The candidate was rerun with unchanged weights and thresholds. The live predictions are historical. On 34 supported items, correct predictions increased from 24 (70.6%) to 29 (85.3%). Five previously withheld images were recognized correctly, three Velvet and two Satin. Two other withheld items, Denim and Velvet, became incorrect Satin suggestions. Denim recall was 6/8, below the proposed 80% target. The candidate took 180.2 ms median and 201.6 ms p95 for warm CPU inference including image processing.
+
+Unsupported errors increased from 2/15 to 3/15. All three were Chiffon predicted as Satin. The additional error was Chiffon_05. The pilot and Kaggle reruns confirmed 43/44 supported with 2/16 unsupported errors and 18/20 Denim with 0/24 unsupported errors respectively. These diagnostics have been reviewed repeatedly and cannot establish general phone accuracy.
+
+## Validation stress test
+
+[Detailed predictions](validation_stress.json) cover the same 37 validation files under six conditions. Each transformed view uses a 1024 px maximum side and JPEG quality 92 unless specified. Changes include the effects of resizing and re-encoding. The 222 predictions represent 37 source files.
+
+| Condition | Correct / 28 supported | Withheld / 28 | Wrong style / 28 | False suggestions / 9 unsupported |
+|---|---:|---:|---:|---:|
+| Original | 26 | 0 | 2 | 1 |
+| JPEG quality 35 | 24 | 3 | 1 | 1 |
+| Brightness ×0.55 | 22 | 4 | 2 | 1 |
+| Brightness ×1.35 | 23 | 2 | 3 | 1 |
+| Gaussian blur | 18 | 8 | 2 | 0 |
+| Rotated 90 degrees | 22 | 3 | 3 | 2 |
+
+Blur reduced Velvet from 5/5 to 2/5. Both wrong style predictions under blur were Velvet labeled Satin. A simulated minimum Satin score of 0.70 on original validation images removed two correct suggestions and one wrong suggestion. It left the unsupported error (Lace) unchanged. Keep the existing threshold. The staging prompt helps users check for Chiffon and does not change the scores.
+
+Run `python phase3/stress_validation.py` and `python phase3/run_phase3_diag.py` in the aifabric environment. These regenerate the two current JSON reports. Preserve the original report below for comparison.
+
+## Historical evaluation on 50 catalogue files
+
+The original run included an extra Lace file. Use the paired results above for baseline comparisons.
+
 ## Side-by-side summary vs. live baseline
 
 | Evaluation set | Metric | Live baseline (`INT8, q18`) | Candidate (`fp32, q10`) | 95% Wilson CI (candidate) |
@@ -53,4 +80,4 @@ Confusion matrix `[Denim, Lace, Satin, Velvet, Other]`:
 | ≤10% false suggestions on unsupported | `kaggle_phone` **0.0% (0/24)**, `pilot_test` **12.5% (2/16)**, `holdout` **20.0% (3/15)** | **Mixed** *(phone hard negs 0%; FabNet catalogue Satin FPs 3/15)* |
 | Responsive local CPU use | **178.8 ms median / 219.2 ms p95** (cold start **2.6 s**) | **Met** *(faster than live baseline)* |
 
-Raw JSON: [diagnostic_metrics.json](diagnostic_metrics.json). Repro: `C:\Users\acer\miniconda3\envs\aifabric\python.exe phase3/run_phase3_diag.py`.
+Original results are archived in [diagnostic_metrics.json](diagnostic_metrics.json).

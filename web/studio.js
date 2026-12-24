@@ -1,6 +1,7 @@
 const $=id=>document.getElementById(id);
 const dialog=document.querySelector('dialog');
 let stream,photo,run=0,projects;
+let reviewSatin=false;
 const samples=['Denim','Satin','Velvet','Lace'];
 const icon=(path)=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
 const cameraIcon=icon('M3 6h4l2-3h6l2 3h4v15H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0');
@@ -33,21 +34,37 @@ function home(){
 function fail(message){home();$('error').className='warning';$('error').textContent=message}
 async function camera(){
   const ticket=++run;
-  show(1,'<h2>Frame your fabric</h2><video autoplay playsinline muted></video><button class="primary w-full" id="snap" disabled>Take photo</button>'+back);
+  show(1,`<h2>Frame your fabric</h2>
+    <p class="muted">Fill the square with one fabric. Keep seams and labels outside the frame.</p>
+    <div class="viewfinder"><video aria-label="Live fabric preview" autoplay playsinline muted></video></div>
+    <p id="cameraTip" role="status">Starting camera…</p>
+    <button class="primary w-full mt-3" id="snap" disabled>Take photo</button>`+back);
+  $('screen').scrollIntoView({block:'nearest'});
   try{
-    const live=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+    const live=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:960}},audio:false});
     if(ticket!==run){live.getTracks().forEach(t=>t.stop());return}
     stream=live;
     const video=document.querySelector('video');
     video.srcObject=stream; await video.play();
     if(ticket!==run)return;
+    $('cameraTip').textContent='Use even light and hold still until the texture looks sharp.';
     $('snap').disabled=false;
     $('snap').onclick=()=>{
-      const c=document.createElement('canvas');c.width=video.videoWidth;c.height=video.videoHeight;
-      c.getContext('2d').drawImage(video,0,0);stop();
+      const w=video.videoWidth,h=video.videoHeight,side=Math.min(w,h);
+      if(side<150)return fail('Camera resolution is too low. Choose a higher-resolution photo.');
+      $('snap').disabled=true;
+      const c=document.createElement('canvas');
+      c.width=c.height=Math.min(side,1600);
+      c.getContext('2d').drawImage(video,(w-side)/2,(h-side)/2,side,side,0,0,c.width,c.height);
+      stop();
       c.toBlob(blob=>{if(ticket===run)scan(blob)},'image/jpeg',.94);
     };
-  }catch{if(ticket===run) fail('Camera unavailable. Check camera permissions or choose a saved photo.')}
+  }catch(err){
+    if(ticket!==run)return;
+    fail(err.name==='NotAllowedError'?'Check camera permissions or choose a saved photo.':
+      err.name==='NotReadableError'?'Close other apps using your camera and try again.':
+      'Camera unavailable. Choose a saved photo or select your fabric manually.');
+  }
 }
 async function scan(blob){
   if(!blob||blob.size>10485760)return fail('Choose an image up to 10 MB.');
@@ -70,14 +87,20 @@ function details(matches,warning,chosen='',size=[],condition=0){
   stop();
   show(2,`<h2>Check your fabric</h2>
   ${photo?'<img class="rounded-xl w-full h-28 object-cover mb-3" alt="Selected fabric" src="'+photo+'">':''}
-  ${warning?'<p class="warning">'+warning+'. Choose manually or <button class="link" id="retry">try another photo</button>.</p>':''}
+  ${reviewSatin && matches[0]==='Satin'?'<aside id="satinCheck" class="warning"><strong>Check the fabric in the light.</strong> Satin often has a smooth, glossy face. If the piece is sheer and slightly grainy, it may be chiffon. <button type="button" class="link" id="chooseChiffon">Select Chiffon</button> or <button type="button" class="link" id="retry">try a sharper photo</button>.</aside>':''}
+  ${warning?'<p class="warning"><span id="scanWarning"></span> Choose manually or <button class="link" id="retry">try another photo</button>.</p>':''}
   ${matches.length?'<p class="muted text-sm">Closest looks, in order. Confirm by sight and touch.</p><div class="flex flex-wrap gap-2 mt-3">'+matches.map((m,i)=>'<button class="chip" data-label="'+m+'">'+(i+1)+' · '+m+'</button>').join('')+'</div>':''}
   <p class="text-xs muted mt-2">A photo can suggest a style but cannot confirm fibre content.</p><form id="measure"><label>Fabric style<select required id="fabric"><option value="">Choose a style</option>${styles().map(x=>'<option>'+x+'</option>').join('')}</select></label>
   <label>Condition<select id="condition"><option>Clean and intact</option><option>Some damage</option><option>Needs cleaning or repair</option></select></label>
   <p class="text-sm muted mt-4" id="tip">Measure one usable rectangle, excluding holes and seams.</p>
   <div class="grid grid-cols-2 gap-4" id="dimensions">${['Width','Height'].map((s,i)=>'<label>'+s+' (cm)<input type="number" id="d'+i+'" min="0.1" max="10000" step="0.1" required value="'+(size[i]||'')+'"></label>').join('')}</div>
   <button class="primary w-full mt-5" id="find">Find a project →</button></form>${back}`);
+  if($('scanWarning')) $('scanWarning').textContent=warning.replace(/[.]+$/,'')+'.';
   if($('retry')) $('retry').onclick=home;
+  if($('chooseChiffon')) $('chooseChiffon').onclick=()=>{
+    $('fabric').value='Chiffon';
+    $('fabric').focus();
+  };
   $('fabric').value=chosen;
   document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('fabric').value=b.dataset.label});
   $('condition').onchange=()=>{
@@ -92,8 +115,7 @@ function details(matches,warning,chosen='',size=[],condition=0){
     const label=$('fabric').value,w=+$('d0').value,h=+$('d1').value;
     const savedCondition=$('condition').selectedIndex;
     const options=Object.keys(projects).filter(key=>{
-      const [,a,b]=projects[key];
-      return styleOf(key)===label && Math.min(w,h)>=Math.min(a,b) && Math.max(w,h)>=Math.max(a,b);
+      return styleOf(key)===label && fitProject(key,w,h);
     });
     const plan=options.length?
       '<div class="mt-4"><strong>'+options.length+' fitting '+(options.length===1?'project':'projects')+'</strong><p class="text-sm muted">Choose one for this '+(savedCondition?'undamaged area':'piece')+'. Times are estimates.</p></div>'+
@@ -101,14 +123,14 @@ function details(matches,warning,chosen='',size=[],condition=0){
       '<h2>Save this small piece</h2><p>None of the five '+label.toLowerCase()+' patterns fits this rectangle. Try a scrap collage instead.</p><ol class="list-decimal pl-5 mt-5"><li>Arrange scraps on a backing cloth.</li><li>Overlap raw edges.</li><li>Secure each piece with small stitches.</li></ol>';
     const summary='<p class="muted mt-4 text-sm">'+(matches.length?'First match: '+matches[0]+' · ':'')+'Selected: '+label+' · '+w+' × '+h+' cm</p>';
     const actions='<div id="feedback" class="mt-4 text-sm">Was this suggestion useful? <button class="link" data-vote="yes">Yes</button> / <button class="link" data-vote="no">No</button></div>';
-    show(3,summary+plan+actions+'<button class="primary w-full mt-6" id="edit">Change fabric or size</button>'+back);
-    let choice=options[0]||label;
+    show(3,summary+plan+(options.length?actions:'')+'<button class="primary w-full mt-6" id="edit">Change fabric or size</button>'+back);
+    let choice;
     const select=key=>{
       choice=key;
       document.querySelectorAll('[data-option]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.option===key)));
-      $('chosenGuide').innerHTML='<div class="appear">'+guide(key)+'</div>';
+      $('chosenGuide').innerHTML='<div class="appear">'+guide(key,fitProject(key,w,h))+'</div>';
     };
-    if(options.length)select(choice);
+    if(options.length)select(options[0]);
     document.querySelectorAll('[data-option]').forEach(btn=>btn.onclick=()=>{select(btn.dataset.option);$('chosenGuide').scrollIntoView({block:'nearest'})});
     $('screen').scrollIntoView({block:'start'});
     document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=async()=>{
@@ -121,6 +143,12 @@ function details(matches,warning,chosen='',size=[],condition=0){
   };
 }
 const styleOf=key=>key.split(':')[0];
+function fitProject(key,w,h){
+  const [,a,b]=projects[key];
+  if(w>=a && h>=b)return {rotated:false};
+  if(w>=b && h>=a)return {rotated:true};
+  return null;
+}
 const styles=()=>Object.keys(projects).filter(k=>!k.includes(':')).sort();
 const previewRows=['Denim','Lace','Velvet','Satin','Corduroy','Fleece','Mesh','Chiffon','Knitted','Terry Cloth'];
 function preview(key){
@@ -131,16 +159,18 @@ function option(key){
   const [title,w,h,,time]=projects[key];
   return '<button data-option="'+key+'">'+preview(key)+'<strong>'+title+'</strong><small>'+w+' × '+h+' cm · '+time+' min</small></button>';
 }
-function guide(label){
+function guide(label,fit){
   const [name,w,h,steps,minutes,supplies]=projects[label];
-  const scale=Math.min(155/w,100/h),x=w*scale,y=h*scale;
+  const [across,down]=fit?.rotated?[h,w]:[w,h];
+  const scale=Math.min(155/across,100/down),x=across*scale,y=down*scale;
   return `<figure class="finished">${preview(label)}<figcaption>AI illustration · Actual results may vary</figcaption></figure><h2>${name}</h2><p>${styleOf(label)} · Cut one ${w} × ${h} cm piece</p>
   <p class="muted text-sm mt-2">About ${minutes} min · ${minutes>=35?'Intermediate':'Beginner'}</p>
   <p class="mt-2 text-sm"><strong>Gather</strong> · ${supplies}. Keep scissors, a ruler and sewing supplies nearby.</p>
-  <svg class="mt-4 w-full rounded-xl bg-[#eff3e9]" viewBox="0 0 320 148" role="img" aria-label="Cutting layout, ${w} by ${h} centimetres">
+  ${fit?.rotated?'<p class="warning" id="rotateGuide">Turn the pattern 90° to fit. Check the grain, stretch and pile before cutting.</p>':''}
+  <svg class="mt-4 w-full rounded-xl bg-[#eff3e9]" viewBox="0 0 320 148" role="img" aria-label="Cutting layout, ${across} by ${down} centimetres">
   <g transform="translate(${160-x/2} ${80-y/2})"><rect width="${x}" height="${y}" fill="#36725f" rx="2"/>
   <rect x="4" y="4" width="${x-8}" height="${y-8}" stroke="#fff" fill="none" stroke-dasharray="3 3"/>
-  <text x="${x/2}" y="-9" font-size="11" text-anchor="middle">${w} cm</text><text x="${x+9}" y="${y/2+4}" font-size="11">${h} cm</text></g></svg>
+  <text x="${x/2}" y="-9" font-size="11" text-anchor="middle">${across} cm</text><text x="${x+9}" y="${y/2+4}" font-size="11">${down} cm</text></g></svg>
   <button class="outlineBtn mt-4" data-save="${label}">${saveText(label)}</button> <button class="link ml-2 mt-3" data-download="${label}">Download guide</button>
   <h3>How to make it</h3><ol class="list-decimal pl-5 space-y-2">${steps.split(/\. /).map(s=>'<li>'+s.replace(/\.?$/,'.')+'</li>').join('')}</ol><small class="block mt-4">Check the grain and stretch before cutting. Allow for any extra lining or trim.</small>`;
 }
@@ -164,7 +194,8 @@ document.addEventListener('click',e=>{
   if(!btn)return;
   const key=btn.dataset.download;
   const [title,w,h,steps,time,materials]=projects[key];
-  const text=[title,styleOf(key)+' · '+w+' × '+h+' cm · about '+time+' min',materials,'',steps,'','Check grain and stretch before cutting.','Textile Loop AI'].join('\n');
+  const rotation=btn.closest('#chosenGuide')?.querySelector('#rotateGuide')?.textContent;
+  const text=[title,styleOf(key)+' · '+w+' × '+h+' cm · about '+time+' min',materials,'',steps,'',rotation||'Check grain and stretch before cutting.','Textile Loop AI'].join('\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
   a.download=title+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -173,6 +204,7 @@ $('library').onclick=()=>library();
 async function init(){
   try{
     const res=await fetch('/projects');
+    reviewSatin=res.headers.get('X-Fabric-Review')==='satin';
     if(res.status===401)return location.replace('/?mode=login');
     projects=await res.json();
     await refreshDashboard();

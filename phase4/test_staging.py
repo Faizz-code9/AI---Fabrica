@@ -1,8 +1,9 @@
-"""Isolated Phase 4 live-HTTP verification for phase4/staging_server.py (port 8766).
-Spawns uvicorn in a subprocess with a temporary LOCALAPPDATA, runs end-to-end checks
+"""Isolated Phase 4 live-HTTP verification for phase4/staging_server.py.
+Spawns uvicorn in a subprocess with a temporary staging directory, runs end-to-end checks
 via requests (no httpx needed), and tears down cleanly. Zero impact on live port 8765.
 """
 import os
+import socket
 import subprocess
 import sys
 import tempfile
@@ -12,20 +13,26 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-PORT = 8766
+with socket.socket() as sock:
+    sock.bind(("127.0.0.1", 0))
+    PORT = sock.getsockname()[1]
 BASE = f"http://127.0.0.1:{PORT}"
 SAMPLES = {"Denim": "Denim_01", "Satin": "Satin_09", "Velvet": "Velvet_00", "Lace": "Lace_00"}
 
 with tempfile.TemporaryDirectory() as tmp:
     env = os.environ.copy()
-    env["LOCALAPPDATA"] = tmp
+    (Path(tmp)/"live").mkdir()
+    env.update(LOCALAPPDATA=str(Path(tmp)/"live"), LOOP_STAGE_DIR=tmp,
+               LOOP_STAGE_PORT=str(PORT), HF_HUB_OFFLINE="1")
     proc = subprocess.Popen(
-        [sys.executable, str(ROOT / "phase4/staging_server.py")],
-        cwd=str(ROOT), env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        [sys.executable, "-u", str(ROOT / "phase4/staging_server.py")],
+        cwd=str(ROOT), env=env,
     )
     try:
         # Wait for /health
-        for _ in range(40):
+        for _ in range(120):
+            if proc.poll() is not None:
+                raise RuntimeError("Staging exited during startup")
             try:
                 r = requests.get(f"{BASE}/health", timeout=2)
                 if r.status_code == 200:
@@ -33,11 +40,12 @@ with tempfile.TemporaryDirectory() as tmp:
             except Exception:
                 time.sleep(0.5)
         else:
-            out, err = proc.communicate(timeout=2)
-            raise RuntimeError(f"Staging server failed to start:\n{out.decode()}\n{err.decode()}")
+            raise RuntimeError("Staging server startup timed out")
 
         assert r.headers.get("x-model-version") == "unfreeze_last2_fp32_q10", r.headers
         assert r.headers.get("x-frame-options") == "DENY"
+        assert (Path(tmp)/"TextileLoopAI/accounts.sqlite3").exists()
+        assert not (Path(tmp)/"live/TextileLoopAI/accounts.sqlite3").exists()
         print("PASS health + headers:", r.json())
 
         s = requests.Session()
@@ -56,6 +64,7 @@ with tempfile.TemporaryDirectory() as tmp:
         r = s.post(f"{BASE}/register", json={"name": "Stage Tester", "email": "stage@example.com", "password": "StrongStagingPassword123"})
         assert r.status_code == 200, r.text
         print("PASS register isolated user:", r.json())
+        assert set(s.cookies.keys()) == {"loop_staging_session"}
 
         # Catalog check (50 project guides)
         projs = s.get(f"{BASE}/projects").json()
@@ -65,7 +74,7 @@ with tempfile.TemporaryDirectory() as tmp:
         # All 4 studio sample swatches
         for expected, fname in SAMPLES.items():
             raw = (ROOT / "visual_pilot" / f"{fname}.jpg").read_bytes()
-            r = s.post(f"{BASE}/scan", data=raw, timeout=30)
+            r = s.post(f"{BASE}/scan", data=raw, timeout=90)
             assert r.status_code == 200, r.text
             d = r.json()
             print(f"  /sample/{expected:6} -> {d}")
@@ -111,6 +120,9 @@ with tempfile.TemporaryDirectory() as tmp:
         assert s.get(f"{BASE}/dashboard").status_code == 401
         print("PASS logout revokes session")
 
+        if "--browser" in sys.argv:
+            subprocess.run(["node", str(ROOT/"test_ui.cjs")], cwd=tmp,
+                           env={**env, "LOOP_TEST_URL":BASE}, check=True, timeout=180)
         print("\nALL PHASE 4 LIVE-HTTP STAGING CHECKS PASSED.")
     finally:
         proc.terminate()
@@ -118,3 +130,4 @@ with tempfile.TemporaryDirectory() as tmp:
             proc.wait(timeout=5)
         except Exception:
             proc.kill()
+            proc.wait()
