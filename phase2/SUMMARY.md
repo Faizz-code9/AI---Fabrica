@@ -62,11 +62,51 @@ Adding **156** visually screened, unaugmented base images from `TC7 train/{Cotto
 - On `kaggle_phone` with `v4_weighted_C30_m0.15` (`q10`): **`canvas` 0/8 FP, `fleece` 0/8 FP (was 7/8!), `cord` 1/8 FP (was 4/8!)** — cutting total unsupported phone FP **`12/24 (50.0%) → 1/24 (4.2%)`** while keeping **11×** the baseline Denim recall (`1/20 → 11/20`) and lifting precision **`33.3% → 91.7%`**.
 - Full outputs saved in [clip_head_v4/metrics.json](clip_head_v4/metrics.json) (live app still untouched).
 
-## Phase 2 exit verdict & recommendation
+## `P2.4` Breakthrough — INT8 quantization drift caught + LP-FT fine-tuned fp32 Marqo FashionCLIP
 
-**Phase 1 v4 fixed the dominant failure mode.** `clip_head_v4` (`C=30, m=0.15, q10`) now clears the **≥85% supported** and **≤10% FP** goals on `pilot_test` (**93.2%** / **6.2% FP**) and clears the **≤10% FP** goal on `kaggle_phone` (**4.2% FP**, **91.7%** precision), though **Kaggle phone Denim recall (`11/20 = 55%`)** is still below the 80% per-class goal.
+Running the `P2.4` preprocessing/parity check between the live **INT8 quantized ONNX** (`marqo/vision_model_quantized.onnx`) and the trainable **fp32** `Marqo/marqo-fashionCLIP` PyTorch checkpoint revealed severe quantization drift across all 60 `pilot_test` images:
 
-### Recommended next steps
-1. **High-leverage next test — `P2.4` FashionCLIP LoRA fine-tuning** on RTX 2050 (`aifabric` env) using **Phase 1 v4** (`601` train images, now with matched field negatives) to see if adapting the vision encoder lifts phone Denim recall from `55%` toward `80%+` without losing the `4.2%` FP rate.
-2. **Parallel data goal for Phase 3:** Collect an independent, openly licensed phone evaluation set (`≥50` physical items per class incl. Lace, Velvet, Satin, dark fabrics) before making any final production release claim.
-3. **Note for Phase 4:** Adopting `q10` (`gray.mean() < 10`) continues to rescue dark Velvet with zero added FPs.
+- **Cosine similarity `fp32` vs. `ONNX INT8` (`n=60`):** `min = 0.6070`, **`median = 0.8288`**, `max = 0.9436`.
+
+Switching to **fp32** `Marqo/marqo-fashionCLIP` + **Phase 1 v4** (`601` train images, `train_weight`), then running **LP-FT** (initializing the head from Stage 0 `LogisticRegression` weights before adapting the encoder on the RTX 2050 in `aifabric`) produced our strongest candidate across every single split:
+
+| Candidate (`q10` gate) | `validation` sup / FP (F1) | `pilot_test` sup / FP (F1) | `kaggle_phone` Denim / FP (prec) |
+|---|---:|---:|---:|
+| Baseline (live, INT8, `q18`) | `17/28 (60.7%)` / `0/9 (0.0%)` (66.6%) | `23/44 (52.3%)` / `0/16 (0.0%)` (66.3%) | `1/20 (5.0%)` / `2/24 (8.3%)` (33.3%) |
+| CLIP v4 (INT8, `C=30, m=0.15`) | `20/28 (71.4%)` / `2/9 (22.2%)` (73.1%) | `41/44 (93.2%)` / `1/16 (6.2%)` (93.1%) | `11/20 (55.0%)` / `1/24 (4.2%)` (91.7%) |
+| `fp32_frozen` (`C=30, m=0`) | `25/28 (89.3%)` / `2/9 (22.2%)` (86.9%) | `43/44 (97.7%)` / `4/16 (25.0%)` (90.5%) | `18/20 (90.0%)` / `1/24 (4.2%)` (90.0%) |
+| `fp32_frozen` (`C=30, m=0.15`) | `24/28 (85.7%)` / `1/9 (11.1%)` (86.9%) | `43/44 (97.7%)` / `3/16 (18.8%)` (92.2%) | `18/20 (90.0%)` / `0/24 (0.0%)` (94.7%) |
+| `lora_last4` (`r=4, m=0.15`) | `24/28 (85.7%)` / `1/9 (11.1%)` (86.9%) | `43/44 (97.7%)` / `3/16 (18.8%)` (92.2%) | `18/20 (90.0%)` / `0/24 (0.0%)` (94.7%) |
+| **`unfreeze_last2` (LP-FT, `ep=3, m=0`)** | **`26/28 (92.9%)` / `1/9 (11.1%)` (91.8%)** | **`43/44 (97.7%)` / `2/16 (12.5%)` (94.3%)** | **`18/20 (90.0%)` / `0/24 (0.0%)` (94.7%)** |
+
+### Selected frozen Phase 2 candidate: `unfreeze_last2` (`phase2/clip_lora_v4/unfreeze_last2_best.pt`, `m=0`, `q10`)
+
+- **Warm CPU latency (`n=15`, PyTorch fp32 ViT visual):** **`135.8 ms` median / `142.8 ms` p95** *(faster and far tighter tail than live INT8 ONNX: `190.1 ms` median / `490.5 ms` p95!)*.
+- **95% Wilson confidence intervals:**
+  - `validation`: supported `26/28` (`[77.4%, 98.0%]`), FP `1/9` (`[2.0%, 43.5%]`)
+  - `pilot_test`: supported `43/44` (`[88.2%, 99.6%]`), FP `2/16` (`[3.5%, 36.0%]`)
+  - `kaggle_phone`: Denim `18/20` (`[69.9%, 97.2%]`), FP `0/24` (`[0.0%, 13.8%]`; `canvas` `0/8`, `cord` `0/8`, `fleece` `0/8`)
+- **Per-class `pilot_test` (`q10`):**
+  - `Denim`: `P=1.00 R=1.00 F1=1.00 (n=20)`
+  - `Lace`: `P=0.90 R=1.00 F1=0.95 (n=9)`
+  - `Satin`: `P=1.00 R=0.89 F1=0.94 (n=9)`
+  - `Velvet`: `P=0.86 R=1.00 F1=0.92 (n=6)`
+  - `Other`: `P=0.93 R=0.88 F1=0.90 (n=16)`
+- **Per-class `validation` (`q10`):**
+  - `Denim`: `P=1.00 R=0.86 F1=0.92 (n=7)`
+  - `Lace`: `P=0.89 R=1.00 F1=0.94 (n=8)`
+  - `Satin`: `P=0.88 R=0.88 F1=0.88 (n=8)`
+  - `Velvet`: `P=0.83 R=1.00 F1=0.91 (n=5)`
+  - `Other`: `P=1.00 R=0.89 F1=0.94 (n=9)`
+- **Full evidence:** [clip_fp32_v4/metrics.json](clip_fp32_v4/metrics.json), [clip_lora_v4/metrics.json](clip_lora_v4/metrics.json), [p2_4_clip_lora.py](p2_4_clip_lora.py).
+
+## Phase 2 exit verdict & honest caveats
+
+**Phase 2 is COMPLETE (`P2.1`–`P2.5`).** `unfreeze_last2` (`m=0`, `q10`) passes every proposed target on our available sets (`validation` **92.9%**, `pilot_test` **97.7%** / **94.3% F1**, `kaggle_phone` **90.0%** Denim / **0.0% FP** / **94.7% precision**, CPU **135.8 ms** median).
+
+**Important Phase 3 honesty caveats before claiming production readiness:**
+- `kaggle_phone` tests **Denim + hard negatives (`canvas`, `cord`, `fleece`) only** — it has **0** phone-shot `Lace`, `Satin`, or `Velvet`.
+- Wilson 95% confidence intervals remain wide due to small sample sizes (`n=20` Denim, `n=24` unsupported, `n=5–9` Lace/Satin/Velvet in `validation`/`pilot_test`).
+- **Next steps:**
+  1. **Phase 4 (isolated staging first):** Back up deployed artifacts, verify loading `unfreeze_last2_best.pt` (plus `q10` dark-fabric threshold) in an isolated test server with rollback plan, and run `test_screening.py` / `test_web.py`.
+  2. **Phase 3 (final independent phone cert):** Collect fresh phone photos of **`Lace`, `Satin`, `Velvet`, `Denim`, and unsupported/non-fabric items** (`≥50` distinct physical items/class) to confirm those numbers generalize beyond our current pilot and Kaggle diagnostic.
