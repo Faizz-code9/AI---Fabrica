@@ -1,6 +1,6 @@
 # Textile Loop AI pilot report
 
-24 December 2026 · [Demo guide](DEMO.md) · [Presentation](Textile_Loop_AI_Pilot.pptx) · [Model card](../MODEL.md)
+24 December 2026 · [Demo guide](DEMO.md) · [Presentation](Textile_Loop_AI_Pilot.pptx) · [Model card](../docs/history/MODEL.md)
 
 **Decision — demonstrate v4 locally and keep the current live model.** On the same 49 catalogue images, v4 identified five more supported samples correctly and made one additional false suggestion. All three false suggestions were Chiffon labelled Satin. That error matters because a user may choose a project based on the wrong fabric.
 

@@ -85,6 +85,11 @@ These are goals, not achieved results. Compare against the baseline at comparabl
 - [ ] Run practical fit checks and sewing trials for recommended projects. Collect feedback on ease of use and recommendation suitability. Record failures and fixes.
 - [ ] Update model documentation, dataset credits, limitations, architecture diagram, final report, PPT and demo using measured results. Keep previous results labelled by model version.
 
+## Phase 6 · Bonus features (planned, post-cleanup)
+
+1. **AI Defect / Stain Detector *(next bonus feature)*:** Reuse the existing **fp32 Marqo FashionCLIP** embedding (`0 ms` extra encoder cost) with a lightweight **Clean vs. Spot/Defect** head trained on properly licensed phone data (starting from **Mendeley `FabricSpotDefect v1`**, CC BY 4.0 — source balanced *clean* examples before training). Pre-suggest the **Condition** dropdown while letting users confirm or override.
+2. **Reference-object Auto Size Measurement *(deferred)*:** Optional guide asking the user to place a known object (credit card, coin, ruler) beside the scrap and estimate real-world cm with OpenCV perspective correction.
+
 ## Checkpoint and decision log
 
 | Checkpoint | Decision and evidence | Resume action |
@@ -104,5 +109,6 @@ These are goals, not achieved results. Compare against the baseline at comparabl
 | 2026-12-24 · Release step 3 collection | 88 Commons leads, 15 originals checked, five Other items reserved. See [review decisions](phase3/phone_review/review.csv). No training or scoring. | Seek labelled phone close-ups of the four supported styles and more varied negatives. |
 | 2026-12-24 · Release step 3 batch 2 | Six new phone originals reviewed. Three Lace photos reserved. Independent set now 8/300, unscored. | Prioritize independently labelled Denim, Velvet and Satin phone close-ups. |
 | 2026-12-24 · Release step 4 | Shared web assets updated for square camera capture, mobile sizing, reduced motion and rotated patterns. Staging HTTP and Chrome passed. 350 sizing cases across 50 patterns. | Run [physical trials](phase4/PRACTICAL_QA.md) and continue phone collection. |
+| 2026-12-24 · UI polish & repo cleanup | Lowered min password length `12 → 8`; added relative confidence `%` & `.active` chip highlight; moved sprite URLs to CSS classes + preloaded + enabled 1h image cache. Reorganized root (`67 → 15` files) into `scripts/collection/`, `scripts/eval_legacy/`, `docs/{history,presentations,screenshots}/`, and `legacy/`; updated [README.md](README.md) and added Phase 6 bonus roadmap (AI defect/stain detector next). | Verify all checks green, commit locally, then begin Phase 6 **AI Defect / Stain Detector** using `Mendeley FabricSpotDefect v1`. |
 
 Add a dated row after each milestone or experiment. Include dataset version, files changed, test outcome, blocker and next task. Never replace a failed result with an optimistic target.

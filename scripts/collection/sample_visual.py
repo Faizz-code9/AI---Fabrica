@@ -18,11 +18,11 @@ def save(pair):
     assert zlib.crc32(raw)==item.CRC
     path.write_bytes(raw)
 if __name__=='__main__':
-    if not Path('fabnet_index.bin').exists():
+    if not Path('legacy/fabnet_index.bin').exists():
         r=requests.get(url,headers={'Range':'bytes=1671285719-1673285718'},timeout=45)
         assert r.status_code==206
-        Path('fabnet_index.bin').write_bytes(r.content)
-    entries=zipfile.ZipFile('fabnet_index.bin').infolist()
+        Path('legacy/fabnet_index.bin').write_bytes(r.content)
+    entries=zipfile.ZipFile('legacy/fabnet_index.bin').infolist()
     used={row[1] for row in csv.reader(open('evaluation/sources.csv',encoding='utf8'))}
     labels=['Denim','Lace','Velvet','Satin']
     rng=random.Random(72)

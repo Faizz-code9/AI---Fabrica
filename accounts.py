@@ -86,8 +86,8 @@ def authenticate(data: Credentials, request: Request, response: Response):
         if request.url.path == '/register':
             if not 1 <= len(name) <= 60:
                 raise HTTPException(422, 'Enter a name of up to 60 characters.')
-            if len(password)<12 or not password.strip():
-                raise HTTPException(422, 'Use at least 12 characters for your password.')
+            if len(password)<8 or not password.strip():
+                raise HTTPException(422, 'Use at least 8 characters for your password.')
             salt = secrets.token_bytes(16)
             try:
                 uid = db.execute('INSERT INTO users(name,email,salt,password_hash) VALUES(?,?,?,?)',

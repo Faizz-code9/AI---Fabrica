@@ -9,7 +9,7 @@ tags='denim lace velvet satin knit fleece mesh corduroy chiffon'.split()
 rng=random.Random(814)
 pairs=[]
 for tag in tags:
-    choices=[i for i in zipfile.ZipFile('fabnet_index.bin').infolist()
+    choices=[i for i in zipfile.ZipFile('legacy/fabnet_index.bin').infolist()
              if i.filename not in used and i.filename.endswith('.jpg')
              and set(re.findall('[a-z]+',i.filename.lower())).intersection(tags)=={tag}]
     label='Knitted' if tag=='knit' else tag.title()

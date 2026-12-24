@@ -9,7 +9,7 @@ pairs=[]
 rng=random.Random(108)
 for tag,limit in [('velvet',30),('satin',36),('chiffon',15),('knit',12),('fleece',10)]:
     choices=[]
-    for i in zipfile.ZipFile('fabnet_index.bin').infolist():
+    for i in zipfile.ZipFile('legacy/fabnet_index.bin').infolist():
         n=i.filename.split('/')[-1].lower()
         if not n.endswith('.jpg') or i.filename.split('/')[-1] in used:continue
         if set(re.findall('[a-z]+',n)).intersection(tags)!={tag}:continue

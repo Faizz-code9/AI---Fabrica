@@ -1,7 +1,77 @@
 # Textile Loop AI
 
-Start with the [implementation plan and current checkpoint](IMPLEMENTATION_PLAN.md). Update its decision log before handing off work.
+Upcycling studio that identifies a fabric scrap's visible style (`Denim`, `Lace`, `Satin`, `Velvet`, or `Other` / manual among 10 styles), checks usable dimensions (with automatic 90° pattern rotation), and matches up to 50 sewing project guides.
 
-Run `python phase1_status.py` from this folder to check dataset staging. This command neither trains a model nor changes the live app.
+## Quick start (upgraded `v4` model — recommended)
 
-The local web app starts with `python server.py` at http://127.0.0.1:8765/ in the configured project environment.
+```powershell
+# Start upgraded fp32 Marqo FashionCLIP v4 studio (port 8766)
+C:\Users\acer\miniconda3\envs\aifabric\python.exe phase4/staging_server.py
+```
+Open **http://127.0.0.1:8766/** *(isolated account database under `phase4/staging_data/`, minimum 8-char password, shows relative confidence scores on top-3 chips)*.
+
+The original live baseline (`server.py`, INT8 ONNX, port `8765`) remains intact for comparison and rollback.
+
+## Project structure
+
+```text
+.
+├── server.py                  # Live baseline FastAPI server (port 8765, INT8 ONNX)
+├── accounts.py                # Local SQLite auth & revocable scrypt sessions
+├── catalog.py                 # 50 upcycling project guides (10 fabrics × 5)
+├── fashionclip.py             # Baseline quantized Marqo FashionCLIP ONNX helper
+├── screening.py               # Baseline quality gate & screening rules
+├── predict.py                 # Core fabric metadata & recommendation logic
+├── phase1_status.py           # Read-only Phase 1 v4 manifest & hash verifier
+├── check_phone_reserve.py     # Independent phone reserve verifier
+├── test_screening.py          # Baseline screening unit tests
+├── test_web.py / test_ui.cjs  # Web / Playwright UI checks
+│
+├── web/                       # Shared frontend (HTML5, Tailwind, JS, CSS, sprite sheets)
+├── marqo/                     # Baseline quantized ONNX model & tokenizer
+├── experiment/                # Baseline linear heads & historical holdout CSVs
+│
+├── phase1/                    # Dataset v4 manifest, audit, Dataset Card, sources
+├── phase2/                    # Model comparisons, v4/v5 trials, selected checkpoint
+├── phase3/                    # Paired eval report, blur stress test, phone reserve
+├── phase4/                    # Upgraded fp32 staging server, backup, rollout & QA docs
+├── phase5/                    # Final pilot report, check_demo.py & 15-slide PPTX deck
+│
+├── scripts/
+│   ├── collection/            # Data download, scraping, sampling & review sheet scripts
+│   └── eval_legacy/           # Earlier baseline training & evaluation scripts
+├── docs/
+│   ├── history/               # Earlier MODEL.md, SCREENING.md, PPT_REVIEW.md, PREVIEWS.md
+│   ├── presentations/         # Original editable deck (pre-pilot)
+│   └── screenshots/           # Local UI check screenshots (gitignored)
+├── legacy/                    # Archived non-commercial Keras CNN, fabnet index & logs
+│
+├── IMPLEMENTATION_PLAN.md     # Living roadmap, decisions & Phase 6 bonus features
+└── EXPERIMENT_TRACKER.md      # One-line log of every step & experiment
+```
+
+*(Data directories referenced by `phase1/manifest.csv` — `visual_pilot/`, `expanded/`, `holdout/`, `evaluation/`, `texture_check/`, `phone_test/` — remain at their original paths to preserve SHA-256 manifest integrity.)*
+
+## Key commands
+
+```powershell
+# Verify dataset v4 integrity (2,148 files, 0 leakage)
+python phase1_status.py --full
+
+# Verify backups, v4 weights, paired metrics, phone reserve & 15-slide PPTX
+python phase5/check_demo.py
+
+# Baseline unit tests
+python test_screening.py
+
+# End-to-end live-HTTP staging tests (random loopback port, temp DB)
+C:\Users\acer\miniconda3\envs\aifabric\python.exe phase4/test_staging.py
+```
+
+## Key docs
+
+- **[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)** — Master roadmap & decision log
+- **[EXPERIMENT_TRACKER.md](EXPERIMENT_TRACKER.md)** — One-line tracker for all 30+ steps
+- **[phase5/REPORT.md](phase5/REPORT.md)** — Pilot summary report
+- **[phase5/Textile_Loop_AI_Pilot.pptx](phase5/Textile_Loop_AI_Pilot.pptx)** — 15-slide presentation
+- **[phase4/ROLLOUT_GUIDE.md](phase4/ROLLOUT_GUIDE.md)** — Staging, rollout & rollback

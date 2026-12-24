@@ -25,8 +25,8 @@ function mode(next,animate=true){
   el('password').value='';
   visibility(false);
   el('password').autocomplete=login?'current-password':'new-password';
-  el('password').minLength=login?1:12;
-  el('password').placeholder=login?'Enter your password':'At least 12 characters';
+  el('password').minLength=login?1:8;
+  el('password').placeholder=login?'Enter your password':'At least 8 characters';
   history.replaceState(null,'',login?'/?mode=login':'/');
   if(animate&&!reduced.matches){
     const direction=login?1:-1;

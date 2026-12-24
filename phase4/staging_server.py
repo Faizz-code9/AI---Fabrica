@@ -40,7 +40,10 @@ async def local_only(request: Request, call_next):
     if request.method == "POST" and request.headers.get("origin", str(request.base_url).rstrip("/")) != str(request.base_url).rstrip("/"):
         return JSONResponse({"detail": "Invalid origin"}, status_code=403)
     response = await call_next(request)
-    response.headers["Cache-Control"] = "no-store"
+    if request.url.path.endswith((".png", ".jpg", ".webp")):
+        response.headers["Cache-Control"] = "private, max-age=3600"
+    else:
+        response.headers["Cache-Control"] = "no-store"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Model-Version"] = "unfreeze_last2_fp32_q10"
@@ -99,7 +102,7 @@ def analyze(raw: bytes) -> dict:
         raise HTTPException(503, "Scanner unavailable. Choose your fabric manually or retry later.") from exc
     try:
         out = backend.analyze_bytes(raw)
-        return {"matches": out["matches"], "warning": out["warning"]}
+        return {"matches": out["matches"], "warning": out["warning"], "scores": out.get("scores", {})}
     except ValueError as e:
         raise HTTPException(422, str(e))
     except (OSError, SyntaxError, Image.DecompressionBombError):

@@ -67,7 +67,8 @@ phase3/phone_review/**/*.json
 phase3/phone_review/batch2/*.jpg
 !phase3/phone_review/batch2/shortlist.json
 
-# Temporary UI screenshots in root (optional local checks)
+# Temporary UI screenshots (local checks only)
+docs/screenshots/*.png
 desktop-check.png
 mobile-check.png
 project-mobile.png

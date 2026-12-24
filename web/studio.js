@@ -77,20 +77,28 @@ async function scan(blob){
     const data=await response.json();
     if(ticket!==run)return;
     if(!response.ok)return fail(data.detail);
-    details(data.matches,data.warning); refreshDashboard();
+    details(data.matches,data.warning,'',[],0,data.scores||{}); refreshDashboard();
   }catch{if(ticket===run)fail('Scan unavailable. Retry or select your fabric manually.')}
 }
-function details(matches,warning,chosen='',size=[],condition=0){
+function details(matches,warning,chosen='',size=[],condition=0,scores={}){
   if(warning==='Possible non-fabric photo')warning='We could not isolate a fabric texture. Fill the frame with one fabric';
   if(warning==='Possible unsupported fabric')warning='No clear match among denim, lace, satin and velvet';
 
+  const hasScores=scores&&Object.keys(scores).length>0;
+  const chipText=(m,i)=>{
+    if(hasScores&&typeof scores[m]==='number'){
+      const pct=Math.round(scores[m]*100);
+      return `${i+1} · ${m} <span class="pct">${pct}%</span>`;
+    }
+    return `${i+1} · ${m}`;
+  };
   stop();
   show(2,`<h2>Check your fabric</h2>
   ${photo?'<img class="rounded-xl w-full h-28 object-cover mb-3" alt="Selected fabric" src="'+photo+'">':''}
   ${reviewSatin && matches[0]==='Satin'?'<aside id="satinCheck" class="warning"><strong>Check the fabric in the light.</strong> Satin often has a smooth, glossy face. If the piece is sheer and slightly grainy, it may be chiffon. <button type="button" class="link" id="chooseChiffon">Select Chiffon</button> or <button type="button" class="link" id="retry">try a sharper photo</button>.</aside>':''}
   ${warning?'<p class="warning"><span id="scanWarning"></span> Choose manually or <button class="link" id="retry">try another photo</button>.</p>':''}
-  ${matches.length?'<p class="muted text-sm">Closest looks, in order. Confirm by sight and touch.</p><div class="flex flex-wrap gap-2 mt-3">'+matches.map((m,i)=>'<button class="chip" data-label="'+m+'">'+(i+1)+' · '+m+'</button>').join('')+'</div>':''}
-  <p class="text-xs muted mt-2">A photo can suggest a style but cannot confirm fibre content.</p><form id="measure"><label>Fabric style<select required id="fabric"><option value="">Choose a style</option>${styles().map(x=>'<option>'+x+'</option>').join('')}</select></label>
+  ${matches.length?'<p class="muted text-sm">Closest looks, in order. Confirm by sight and touch.</p><div class="flex flex-wrap gap-2 mt-3">'+matches.map((m,i)=>'<button type="button" class="chip" data-label="'+m+'">'+chipText(m,i)+'</button>').join('')+'</div>':''}
+  <p class="text-xs muted mt-2">${hasScores?'Relative visual scores — not fibre %.':'A photo can suggest a style but cannot confirm fibre content.'}</p><form id="measure"><label>Fabric style<select required id="fabric"><option value="">Choose a style</option>${styles().map(x=>'<option>'+x+'</option>').join('')}</select></label>
   <label>Condition<select id="condition"><option>Clean and intact</option><option>Some damage</option><option>Needs cleaning or repair</option></select></label>
   <p class="text-sm muted mt-4" id="tip">Measure one usable rectangle, excluding holes and seams.</p>
   <div class="grid grid-cols-2 gap-4" id="dimensions">${['Width','Height'].map((s,i)=>'<label>'+s+' (cm)<input type="number" id="d'+i+'" min="0.1" max="10000" step="0.1" required value="'+(size[i]||'')+'"></label>').join('')}</div>
@@ -99,10 +107,21 @@ function details(matches,warning,chosen='',size=[],condition=0){
   if($('retry')) $('retry').onclick=home;
   if($('chooseChiffon')) $('chooseChiffon').onclick=()=>{
     $('fabric').value='Chiffon';
+    $('fabric').dispatchEvent(new Event('change'));
     $('fabric').focus();
   };
+  const syncChips=()=>{
+    const cur=$('fabric').value;
+    document.querySelectorAll('.chip').forEach(b=>{
+      const on=b.dataset.label===cur;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+  };
   $('fabric').value=chosen;
-  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('fabric').value=b.dataset.label});
+  syncChips();
+  $('fabric').onchange=syncChips;
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('fabric').value=b.dataset.label;syncChips()});
   $('condition').onchange=()=>{
     const pause=$('condition').selectedIndex===2;
     $('tip').textContent=pause?'Clean or repair the piece first, then measure it again.':$('condition').selectedIndex?'Measure only the largest undamaged rectangle.':'Measure one usable rectangle, excluding holes and seams.';
@@ -153,7 +172,8 @@ const styles=()=>Object.keys(projects).filter(k=>!k.includes(':')).sort();
 const previewRows=['Denim','Lace','Velvet','Satin','Corduroy','Fleece','Mesh','Chiffon','Knitted','Terry Cloth'];
 function preview(key){
   const row=previewRows.indexOf(styleOf(key)), col=Number(key.split(':')[1]||0);
-  return '<span aria-hidden="true" class="productPic" style="background-image:url(/projects-'+(row<5?'a':'b')+'.png);background-position:'+col*25+'% '+(row%5)*25+'%"></span>';
+  const sheet=row<5?'pic-a':'pic-b';
+  return '<span aria-hidden="true" class="productPic '+sheet+'" style="background-position:'+col*25+'% '+(row%5)*25+'%"></span>';
 }
 function option(key){
   const [title,w,h,,time]=projects[key];
@@ -209,6 +229,8 @@ async function init(){
     projects=await res.json();
     await refreshDashboard();
     home();
+    // Preload both project preview sprite sheets so step 03 renders instantly.
+    ['/projects-a.png','/projects-b.png'].forEach(u=>{const i=new Image();i.src=u});
     samples.forEach((label,i)=>{
       const b=document.createElement('button');
       b.className='swatch';b.style.cssText='--r:'+[-12,-4,5,13][i]+'deg;--y:'+([0,-9,-9,0][i])+'px;--d:'+i*.08+'s';

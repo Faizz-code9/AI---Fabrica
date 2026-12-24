@@ -66,7 +66,7 @@ for item in json.loads(Path('phone_test/mendeley/manifest.json').read_text()):
     assert sha(p.read_bytes())==item['content_details']['sha256_hash']
     diagnostic(p,'Spot',item['filename'],'unlabelled','Samsung model unknown','SHA verified')
 
-zipindex=zipfile.ZipFile('fabnet_index.bin')
+zipindex=zipfile.ZipFile('legacy/fabnet_index.bin')
 families=['featherwale','reverie collection','soft rayon','micro velvet','stretch satin','printed guipure',
 'crushed velvet','gavia','stretch mesh','stretch cotton corduroy','sherpa','chantilly','cotton crochet',
 'heavyweight cotton','crepe back','duchesse','solid polyester satin','polyester satin -','cotton denim twill',

@@ -27,7 +27,7 @@ def main():
                 "Oscar de la Renta White Crinkle Silk Chiffon", "Purple Solid Silk Chiffon",
                 "19mm Sandwashed Satin", "Mystic Burgundy Solid Polyester Satin")
     rows = []
-    with zipfile.ZipFile("fabnet_index.bin") as index:
+    with zipfile.ZipFile("legacy/fabnet_index.bin") as index:
         entries = [e for e in index.infolist() if Path(e.filename).name not in used
                    and Path(e.filename).name.startswith(prefixes) and e.filename.endswith(".jpg")]
         if "--prefetch" in sys.argv:

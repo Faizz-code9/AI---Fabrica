@@ -9,7 +9,7 @@ tags=['corduroy','fleece','mesh','chiffon','knit']
 used={row[1] for folder in ['evaluation','visual_pilot'] for row in csv.reader(open(folder+'/sources.csv',encoding='utf8'))}
 pairs=[]
 rng=random.Random(2026)
-entries=zipfile.ZipFile('fabnet_index.bin').infolist()
+entries=zipfile.ZipFile('legacy/fabnet_index.bin').infolist()
 for tag in tags:
     choices=[]
     for i in entries:
