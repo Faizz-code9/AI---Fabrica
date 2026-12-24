@@ -1,0 +1,260 @@
+{
+  "all_nonblank": {
+    "n_train": 315,
+    "n_valid": 99,
+    "n_test": 110,
+    "best_C": 1.0,
+    "val_thresh": 0.5,
+    "valid": {
+      "n": 99,
+      "thresh": 0.5,
+      "acc": 0.7677,
+      "acc_ci95": [
+        0.6754,
+        0.8399
+      ],
+      "precision": 0.7647,
+      "recall": 0.78,
+      "f1": 0.7723,
+      "auc": 0.8547,
+      "fp_rate": 0.2449,
+      "cm_clean_defect": [
+        [
+          37,
+          12
+        ],
+        [
+          11,
+          39
+        ]
+      ],
+      "counts": {
+        "tn": 37,
+        "fp": 12,
+        "fn": 11,
+        "tp": 39
+      }
+    },
+    "test_t050": {
+      "n": 110,
+      "thresh": 0.5,
+      "acc": 0.7545,
+      "acc_ci95": [
+        0.6664,
+        0.8255
+      ],
+      "precision": 0.7593,
+      "recall": 0.7455,
+      "f1": 0.7523,
+      "auc": 0.8433,
+      "fp_rate": 0.2364,
+      "cm_clean_defect": [
+        [
+          42,
+          13
+        ],
+        [
+          14,
+          41
+        ]
+      ],
+      "counts": {
+        "tn": 42,
+        "fp": 13,
+        "fn": 14,
+        "tp": 41
+      }
+    },
+    "test_val_thresh": {
+      "n": 110,
+      "thresh": 0.5,
+      "acc": 0.7545,
+      "acc_ci95": [
+        0.6664,
+        0.8255
+      ],
+      "precision": 0.7593,
+      "recall": 0.7455,
+      "f1": 0.7523,
+      "auc": 0.8433,
+      "fp_rate": 0.2364,
+      "cm_clean_defect": [
+        [
+          42,
+          13
+        ],
+        [
+          14,
+          41
+        ]
+      ],
+      "counts": {
+        "tn": 42,
+        "fp": 13,
+        "fn": 14,
+        "tp": 41
+      }
+    },
+    "test_t075": {
+      "n": 110,
+      "thresh": 0.75,
+      "acc": 0.5455,
+      "acc_ci95": [
+        0.4524,
+        0.6354
+      ],
+      "precision": 1.0,
+      "recall": 0.0909,
+      "f1": 0.1667,
+      "auc": 0.8433,
+      "fp_rate": 0.0,
+      "cm_clean_defect": [
+        [
+          55,
+          0
+        ],
+        [
+          50,
+          5
+        ]
+      ],
+      "counts": {
+        "tn": 55,
+        "fp": 0,
+        "fn": 50,
+        "tp": 5
+      }
+    },
+    "pilot_clean_fp_val_thresh": "4/60",
+    "pilot_clean_fp_t075": "0/60"
+  },
+  "clean_no_sp_noise": {
+    "n_train": 185,
+    "n_valid": 92,
+    "n_test": 104,
+    "best_C": 1.0,
+    "val_thresh": 0.44,
+    "valid": {
+      "n": 92,
+      "thresh": 0.44,
+      "acc": 0.7174,
+      "acc_ci95": [
+        0.6181,
+        0.7992
+      ],
+      "precision": 0.6562,
+      "recall": 0.913,
+      "f1": 0.7636,
+      "auc": 0.8516,
+      "fp_rate": 0.4783,
+      "cm_clean_defect": [
+        [
+          24,
+          22
+        ],
+        [
+          4,
+          42
+        ]
+      ],
+      "counts": {
+        "tn": 24,
+        "fp": 22,
+        "fn": 4,
+        "tp": 42
+      }
+    },
+    "test_t050": {
+      "n": 104,
+      "thresh": 0.5,
+      "acc": 0.7596,
+      "acc_ci95": [
+        0.6692,
+        0.8315
+      ],
+      "precision": 0.7872,
+      "recall": 0.7115,
+      "f1": 0.7475,
+      "auc": 0.8554,
+      "fp_rate": 0.1923,
+      "cm_clean_defect": [
+        [
+          42,
+          10
+        ],
+        [
+          15,
+          37
+        ]
+      ],
+      "counts": {
+        "tn": 42,
+        "fp": 10,
+        "fn": 15,
+        "tp": 37
+      }
+    },
+    "test_val_thresh": {
+      "n": 104,
+      "thresh": 0.44,
+      "acc": 0.7019,
+      "acc_ci95": [
+        0.6081,
+        0.7814
+      ],
+      "precision": 0.64,
+      "recall": 0.9231,
+      "f1": 0.7559,
+      "auc": 0.8554,
+      "fp_rate": 0.5192,
+      "cm_clean_defect": [
+        [
+          25,
+          27
+        ],
+        [
+          4,
+          48
+        ]
+      ],
+      "counts": {
+        "tn": 25,
+        "fp": 27,
+        "fn": 4,
+        "tp": 48
+      }
+    },
+    "test_t075": {
+      "n": 104,
+      "thresh": 0.75,
+      "acc": 0.5096,
+      "acc_ci95": [
+        0.4149,
+        0.6036
+      ],
+      "precision": 1.0,
+      "recall": 0.0192,
+      "f1": 0.0377,
+      "auc": 0.8554,
+      "fp_rate": 0.0,
+      "cm_clean_defect": [
+        [
+          52,
+          0
+        ],
+        [
+          51,
+          1
+        ]
+      ],
+      "counts": {
+        "tn": 52,
+        "fp": 0,
+        "fn": 51,
+        "tp": 1
+      }
+    },
+    "pilot_clean_fp_val_thresh": "18/60",
+    "pilot_clean_fp_t075": "0/60"
+  }
+}

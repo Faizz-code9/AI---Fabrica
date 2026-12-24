@@ -74,3 +74,8 @@ mobile-check.png
 project-mobile.png
 registration.png
 signin-mobile.png
+
+# Phase 6 raw paired crops & feature cache
+phase6/data/
+phase6/spot_preview.jpg
+phase6/defect_clip_feats.npz

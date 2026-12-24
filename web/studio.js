@@ -77,10 +77,10 @@ async function scan(blob){
     const data=await response.json();
     if(ticket!==run)return;
     if(!response.ok)return fail(data.detail);
-    details(data.matches,data.warning,'',[],0,data.scores||{}); refreshDashboard();
+    details(data.matches,data.warning,'',[],data.defect?.flagged?1:0,data.scores||{},data.defect||null); refreshDashboard();
   }catch{if(ticket===run)fail('Scan unavailable. Retry or select your fabric manually.')}
 }
-function details(matches,warning,chosen='',size=[],condition=0,scores={}){
+function details(matches,warning,chosen='',size=[],condition=0,scores={},defect=null){
   if(warning==='Possible non-fabric photo')warning='We could not isolate a fabric texture. Fill the frame with one fabric';
   if(warning==='Possible unsupported fabric')warning='No clear match among denim, lace, satin and velvet';
 
@@ -92,9 +92,11 @@ function details(matches,warning,chosen='',size=[],condition=0,scores={}){
     }
     return `${i+1} · ${m}`;
   };
+  const defectBanner=defect?.flagged?'<aside id="defectCheck" class="warning"><strong>Possible spot or stain detected ('+Math.round(defect.score*100)+'%).</strong> Inspect the fabric before measuring — you can change Condition below.</aside>':'';
   stop();
   show(2,`<h2>Check your fabric</h2>
   ${photo?'<img class="rounded-xl w-full h-28 object-cover mb-3" alt="Selected fabric" src="'+photo+'">':''}
+  ${defectBanner}
   ${reviewSatin && matches[0]==='Satin'?'<aside id="satinCheck" class="warning"><strong>Check the fabric in the light.</strong> Satin often has a smooth, glossy face. If the piece is sheer and slightly grainy, it may be chiffon. <button type="button" class="link" id="chooseChiffon">Select Chiffon</button> or <button type="button" class="link" id="retry">try a sharper photo</button>.</aside>':''}
   ${warning?'<p class="warning"><span id="scanWarning"></span> Choose manually or <button class="link" id="retry">try another photo</button>.</p>':''}
   ${matches.length?'<p class="muted text-sm">Closest looks, in order. Confirm by sight and touch.</p><div class="flex flex-wrap gap-2 mt-3">'+matches.map((m,i)=>'<button type="button" class="chip" data-label="'+m+'">'+chipText(m,i)+'</button>').join('')+'</div>':''}
@@ -158,7 +160,7 @@ function details(matches,warning,chosen='',size=[],condition=0,scores={}){
       if(await refreshDashboard('/feedback',{label:choice,value:b.dataset.vote==='yes'}))panel.textContent='Thanks for your feedback.';
       else panel.querySelectorAll('button').forEach(btn=>btn.disabled=false);
     });
-    $('edit').onclick=()=>details(matches,warning,label,[w,h],savedCondition);
+    $('edit').onclick=()=>details(matches,warning,label,[w,h],savedCondition,scores,defect);
   };
 }
 const styleOf=key=>key.split(':')[0];

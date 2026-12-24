@@ -81,6 +81,17 @@ class StagingModel:
         self.net.load_state_dict(ckpt["state_dict"])
         self.net = self.net.to(self.device).eval()
 
+        # Optional Phase 6 bonus Clean-vs-Spot/Defect head (reuses same embedding, ~0 ms extra).
+        self.defect_head = None
+        d_path = ROOT / "phase6" / "defect_head.npz"
+        if d_path.exists():
+            with np.load(d_path, allow_pickle=False) as df:
+                self.defect_head = (
+                    df["weights"].astype(np.float32).reshape(-1),
+                    float(df["bias"].reshape(-1)[0]),
+                    float(df["thresh"].reshape(-1)[0]),
+                )
+
     def _preprocess(self, source) -> torch.Tensor:
         with Image.open(source) as im:
             rgb = ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (224, 224), Image.Resampling.BICUBIC)
@@ -120,16 +131,25 @@ class StagingModel:
             vec = feat.cpu().numpy()[0]
         return self._decide(probs, vec)
 
+    def _defect_check(self, vec: np.ndarray):
+        if self.defect_head is None:
+            return None
+        w, b, thresh = self.defect_head
+        logit = float(np.dot(w, vec) + b)
+        prob = 1.0 / (1.0 + float(np.exp(-np.clip(logit, -20.0, 20.0))))
+        return {"flagged": bool(prob >= thresh), "score": round(prob, 4), "thresh": round(thresh, 2)}
+
     def _decide(self, probs: np.ndarray, vec: np.ndarray) -> dict:
         scores = {l: round(float(probs[i]), 4) for i, l in enumerate(self.labels)}
+        defect = self._defect_check(vec)
         sem = self.text_matrix @ vec
         bi = int(sem.argmax())
         if len(ACTIVE) <= bi < len(ACTIVE) + len(NEGATIVE):
-            return {"matches": [], "warning": "Possible non-fabric photo", "top": "Other", "scores": scores}
+            return {"matches": [], "warning": "Possible non-fabric photo", "top": "Other", "scores": scores, "defect": defect}
         other_i = self.labels.index("Other")
         sup = sorted([(float(probs[i]), self.labels[i]) for i in range(len(self.labels)) if self.labels[i] != "Other"], reverse=True)
         top_p, top_lbl = sup[0]
         p_o = float(probs[other_i])
         if top_lbl not in ACTIVE or top_p < p_o or (top_p - p_o) < self.margin:
-            return {"matches": [], "warning": "Possible unsupported fabric", "top": "Other", "scores": scores}
-        return {"matches": [lbl for _, lbl in sup[:3]], "warning": "", "top": top_lbl, "scores": scores}
+            return {"matches": [], "warning": "Possible unsupported fabric", "top": "Other", "scores": scores, "defect": defect}
+        return {"matches": [lbl for _, lbl in sup[:3]], "warning": "", "top": top_lbl, "scores": scores, "defect": defect}

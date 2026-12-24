@@ -102,7 +102,7 @@ def analyze(raw: bytes) -> dict:
         raise HTTPException(503, "Scanner unavailable. Choose your fabric manually or retry later.") from exc
     try:
         out = backend.analyze_bytes(raw)
-        return {"matches": out["matches"], "warning": out["warning"], "scores": out.get("scores", {})}
+        return {"matches": out["matches"], "warning": out["warning"], "scores": out.get("scores", {}), "defect": out.get("defect")}
     except ValueError as e:
         raise HTTPException(422, str(e))
     except (OSError, SyntaxError, Image.DecompressionBombError):
