@@ -1,0 +1,6 @@
+actual\pred,Denim,Lace,Satin,Velvet,Other
+Denim,5,0,1,0,1
+Lace,0,8,0,0,0
+Satin,0,4,4,0,0
+Velvet,2,0,0,3,0
+Other,1,2,3,1,2

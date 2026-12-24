@@ -1,0 +1,18 @@
+{
+  "arch": "mobilenet_v2",
+  "resize_mode": "center_crop",
+  "seed": 42,
+  "labels": [
+    "Denim",
+    "Lace",
+    "Satin",
+    "Velvet",
+    "Other"
+  ],
+  "s1_epochs": 12,
+  "s2_epochs": 18,
+  "batch_size": 24,
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "manifest_sha256": "44e2909b029b63c3c74e80368c6c57fdc04b1ee06e72735b67377663a79d7853"
+}

@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-12-24",
+  "phase1_manifest_sha256": "44e2909b029b63c3c74e80368c6c57fdc04b1ee06e72735b67377663a79d7853",
+  "active_head_sha256": "e26220663970b2c86db738f68d28392d096798a379a4865d5e9020b0a1342467",
+  "vision_onnx_sha256": "ffd9b2a43e4221a1252f08bd1ecb327a873f793aa118549c2bc4a8401ba41b48",
+  "text_onnx_sha256": "2a941099c0a03b7b5535eb5e541c76170a821c1ba19169e95cf137fe064d4d3c",
+  "active_labels": [
+    "Denim",
+    "Lace",
+    "Velvet",
+    "Satin"
+  ],
+  "head_label_order": [
+    "Denim",
+    "Lace",
+    "Other",
+    "Satin",
+    "Velvet"
+  ],
+  "negative_prompts": [
+    "flower",
+    "building",
+    "food",
+    "car",
+    "animal",
+    "landscape",
+    "electronics",
+    "paper",
+    "wood",
+    "metal"
+  ],
+  "quality_thresholds": {
+    "min_side": 150,
+    "dark_mean": 18,
+    "bright_mean": 242,
+    "min_lap_var": 4
+  },
+  "preprocessing": "ImageOps.fit(ImageOps.exif_transpose(im).convert('RGB'), (224,224), BICUBIC) CLIP norm",
+  "versions": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "numpy": "2.4.6",
+    "onnxruntime": "1.32.0",
+    "pillow": "12.3.0",
+    "sklearn": "1.9.0"
+  },
+  "seed": 42,
+  "cpu_latency_ms": {
+    "n": 30,
+    "median": 190.1,
+    "p95": 490.5,
+    "mean": 258.7
+  },
+  "rss_mb_after_warmup": -1.0
+}
