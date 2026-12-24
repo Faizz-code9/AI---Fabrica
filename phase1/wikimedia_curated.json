@@ -1,0 +1,46 @@
+{
+  "wikimedia": {
+    "Denim": [
+      "Denim_001.jpg", "Denim_002.jpg", "Denim_005.jpg", "Denim_006.jpg",
+      "Denim_012.jpg", "Denim_013.jpg", "Denim_014.jpg", "Denim_015.jpg",
+      "Denim_016.jpg", "Denim_021.jpg", "Denim_023.jpg"
+    ],
+    "Lace": [
+      "Lace_004.jpg", "Lace_006.jpg", "Lace_007.jpg", "Lace_008.jpg",
+      "Lace_013.jpg", "Lace_015.jpg", "Lace_017.jpg", "Lace_021.jpg",
+      "Lace_022.jpg", "Lace_037.jpg", "Lace_038.jpg", "Lace_040.jpg",
+      "Lace_043.jpg", "Lace_044.jpg", "Lace_045.jpg", "Lace_046.jpg",
+      "Lace_048.jpg", "Lace_051.jpg", "Lace_060.jpg", "Lace_061.jpg",
+      "Lace_062.jpg", "Lace_063.jpg", "Lace_065.jpg", "Lace_066.jpg",
+      "Lace_071.jpg", "Lace_072.jpg", "Lace_074.jpg", "Lace_075.jpg",
+      "Lace_076.jpg", "Lace_077.jpg", "Lace_079.jpg", "Lace_080.jpg"
+    ],
+    "Velvet": [
+      "Velvet_000.jpg", "Velvet_016.jpg", "Velvet_019.jpg", "Velvet_021.jpg",
+      "Velvet_023.jpg", "Velvet_024.jpg", "Velvet_035.jpg", "Velvet_056.jpg",
+      "Velvet_063.jpg"
+    ],
+    "Satin": [
+      "Satin_007.jpg", "Satin_008.jpg", "Satin_009.jpg", "Satin_017.jpg",
+      "Satin_020.jpg"
+    ],
+    "Other": [
+      "Other_000.jpg", "Other_007.jpg", "Other_009.jpg", "Other_020.jpg",
+      "Other_035.jpg", "Other_053.jpg", "Other_061.jpg", "Other_065.jpg",
+      "Other_077.jpg", "Other_079.jpg"
+    ]
+  },
+  "wikimedia_t2": {
+    "Denim": [
+      "Denim_004.jpg"
+    ],
+    "Satin": [
+      "Satin_009.jpg", "Satin_013.jpg", "Satin_019.jpg", "Satin_022.jpg",
+      "Satin_037.jpg"
+    ],
+    "Other": [
+      "Other_003.jpg", "Other_012.jpg", "Other_013.jpg", "Other_015.jpg",
+      "Other_031.jpg", "Other_033.jpg"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+# Local runtimes, caches, and environments
+.runtime/
+.runtime2/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+
+# Secrets and local user data
+.env
+*.env
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# Large binary weights, feature caches, and archives (reproducible from scripts)
+*.h5
+*.onnx
+*.pt
+*.pth
+*.bin
+*.zip
+experiment/keras/
+experiment/clip/
+experiment/mobile/
+experiment/efficient/
+phase2/features/
+expanded/vectors/
+
+# External image datasets (do NOT redistribute unknown/unverified/SA raw copies;
+# credits, manifests, SHA-256 hashes, and fetch scripts remain tracked)
+phone_test/kaggle/*.jpg
+phone_test/kaggle/*.png
+phone_test/mendeley/*.jpg
+phone_test/mendeley/*.png
+texture_check/*.jpg
+texture_check/*.png
+evaluation/*.jpg
+holdout/*.jpg
+visual_pilot/*.jpg
+expanded/*.jpg
+phase1/fabnet/*.jpg
+phase1/open/*.jpg
+phase1/met/*.jpg
+phase1/textileclass/*.jpg
+phase1/wikimedia/*.jpg
+phase1/wikimedia/*.png
+phase1/wikimedia_t2/*.jpg
+phase1/wikimedia_t2/*.png
+
+# Generated visual review sheets (reproducible via make_review_sheets.py)
+phase1/wm_sheets/
+phase1/wm_sheets_t2/
+phase1/review-*.png
+phase1/review-*.html
+
+# Temporary UI screenshots in root (optional local checks)
+desktop-check.png
+mobile-check.png
+project-mobile.png
+registration.png
+signin-mobile.png

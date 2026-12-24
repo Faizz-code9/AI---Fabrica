@@ -1,0 +1,133 @@
+sample,tag,first,second,third,warning
+Chiffon_00,Chiffon,Satin,Velvet,Lace,
+Chiffon_01,Chiffon,Satin,Velvet,Denim,Possible unsupported fabric
+Chiffon_02,Chiffon,Satin,Velvet,Lace,
+Chiffon_03,Chiffon,Satin,Velvet,Lace,Possible unsupported fabric
+Chiffon_04,Chiffon,Satin,Velvet,Lace,Possible unsupported fabric
+Chiffon_05,Chiffon,Satin,Velvet,Lace,Possible unsupported fabric
+Chiffon_06,Chiffon,Satin,Velvet,Lace,Possible unsupported fabric
+Chiffon_07,Chiffon,Satin,Lace,Velvet,Possible non-fabric photo
+Chiffon_08,Chiffon,Denim,Velvet,Satin,Uncertain match
+Chiffon_09,Chiffon,Satin,Denim,Lace,Possible unsupported fabric
+Chiffon_10,Chiffon,Lace,Velvet,Satin,Possible unsupported fabric
+Chiffon_11,Chiffon,Satin,Lace,Velvet,Possible unsupported fabric
+Chiffon_12,Chiffon,Satin,Velvet,Denim,
+Chiffon_13,Chiffon,Satin,Velvet,Lace,Possible unsupported fabric
+Chiffon_14,Chiffon,Satin,Lace,Velvet,Possible unsupported fabric
+Corduroy_00,Corduroy,Satin,Velvet,Denim,Possible unsupported fabric
+Corduroy_01,Corduroy,Satin,Velvet,Lace,
+Corduroy_02,Corduroy,Satin,Velvet,Denim,
+Corduroy_03,Corduroy,Satin,Velvet,Denim,
+Corduroy_04,Corduroy,Velvet,Satin,Lace,Possible non-fabric photo
+Corduroy_05,Corduroy,Velvet,Satin,Denim,Possible non-fabric photo
+Corduroy_06,Corduroy,Satin,Velvet,Denim,Possible unsupported fabric
+Corduroy_07,Corduroy,Satin,Velvet,Denim,
+Corduroy_08,Corduroy,Satin,Velvet,Denim,Possible unsupported fabric
+Corduroy_09,Corduroy,Satin,Velvet,Lace,Possible unsupported fabric
+Corduroy_10,Corduroy,Satin,Velvet,Denim,
+Corduroy_11,Corduroy,Velvet,Satin,Lace,Possible unsupported fabric
+Corduroy_12,Corduroy,Denim,Satin,Velvet,
+Corduroy_13,Corduroy,Velvet,Lace,Satin,Possible non-fabric photo
+Corduroy_14,Corduroy,Satin,Velvet,Denim,Possible unsupported fabric
+Denim_00,Denim,Satin,Velvet,Lace,
+Denim_01,Denim,Denim,Velvet,Satin,
+Denim_02,Denim,Denim,Satin,Velvet,
+Denim_03,Denim,Denim,Velvet,Satin,
+Denim_04,Denim,Denim,Velvet,Satin,
+Denim_05,Denim,Denim,Satin,Velvet,
+Denim_06,Denim,Denim,Satin,Velvet,Possible unsupported fabric
+Denim_07,Denim,Denim,Velvet,Satin,
+Denim_08,Denim,Denim,Velvet,Satin,
+Denim_09,Denim,Denim,Velvet,Satin,
+Denim_10,Denim,Denim,Satin,Velvet,
+Denim_11,Denim,Denim,Velvet,Satin,
+Denim_12,Denim,Denim,Satin,Velvet,
+Denim_13,Denim,Denim,Satin,Velvet,
+Denim_14,Denim,Denim,Satin,Velvet,
+Fleece_00,Fleece,Velvet,Satin,Lace,Possible unsupported fabric
+Fleece_01,Fleece,Velvet,Satin,Denim,Possible unsupported fabric
+Fleece_02,Fleece,Satin,Velvet,Denim,Possible unsupported fabric
+Fleece_03,Fleece,Velvet,Satin,Denim,Possible unsupported fabric
+Fleece_04,Fleece,Satin,Denim,Velvet,Possible unsupported fabric
+Fleece_05,Fleece,Velvet,Satin,Lace,Possible unsupported fabric
+Fleece_06,Fleece,Satin,Velvet,Lace,
+Fleece_07,Fleece,Lace,Velvet,Denim,Possible unsupported fabric
+Fleece_09,Fleece,Satin,Velvet,Denim,Possible unsupported fabric
+Fleece_10,Fleece,Velvet,Satin,Lace,Possible unsupported fabric
+Fleece_11,Fleece,Lace,Velvet,Satin,Uncertain match
+Fleece_12,Fleece,Satin,Velvet,Lace,Possible unsupported fabric
+Fleece_13,Fleece,Satin,Velvet,Denim,Possible unsupported fabric
+Fleece_14,Fleece,Velvet,Satin,Denim,Possible unsupported fabric
+Knitted_00,Knitted,Lace,Denim,Velvet,Possible unsupported fabric
+Knitted_01,Knitted,Velvet,Denim,Lace,Possible unsupported fabric
+Knitted_02,Knitted,Lace,Denim,Velvet,
+Knitted_03,Knitted,Lace,Velvet,Satin,
+Knitted_04,Knitted,Denim,Lace,Velvet,Possible unsupported fabric
+Knitted_05,Knitted,Denim,Lace,Velvet,Possible unsupported fabric
+Knitted_06,Knitted,Satin,Velvet,Denim,Possible unsupported fabric
+Knitted_07,Knitted,Denim,Velvet,Lace,Possible unsupported fabric
+Knitted_08,Knitted,Velvet,Lace,Satin,Possible unsupported fabric
+Knitted_09,Knitted,Velvet,Lace,Denim,
+Knitted_10,Knitted,Lace,Velvet,Denim,Possible unsupported fabric
+Knitted_11,Knitted,Velvet,Denim,Lace,Possible unsupported fabric
+Knitted_12,Knitted,Velvet,Lace,Denim,Possible unsupported fabric
+Knitted_13,Knitted,Velvet,Lace,Denim,
+Knitted_14,Knitted,Denim,Velvet,Lace,Possible unsupported fabric
+Lace_00,Lace,Lace,Velvet,Satin,
+Lace_01,Lace,Lace,Velvet,Satin,
+Lace_02,Lace,Lace,Velvet,Denim,
+Lace_03,Lace,Velvet,Lace,Denim,
+Lace_04,Lace,Lace,Denim,Velvet,
+Lace_05,Lace,Lace,Velvet,Satin,Possible unsupported fabric
+Lace_06,Lace,Denim,Velvet,Satin,Uncertain match
+Lace_07,Lace,Velvet,Denim,Lace,Uncertain match
+Lace_08,Lace,Denim,Lace,Satin,
+Lace_09,Lace,Lace,Velvet,Denim,
+Lace_10,Lace,Lace,Denim,Velvet,Uncertain match
+Lace_11,Lace,Lace,Denim,Velvet,
+Lace_12,Lace,Lace,Satin,Denim,
+Lace_13,Lace,Lace,Denim,Velvet,
+Lace_14,Lace,Lace,Satin,Velvet,
+Mesh_00,Mesh,Satin,Lace,Velvet,Possible unsupported fabric
+Mesh_01,Mesh,Satin,Velvet,Lace,Possible unsupported fabric
+Mesh_02,Mesh,Satin,Lace,Velvet,Possible unsupported fabric
+Mesh_03,Mesh,Satin,Denim,Lace,Possible unsupported fabric
+Mesh_04,Mesh,Satin,Lace,Velvet,Possible unsupported fabric
+Mesh_05,Mesh,Satin,Lace,Velvet,Possible unsupported fabric
+Mesh_06,Mesh,Satin,Lace,Velvet,Possible unsupported fabric
+Mesh_07,Mesh,Satin,Velvet,Lace,Possible unsupported fabric
+Mesh_08,Mesh,Denim,Velvet,Satin,Possible unsupported fabric
+Mesh_09,Mesh,Satin,Lace,Denim,Possible unsupported fabric
+Mesh_10,Mesh,Satin,Velvet,Lace,Possible unsupported fabric
+Mesh_11,Mesh,Satin,Velvet,Lace,Possible unsupported fabric
+Mesh_12,Mesh,Lace,Satin,Velvet,Possible non-fabric photo
+Satin_00,Satin,Satin,Velvet,Lace,
+Satin_01,Satin,Velvet,Satin,Denim,Possible non-fabric photo
+Satin_02,Satin,Satin,Velvet,Lace,
+Satin_03,Satin,Satin,Velvet,Denim,
+Satin_04,Satin,Denim,Satin,Velvet,
+Satin_05,Satin,Satin,Velvet,Lace,
+Satin_06,Satin,Satin,Velvet,Denim,
+Satin_07,Satin,Satin,Velvet,Denim,
+Satin_08,Satin,Satin,Velvet,Denim,
+Satin_09,Satin,Satin,Velvet,Denim,
+Satin_10,Satin,Satin,Velvet,Denim,
+Satin_11,Satin,Satin,Velvet,Lace,
+Satin_12,Satin,Satin,Velvet,Lace,
+Satin_13,Satin,Satin,Velvet,Lace,
+Satin_14,Satin,Satin,Velvet,Lace,
+Velvet_00,Velvet,Velvet,Satin,Lace,
+Velvet_01,Velvet,Velvet,Satin,Denim,
+Velvet_02,Velvet,Velvet,Satin,Lace,Uncertain match
+Velvet_03,Velvet,Velvet,Satin,Lace,
+Velvet_04,Velvet,Velvet,Satin,Denim,
+Velvet_05,Velvet,Velvet,Satin,Lace,Very dark or bright image. Try even lighting.
+Velvet_06,Velvet,Velvet,Satin,Lace,
+Velvet_07,Velvet,Velvet,Satin,Lace,
+Velvet_08,Velvet,Satin,Velvet,Lace,
+Velvet_09,Velvet,Velvet,Satin,Denim,
+Velvet_10,Velvet,Velvet,Lace,Satin,Very dark or bright image. Try even lighting.
+Velvet_11,Velvet,Velvet,Satin,Denim,
+Velvet_12,Velvet,Satin,Velvet,Denim,
+Velvet_13,Velvet,Velvet,Satin,Lace,
+Velvet_14,Velvet,Lace,Velvet,Satin,

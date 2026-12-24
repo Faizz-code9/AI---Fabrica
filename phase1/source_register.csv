@@ -1,0 +1,9 @@
+source,version,author,url,license,training,redistribution,capture,label_origin
+FabNet,1.0.0,Isadchenko Yevhen,https://github.com/kolon3d-prog/FabNet-3k,CC BY 4.0,pilot with credit,credit and identify changes,catalogue,filename style and visual screen
+TC7,1,Rahman et al.,https://doi.org/10.17632/m2h53zr39s.1,CC BY 4.0,pilot with credit,credit and identify changes,field device unknown,manual source classification Roboflow v2
+Flickr,2026-12-24,per open/credits.csv,https://openverse.org/,CC BY 2.0 per credits,pilot with credit,retain author URL license and changes,texture device unknown,creator title and visual screen
+Met,2026-12-24,The Metropolitan Museum of Art,https://www.metmuseum.org/art/collection,public domain Open Access,pilot,public domain with provenance,museum,curatorial medium and visual screen
+Wikimedia,2026-12-24,per wikimedia/credits.csv and wikimedia_t2/credits.csv,https://commons.wikimedia.org/,CC0 / PD / CC BY / CC BY-SA per credits,pilot with credit,retain author URL license SA and changes,phone or camera EXIF per credits,category/title and visual screen
+Kaggle,local diagnostic,fabricclassbd,https://www.kaggle.com/datasets/fabricclassbd/fabric-classification,unknown,no,no,phone,folder label
+Spot,1,Sumaya et al.,https://doi.org/10.17632/6574nhzm8x.1,CC BY 4.0,no style labels,credit and identify changes,phone,defect only
+DTD,partition 1,Cimpoi et al.,https://huggingface.co/datasets/Multimodal-Fatima/DTD_parition1_test,unverified,no,no,mixed,texture only

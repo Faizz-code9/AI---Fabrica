@@ -1,0 +1,11 @@
+file,match,kind,distance
+holdout/Lace_02.jpg,holdout/Lace_00.jpg,exact,0
+visual_pilot/Lace_12.jpg,holdout/Lace_05.jpg,exact,0
+phase1/textileclass/Denim_0090.jpg,phase1/textileclass/Denim_0012.jpg,perceptual,0
+phase1/textileclass/Denim_0123.jpg,phase1/textileclass/Denim_0905.jpg,perceptual,2
+phase1/textileclass/Denim_0132.jpg,phase1/textileclass/Denim_0014.jpg,perceptual,0
+phase1/textileclass/Denim_0156.jpg,phase1/textileclass/Denim_0075.jpg,perceptual,2
+phase1/textileclass/Denim_0174.jpg,phase1/textileclass/Denim_0102.jpg,perceptual,2
+phase1/textileclass/Denim_0183.jpg,phase1/textileclass/Denim_0117.jpg,perceptual,4
+phase1/textileclass/Denim_0210.jpg,phase1/textileclass/Denim_0006.jpg,perceptual,0
+phase1/textileclass/Denim_0786.jpg,phase1/textileclass/Denim_0546.jpg,perceptual,6

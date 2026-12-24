@@ -1,0 +1,133 @@
+sample,tag,first,second,third,warning
+Chiffon_00,Chiffon,Satin,Chiffon,Mesh,Uncertain match
+Chiffon_01,Chiffon,Chiffon,Satin,Mesh,
+Chiffon_02,Chiffon,Satin,Chiffon,Mesh,Uncertain match
+Chiffon_03,Chiffon,Satin,Chiffon,Mesh,Possible unsupported fabric
+Chiffon_04,Chiffon,Mesh,Chiffon,Satin,Uncertain match
+Chiffon_05,Chiffon,Chiffon,Satin,Mesh,
+Chiffon_06,Chiffon,Fleece,Satin,Knitted,Uncertain match
+Chiffon_07,Chiffon,Satin,Chiffon,Knitted,Possible non-fabric photo
+Chiffon_08,Chiffon,Denim,Chiffon,Velvet,Uncertain match
+Chiffon_09,Chiffon,Chiffon,Mesh,Satin,Uncertain match
+Chiffon_10,Chiffon,Fleece,Chiffon,Lace,Uncertain match
+Chiffon_11,Chiffon,Chiffon,Mesh,Satin,
+Chiffon_12,Chiffon,Satin,Chiffon,Fleece,
+Chiffon_13,Chiffon,Chiffon,Satin,Mesh,
+Chiffon_14,Chiffon,Mesh,Knitted,Satin,
+Corduroy_00,Corduroy,Mesh,Satin,Corduroy,Uncertain match
+Corduroy_01,Corduroy,Satin,Chiffon,Mesh,
+Corduroy_02,Corduroy,Satin,Corduroy,Chiffon,Uncertain match
+Corduroy_03,Corduroy,Satin,Chiffon,Mesh,
+Corduroy_04,Corduroy,Fleece,Velvet,Satin,Possible non-fabric photo
+Corduroy_05,Corduroy,Fleece,Velvet,Satin,Possible non-fabric photo
+Corduroy_06,Corduroy,Mesh,Chiffon,Corduroy,
+Corduroy_07,Corduroy,Satin,Chiffon,Corduroy,Uncertain match
+Corduroy_08,Corduroy,Chiffon,Satin,Mesh,Uncertain match
+Corduroy_09,Corduroy,Chiffon,Mesh,Satin,
+Corduroy_10,Corduroy,Satin,Chiffon,Corduroy,Uncertain match
+Corduroy_11,Corduroy,Fleece,Chiffon,Corduroy,Possible unsupported fabric
+Corduroy_12,Corduroy,Denim,Satin,Corduroy,
+Corduroy_13,Corduroy,Velvet,Chiffon,Lace,Possible non-fabric photo
+Corduroy_14,Corduroy,Mesh,Satin,Velvet,Uncertain match
+Denim_00,Denim,Satin,Chiffon,Mesh,Uncertain match
+Denim_01,Denim,Denim,Corduroy,Knitted,
+Denim_02,Denim,Denim,Corduroy,Mesh,
+Denim_03,Denim,Denim,Corduroy,Mesh,
+Denim_04,Denim,Denim,Mesh,Corduroy,
+Denim_05,Denim,Denim,Mesh,Corduroy,
+Denim_06,Denim,Mesh,Knitted,Corduroy,
+Denim_07,Denim,Denim,Corduroy,Velvet,Uncertain match
+Denim_08,Denim,Denim,Corduroy,Knitted,
+Denim_09,Denim,Denim,Corduroy,Chiffon,
+Denim_10,Denim,Denim,Corduroy,Mesh,
+Denim_11,Denim,Denim,Mesh,Corduroy,
+Denim_12,Denim,Denim,Corduroy,Mesh,
+Denim_13,Denim,Denim,Fleece,Satin,
+Denim_14,Denim,Denim,Corduroy,Mesh,
+Fleece_00,Fleece,Chiffon,Fleece,Mesh,Uncertain match
+Fleece_01,Fleece,Fleece,Velvet,Corduroy,Possible unsupported fabric
+Fleece_02,Fleece,Fleece,Chiffon,Satin,
+Fleece_03,Fleece,Chiffon,Fleece,Velvet,Possible unsupported fabric
+Fleece_04,Fleece,Mesh,Satin,Corduroy,Possible unsupported fabric
+Fleece_05,Fleece,Fleece,Velvet,Knitted,
+Fleece_06,Fleece,Satin,Chiffon,Mesh,
+Fleece_07,Fleece,Mesh,Knitted,Corduroy,
+Fleece_09,Fleece,Fleece,Chiffon,Mesh,Uncertain match
+Fleece_10,Fleece,Fleece,Knitted,Velvet,Possible unsupported fabric
+Fleece_11,Fleece,Lace,Velvet,Corduroy,Uncertain match
+Fleece_12,Fleece,Knitted,Mesh,Chiffon,Uncertain match
+Fleece_13,Fleece,Fleece,Chiffon,Satin,Uncertain match
+Fleece_14,Fleece,Fleece,Velvet,Satin,Uncertain match
+Knitted_00,Knitted,Corduroy,Mesh,Lace,Uncertain match
+Knitted_01,Knitted,Fleece,Velvet,Knitted,Possible unsupported fabric
+Knitted_02,Knitted,Lace,Mesh,Knitted,
+Knitted_03,Knitted,Lace,Mesh,Chiffon,
+Knitted_04,Knitted,Knitted,Mesh,Denim,
+Knitted_05,Knitted,Knitted,Mesh,Corduroy,
+Knitted_06,Knitted,Mesh,Chiffon,Knitted,Uncertain match
+Knitted_07,Knitted,Knitted,Mesh,Corduroy,
+Knitted_08,Knitted,Fleece,Velvet,Lace,Possible unsupported fabric
+Knitted_09,Knitted,Velvet,Fleece,Chiffon,
+Knitted_10,Knitted,Knitted,Mesh,Lace,Uncertain match
+Knitted_11,Knitted,Knitted,Mesh,Velvet,Uncertain match
+Knitted_12,Knitted,Knitted,Velvet,Corduroy,Uncertain match
+Knitted_13,Knitted,Velvet,Corduroy,Mesh,Uncertain match
+Knitted_14,Knitted,Mesh,Denim,Velvet,Uncertain match
+Lace_00,Lace,Lace,Mesh,Fleece,
+Lace_01,Lace,Lace,Mesh,Knitted,
+Lace_02,Lace,Lace,Mesh,Fleece,
+Lace_03,Lace,Velvet,Fleece,Corduroy,Uncertain match
+Lace_04,Lace,Lace,Mesh,Chiffon,
+Lace_05,Lace,Mesh,Lace,Knitted,Uncertain match
+Lace_06,Lace,Denim,Velvet,Mesh,Uncertain match
+Lace_07,Lace,Velvet,Denim,Lace,Uncertain match
+Lace_08,Lace,Denim,Lace,Corduroy,
+Lace_09,Lace,Lace,Mesh,Knitted,
+Lace_10,Lace,Lace,Denim,Velvet,Uncertain match
+Lace_11,Lace,Lace,Denim,Fleece,
+Lace_12,Lace,Lace,Mesh,Knitted,
+Lace_13,Lace,Lace,Mesh,Knitted,
+Lace_14,Lace,Lace,Knitted,Mesh,
+Mesh_00,Mesh,Mesh,Chiffon,Satin,
+Mesh_01,Mesh,Chiffon,Satin,Mesh,Uncertain match
+Mesh_02,Mesh,Mesh,Chiffon,Satin,
+Mesh_03,Mesh,Chiffon,Satin,Denim,Uncertain match
+Mesh_04,Mesh,Chiffon,Mesh,Satin,
+Mesh_05,Mesh,Mesh,Satin,Lace,
+Mesh_06,Mesh,Mesh,Satin,Chiffon,
+Mesh_07,Mesh,Mesh,Satin,Chiffon,Uncertain match
+Mesh_08,Mesh,Mesh,Corduroy,Knitted,
+Mesh_09,Mesh,Chiffon,Mesh,Satin,
+Mesh_10,Mesh,Fleece,Mesh,Satin,Uncertain match
+Mesh_11,Mesh,Mesh,Satin,Chiffon,
+Mesh_12,Mesh,Mesh,Lace,Satin,Possible non-fabric photo
+Satin_00,Satin,Satin,Chiffon,Velvet,
+Satin_01,Satin,Velvet,Satin,Knitted,Possible non-fabric photo
+Satin_02,Satin,Satin,Chiffon,Velvet,
+Satin_03,Satin,Satin,Velvet,Chiffon,
+Satin_04,Satin,Denim,Corduroy,Mesh,Uncertain match
+Satin_05,Satin,Satin,Chiffon,Mesh,
+Satin_06,Satin,Satin,Knitted,Fleece,Uncertain match
+Satin_07,Satin,Satin,Chiffon,Velvet,
+Satin_08,Satin,Satin,Velvet,Fleece,
+Satin_09,Satin,Satin,Chiffon,Velvet,
+Satin_10,Satin,Satin,Chiffon,Mesh,
+Satin_11,Satin,Satin,Chiffon,Velvet,
+Satin_12,Satin,Satin,Velvet,Chiffon,
+Satin_13,Satin,Satin,Chiffon,Mesh,
+Satin_14,Satin,Satin,Chiffon,Fleece,
+Velvet_00,Velvet,Velvet,Corduroy,Fleece,
+Velvet_01,Velvet,Velvet,Satin,Corduroy,
+Velvet_02,Velvet,Velvet,Satin,Corduroy,Uncertain match
+Velvet_03,Velvet,Velvet,Corduroy,Satin,
+Velvet_04,Velvet,Velvet,Satin,Corduroy,
+Velvet_05,Velvet,Velvet,Satin,Corduroy,Very dark or bright image. Try even lighting.
+Velvet_06,Velvet,Velvet,Satin,Corduroy,
+Velvet_07,Velvet,Velvet,Chiffon,Corduroy,Uncertain match
+Velvet_08,Velvet,Satin,Velvet,Chiffon,
+Velvet_09,Velvet,Velvet,Fleece,Corduroy,
+Velvet_10,Velvet,Corduroy,Velvet,Mesh,Very dark or bright image. Try even lighting.
+Velvet_11,Velvet,Velvet,Corduroy,Chiffon,
+Velvet_12,Velvet,Satin,Velvet,Mesh,
+Velvet_13,Velvet,Velvet,Corduroy,Satin,
+Velvet_14,Velvet,Lace,Mesh,Knitted,Uncertain match

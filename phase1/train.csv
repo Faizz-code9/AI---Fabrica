@@ -1,0 +1,446 @@
+path,label,group,train_weight
+visual_pilot/Denim_01.jpg,Denim,fab:cotton denim twill,0.74776194
+visual_pilot/Denim_02.jpg,Denim,fab:cotton denim twill,0.74776194
+visual_pilot/Denim_03.jpg,Denim,fab:cotton denim twill,0.74776194
+visual_pilot/Denim_04.jpg,Denim,fab:cotton denim twill,0.74776194
+visual_pilot/Denim_05.jpg,Denim,fab:cotton denim twill,0.74776194
+visual_pilot/Denim_07.jpg,Denim,fab:cotton denim twill,0.74776194
+visual_pilot/Denim_08.jpg,Denim,fab:cotton denim twill,0.74776194
+visual_pilot/Denim_09.jpg,Denim,fab:cotton denim twill,0.74776194
+visual_pilot/Denim_11.jpg,Denim,fab:cotton denim twill,0.74776194
+visual_pilot/Denim_12.jpg,Denim,fab:cotton denim twill,0.74776194
+visual_pilot/Denim_14.jpg,Denim,fab:cotton denim twill,0.74776194
+visual_pilot/Lace_00.jpg,Lace,fab:All White Floral Embroidered Guipure Lace-.jpg,2.85098033
+visual_pilot/Lace_01.jpg,Lace,fab:chantilly,2.01594752
+visual_pilot/Lace_02.jpg,Lace,fab:cotton lace,2.01594752
+visual_pilot/Lace_04.jpg,Lace,fab:White Cluny Lace with Scalloped Eyelash Edges-.jpg,2.85098033
+visual_pilot/Lace_05.jpg,Lace,fab:Brown and Metallic Copper Floral Poly Lace-.jpg,2.85098033
+visual_pilot/Lace_06.jpg,Lace,fab:printed guipure,2.01594752
+visual_pilot/Lace_07.jpg,Lace,fab:chantilly,2.01594752
+visual_pilot/Lace_08.jpg,Lace,fab:printed guipure,2.01594752
+visual_pilot/Lace_11.jpg,Lace,fab:cotton lace,2.01594752
+visual_pilot/Lace_13.jpg,Lace,fab:stretch floral lace,2.85098033
+visual_pilot/Velvet_00.jpg,Velvet,fab:micro velvet,2.44021902
+visual_pilot/Velvet_01.jpg,Velvet,fab:metallic velvet,2.18259825
+visual_pilot/Velvet_03.jpg,Velvet,fab:soft rayon,2.44021902
+visual_pilot/Velvet_05.jpg,Velvet,fab:micro velvet,2.44021902
+visual_pilot/Velvet_06.jpg,Velvet,fab:soft rayon,2.44021902
+visual_pilot/Velvet_07.jpg,Velvet,fab:soft rayon,2.44021902
+visual_pilot/Velvet_08.jpg,Velvet,fab:metallic velvet,2.18259825
+visual_pilot/Velvet_09.jpg,Velvet,fab:micro velvet,2.44021902
+visual_pilot/Velvet_11.jpg,Velvet,fab:micro velvet,2.44021902
+visual_pilot/Velvet_12.jpg,Velvet,fab:Gray Violet Polyester Velvet-.jpg,4.88043805
+visual_pilot/Velvet_13.jpg,Velvet,fab:soft rayon,2.44021902
+visual_pilot/Satin_01.jpg,Satin,fab:stretch satin,1.96590705
+visual_pilot/Satin_02.jpg,Satin,fab:stretch satin,1.96590705
+visual_pilot/Satin_05.jpg,Satin,fab:stretch satin,1.96590705
+visual_pilot/Satin_06.jpg,Satin,fab:crepe back,2.78021241
+visual_pilot/Satin_07.jpg,Satin,fab:solid polyester satin,1.07677164
+visual_pilot/Satin_08.jpg,Satin,fab:gavia,4.81546916
+visual_pilot/Satin_11.jpg,Satin,fab:crepe back,2.78021241
+visual_pilot/Satin_12.jpg,Satin,fab:crepe back,2.78021241
+expanded/Corduroy_00.jpg,Other,fab:Coolmax Poly Cotton Corduroy- Moisture Wicking - Gray Cobble.jpg,1.76026817
+expanded/Corduroy_01.jpg,Other,fab:featherwale,0.58675606
+expanded/Corduroy_02.jpg,Other,fab:featherwale,0.58675606
+expanded/Corduroy_03.jpg,Other,fab:featherwale,0.58675606
+expanded/Corduroy_04.jpg,Other,fab:stretch cotton corduroy,1.0162913
+expanded/Corduroy_05.jpg,Other,fab:stretch cotton corduroy,1.0162913
+expanded/Corduroy_06.jpg,Other,fab:featherwale,0.58675606
+expanded/Corduroy_07.jpg,Other,fab:featherwale,0.58675606
+expanded/Corduroy_08.jpg,Other,fab:featherwale,0.58675606
+expanded/Corduroy_09.jpg,Other,fab:featherwale,0.58675606
+expanded/Corduroy_10.jpg,Other,fab:featherwale,0.58675606
+expanded/Corduroy_11.jpg,Other,fab:stretch cotton corduroy,1.0162913
+expanded/Corduroy_12.jpg,Other,fab:featherwale,0.58675606
+expanded/Corduroy_14.jpg,Other,fab:Soft Cotton Corduroy Print - Black- White and Gray Oak Leave.jpg,1.76026817
+expanded/Fleece_00.jpg,Other,fab:sherpa,1.24469756
+expanded/Fleece_05.jpg,Other,fab:minky fleece,1.24469756
+expanded/Fleece_09.jpg,Other,fab:sherpa,1.24469756
+expanded/Fleece_10.jpg,Other,fab:minky fleece,1.24469756
+expanded/Fleece_11.jpg,Other,fab:Darkest Spruce Plush Polyester Bubble Fleece-.jpg,1.76026817
+expanded/Fleece_12.jpg,Other,fab:ribbed recycled,1.76026817
+expanded/Fleece_14.jpg,Other,fab:Rich Red Cotton and Polyester Brushed Fleece-.jpg,1.76026817
+expanded/Mesh_05.jpg,Other,fab:Nylon Mesh - Soft Ivory - Designer Deadstock-.jpg,1.76026817
+expanded/Mesh_08.jpg,Other,fab:Blue Linear Ribbed Mesh Quilted Coating-.jpg,1.76026817
+expanded/Mesh_09.jpg,Other,fab:Starlight Sky Blue Polyester Mesh Organza with Silver Glitte.jpg,1.76026817
+expanded/Chiffon_00.jpg,Other,fab:silk chiffon,0.44006704
+expanded/Chiffon_01.jpg,Other,fab:silk chiffon,0.44006704
+expanded/Chiffon_03.jpg,Other,fab:silk chiffon,0.44006704
+expanded/Chiffon_04.jpg,Other,fab:Premium Black Silk Crinkled Chiffon-.jpg,1.76026817
+expanded/Chiffon_07.jpg,Other,fab:Premium Tapioca Silk Crinkled Chiffon-.jpg,1.76026817
+expanded/Chiffon_08.jpg,Other,fab:silk chiffon,0.44006704
+expanded/Chiffon_10.jpg,Other,fab:silk chiffon,0.44006704
+expanded/Chiffon_11.jpg,Other,fab:silk chiffon,0.44006704
+expanded/Chiffon_12.jpg,Other,fab:Netta Baby Blue Polyester High-Multi Chiffon-.jpg,1.76026817
+expanded/Chiffon_14.jpg,Other,fab:silk chiffon,0.44006704
+expanded/Knitted_00.jpg,Other,fab:Thom Browne White- Brown and Taupe Striped Blended Wool Knit.jpg,1.76026817
+expanded/Knitted_01.jpg,Other,fab:Pink and Charcoal Houndstooth Brushed Fuzzy Wool Knit-.jpg,1.76026817
+expanded/Knitted_02.jpg,Other,fab:Black and Beige Speckled Diagonal Stripes Fulled Wool Knit-.jpg,1.76026817
+expanded/Knitted_04.jpg,Other,fab:Griffin_Frozen Dew_White Cotton-Polyester Boucled Knit-.jpg,1.76026817
+expanded/Knitted_05.jpg,Other,fab:Italian Winter Tones Zig-Zag Novelty Wool Knit-.jpg,1.76026817
+expanded/Knitted_06.jpg,Other,fab:Heathered Doeskin and Angora Brushed Wool Knit-.jpg,1.76026817
+expanded/Knitted_07.jpg,Other,fab:Gray Chunky Wool Knit with Brushed Back-.jpg,1.76026817
+expanded/Knitted_08.jpg,Other,fab:Off-White and Black Floral Brushed Wool Knit-.jpg,1.76026817
+expanded/Knitted_10.jpg,Other,fab:Black and Orange Abstract Blended Virgin Wool Knit-.jpg,1.76026817
+expanded/Knitted_12.jpg,Other,fab:loopy striped,1.76026817
+expanded/Knitted_14.jpg,Other,fab:Black- Red- and Algiers Blue Boucled Wool Knit-.jpg,1.76026817
+phase1/fabnet/Velvet_000.jpg,Velvet,fab:Black Polyester Velvet-.jpg,4.88043805
+phase1/fabnet/Velvet_001.jpg,Velvet,fab:metallic velvet,2.18259825
+phase1/fabnet/Velvet_004.jpg,Velvet,fab:Scarlet 100- Micro Polyester Velvet-.jpg,4.88043805
+phase1/fabnet/Velvet_006.jpg,Velvet,fab:metallic velvet,2.18259825
+phase1/fabnet/Velvet_008.jpg,Velvet,fab:metallic velvet,2.18259825
+phase1/fabnet/Velvet_009.jpg,Velvet,fab:Embossed Polyester Velvet - Black Bead and Reel - Deadstock-.jpg,4.88043805
+phase1/fabnet/Velvet_011.jpg,Velvet,fab:Black Zebra Embossed Velvet-.jpg,4.88043805
+phase1/fabnet/Satin_001.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_003.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_004.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_005.jpg,Satin,fab:stretch satin,1.96590705
+phase1/fabnet/Satin_006.jpg,Satin,fab:Caviar Black Satin Viscose-.jpg,4.81546916
+phase1/fabnet/Satin_007.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_010.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_011.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_012.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_013.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_014.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_015.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_016.jpg,Satin,fab:Polyester Crepe-Back Satin - Black- Yellow and Red Realistic.jpg,4.81546916
+phase1/fabnet/Satin_017.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_018.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_021.jpg,Satin,fab:stretch satin,1.96590705
+phase1/fabnet/Satin_024.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_025.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_026.jpg,Satin,fab:stretch satin,1.96590705
+phase1/fabnet/Satin_027.jpg,Satin,fab:polyester satin,4.81546916
+phase1/fabnet/Satin_028.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_029.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_031.jpg,Satin,fab:Cream Stiff Silk Satin with Metal Threads-.jpg,4.81546916
+phase1/fabnet/Satin_032.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_033.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Satin_035.jpg,Satin,fab:solid polyester satin,1.07677164
+phase1/fabnet/Chiffon_000.jpg,Other,fab:silk chiffon,0.44006704
+phase1/fabnet/Chiffon_001.jpg,Other,fab:Black Polyester Chiffon-.jpg,1.76026817
+phase1/fabnet/Chiffon_002.jpg,Other,fab:silk chiffon,0.44006704
+phase1/fabnet/Chiffon_003.jpg,Other,fab:silk chiffon,0.44006704
+phase1/fabnet/Chiffon_004.jpg,Other,fab:silk chiffon,0.44006704
+phase1/fabnet/Chiffon_005.jpg,Other,fab:Premium Blush Silk Crinkled Chiffon-.jpg,1.76026817
+phase1/fabnet/Chiffon_006.jpg,Other,fab:Premium Whisper White Wide Silk Wide Chiffon-.jpg,1.76026817
+phase1/fabnet/Chiffon_007.jpg,Other,fab:silk chiffon,0.44006704
+phase1/fabnet/Chiffon_009.jpg,Other,fab:silk chiffon,0.44006704
+phase1/fabnet/Chiffon_010.jpg,Other,fab:Red Polyester Chiffon-.jpg,1.76026817
+phase1/fabnet/Chiffon_011.jpg,Other,fab:Premium Oil Green Silk Crinkled Chiffon-.jpg,1.76026817
+phase1/fabnet/Chiffon_012.jpg,Other,fab:silk chiffon,0.44006704
+phase1/fabnet/Chiffon_013.jpg,Other,fab:silk chiffon,0.44006704
+phase1/fabnet/Chiffon_014.jpg,Other,fab:silk chiffon,0.44006704
+phase1/open/Lace_03.jpg,Lace,flickr:shaire productions,2.85098033
+phase1/open/Lace_09.jpg,Lace,flickr:Allyeska,2.85098033
+phase1/open/Lace_12.jpg,Lace,flickr:Beverly & Pack,2.85098033
+phase1/met/Lace_212820.jpg,Lace,"met:Linen, needle lace",2.85098033
+phase1/met/Lace_212967.jpg,Lace,"met:Needle lace, point d’Alençon",2.85098033
+phase1/met/Lace_214410.jpg,Lace,met:Bobbin lace,1.64601426
+phase1/met/Lace_214411.jpg,Lace,met:Bobbin lace,1.64601426
+phase1/met/Lace_218495.jpg,Lace,met:Lace,2.85098033
+phase1/met/Lace_220049.jpg,Lace,met:Bobbin lace,1.64601426
+phase1/textileclass/Denim_0060.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0063.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0066.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0069.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0072.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0075.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0078.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0081.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0084.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0087.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0093.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0096.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0099.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0102.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0105.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0108.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0111.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0114.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0117.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0120.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0126.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0129.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0135.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0138.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0141.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0144.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0147.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0150.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0153.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0159.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0162.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0165.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0168.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0171.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0177.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0180.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0186.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0189.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0192.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0195.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0198.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0201.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0204.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0207.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0213.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0216.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0219.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0222.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0225.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0228.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0231.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0234.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0237.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0240.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0243.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0246.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0249.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0252.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0255.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0258.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0261.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0264.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0267.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0270.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0273.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0276.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0279.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0282.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0285.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0288.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0291.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0294.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0297.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0300.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0303.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0306.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0309.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0312.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0315.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0318.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0321.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0324.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0327.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0330.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0333.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0336.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0339.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0342.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0345.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0348.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0351.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0354.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0357.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0360.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0363.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0366.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0369.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0372.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0375.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0378.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0381.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0384.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0387.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0390.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0393.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0396.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0399.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0402.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0405.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0408.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0411.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0414.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0417.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0420.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0423.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0426.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0429.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0432.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0435.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0438.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0465.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0468.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0471.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0474.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0477.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0480.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0483.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0486.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0489.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0492.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0495.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0498.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0501.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0504.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0507.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0510.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0513.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0516.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0519.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0522.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0525.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0528.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0531.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0534.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0537.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0540.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0543.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0546.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0549.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0552.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0555.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0558.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0561.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0564.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0567.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0570.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0573.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0576.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0579.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0582.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0585.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0588.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0591.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0594.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0600.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0603.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0606.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0609.jpg,Denim,tc:20260609,0.19133969
+phase1/textileclass/Denim_0612.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0615.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0621.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0624.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0627.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0633.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0639.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0645.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0648.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0651.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0654.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0657.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0660.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0663.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0666.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0672.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0675.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0678.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0681.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0684.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0687.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0693.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0696.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0699.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0702.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0705.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0708.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0711.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0714.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0717.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0720.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0723.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0726.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0729.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0732.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0735.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0738.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0741.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0744.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0747.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0750.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0753.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0756.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0759.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0762.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0765.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0768.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0771.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0774.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0777.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0780.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0783.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0789.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0792.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0795.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0798.jpg,Denim,tc:20260523,0.33141006
+phase1/textileclass/Denim_0801.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0804.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0807.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0810.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0813.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0816.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0819.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0822.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0825.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0828.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0831.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0834.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0837.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0843.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0846.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0849.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0852.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0855.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0858.jpg,Denim,tc:20260603,0.56896152
+phase1/textileclass/Denim_0861.jpg,Denim,tc:20260527,0.74776194
+phase1/textileclass/Denim_0864.jpg,Denim,tc:20260527,0.74776194
+phase1/textileclass/Denim_0867.jpg,Denim,tc:20260527,0.74776194
+phase1/textileclass/Denim_0870.jpg,Denim,tc:20260527,0.74776194
+phase1/textileclass/Denim_0873.jpg,Denim,tc:20260527,0.74776194
+phase1/textileclass/Denim_0876.jpg,Denim,tc:20260527,0.74776194
+phase1/textileclass/Denim_0879.jpg,Denim,tc:20260527,0.74776194
+phase1/textileclass/Denim_0882.jpg,Denim,tc:20260527,0.74776194
+phase1/textileclass/Denim_0885.jpg,Denim,tc:20260527,0.74776194
+phase1/textileclass/Denim_0891.jpg,Denim,tc:20260527,0.74776194
+phase1/textileclass/Denim_0894.jpg,Denim,tc:20260527,0.74776194
+phase1/wikimedia/Denim_001.jpg,Denim,wm:olgierd rudak,1.01247445
+phase1/wikimedia/Denim_002.jpg,Denim,wm:olgierd rudak,1.01247445
+phase1/wikimedia/Denim_005.jpg,Denim,wm:gaurav dhwaj khadka,2.48004577
+phase1/wikimedia/Denim_013.jpg,Denim,wm:olgierd rudak,1.01247445
+phase1/wikimedia/Denim_014.jpg,Denim,wm:olgierd rudak,1.01247445
+phase1/wikimedia/Denim_015.jpg,Denim,wm:olgierd rudak,1.01247445
+phase1/wikimedia/Denim_016.jpg,Denim,wm:olgierd rudak,1.01247445
+phase1/wikimedia/Lace_004.jpg,Lace,wm:salil kumar mukherjee,2.85098033
+phase1/wikimedia/Lace_006.jpg,Lace,wm:valki77,2.01594752
+phase1/wikimedia/Lace_007.jpg,Lace,wm:valki77,2.01594752
+phase1/wikimedia/Lace_008.jpg,Lace,wm:רחל1,2.01594752
+phase1/wikimedia/Lace_037.jpg,Lace,wm:unknown:wikimedia_Lace_037,2.85098033
+phase1/wikimedia/Lace_038.jpg,Lace,wm:unknown:wikimedia_Lace_038,2.85098033
+phase1/wikimedia/Lace_040.jpg,Lace,wm:acscosta,2.85098033
+phase1/wikimedia/Lace_043.jpg,Lace,wm:mac,2.85098033
+phase1/wikimedia/Lace_044.jpg,Lace,wm:mariusmm,2.85098033
+phase1/wikimedia/Lace_045.jpg,Lace,wm:pawel ficinski,2.01594752
+phase1/wikimedia/Lace_046.jpg,Lace,wm:pawel ficinski,2.01594752
+phase1/wikimedia/Lace_051.jpg,Lace,wm:unknown:wikimedia_Lace_051,2.85098033
+phase1/wikimedia/Lace_071.jpg,Lace,wm:orlovic,2.85098033
+phase1/wikimedia/Lace_072.jpg,Lace,"wm:oughton, ethel",2.85098033
+phase1/wikimedia/Lace_074.jpg,Lace,wm:unknown:wikimedia_Lace_074,2.85098033
+phase1/wikimedia/Lace_077.jpg,Lace,wm:böhringer friedrich,2.85098033
+phase1/wikimedia/Lace_079.jpg,Lace,wm:רחל1,2.01594752
+phase1/wikimedia/Velvet_000.jpg,Velvet,wm:dmisemad,4.88043805
+phase1/wikimedia/Velvet_016.jpg,Velvet,wm:shiva theerthagiri,4.88043805
+phase1/wikimedia/Velvet_019.jpg,Velvet,wm:amadscientist,4.88043805
+phase1/wikimedia/Velvet_021.jpg,Velvet,wm:unknown:wikimedia_Velvet_021,4.88043805
+phase1/wikimedia/Velvet_035.jpg,Velvet,wm:rémih,4.88043805
+phase1/wikimedia/Velvet_056.jpg,Velvet,wm:vassil,4.88043805
+phase1/wikimedia/Velvet_063.jpg,Velvet,wm:liz west,4.88043805
+phase1/wikimedia/Satin_008.jpg,Satin,wm:漱石の猫,3.4050509
+phase1/wikimedia/Satin_009.jpg,Satin,wm:漱石の猫,3.4050509
+phase1/wikimedia/Other_000.jpg,Other,wm:clescelius,1.76026817
+phase1/wikimedia/Other_009.jpg,Other,wm:briqueloup,1.76026817
+phase1/wikimedia/Other_020.jpg,Other,wm:wolfmann,1.76026817
+phase1/wikimedia/Other_035.jpg,Other,wm:余未之,1.76026817
+phase1/wikimedia/Other_061.jpg,Other,wm:shadowmeld photography,1.76026817
+phase1/wikimedia/Other_065.jpg,Other,wm:thomas briggs (london) ltd,1.76026817
+phase1/wikimedia/Other_077.jpg,Other,wm:andiec,1.76026817
+phase1/wikimedia/Other_079.jpg,Other,wm:danielle keller ( danielle_dk ),1.76026817
+phase1/wikimedia_t2/Denim_004.jpg,Denim,wm:coldwrld,2.48004577
+phase1/wikimedia_t2/Satin_009.jpg,Satin,wm:enby,4.81546916
+phase1/wikimedia_t2/Satin_013.jpg,Satin,wm:megala shankar,4.81546916
+phase1/wikimedia_t2/Satin_019.jpg,Satin,wm:staff photographer for the rhode island ,3.4050509
+phase1/wikimedia_t2/Satin_022.jpg,Satin,wm:staff photographer for the rhode island ,3.4050509
+phase1/wikimedia_t2/Other_003.jpg,Other,wm:sasipriya subramani,1.76026817
+phase1/wikimedia_t2/Other_012.jpg,Other,wm:gordana adamovic-mladenovic from windsor,1.76026817
+phase1/wikimedia_t2/Other_031.jpg,Other,wm:shiva theerthagiri,1.76026817
+phase1/wikimedia_t2/Other_033.jpg,Other,wm:kelly,1.76026817

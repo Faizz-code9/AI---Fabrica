@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Textile Loop AI · Fabric studio</title>
+<script src="/tailwind.js"></script>
+<link rel="stylesheet" href="/studio.css">
+<script defer src="/studio.js"></script>
+</head>
+<body>
+<header class="flex items-center justify-between py-6 border-b border-black/10">
+<a href="/" class="flex items-center gap-3 font-semibold text-xl tracking-tight">
+<svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#184f40"/><g fill="none" stroke="#fdf9ec" stroke-width="2.5" transform="rotate(37 22 22)"><rect x="11" y="6" width="13" height="26" rx="7"/><rect x="20" y="12" width="13" height="26" rx="7"/></g></svg>
+Textile Loop <sup class="text-xs">AI</sup></a>
+<nav class="flex items-center gap-3 sm:gap-6 text-sm"><button id="how" class="hidden sm:block">How it works</button><button id="library" class="outlineBtn">Project library ↗</button><button id="logout">Sign out</button></nav>
+</header>
+<section class="dashboard" aria-label="Your studio">
+<div><span class="eyebrow">Your dashboard</span><div class="welcome">Welcome, <span id="username"></span></div></div>
+<div class="shortcuts">
+<button id="history">Recent scans <b id="total">0</b></button>
+<button id="saved">Saved projects <b id="savedCount">0</b></button>
+<button id="profileBtn">Profile</button>
+</div></section>
+<main class="grid lg:grid-cols-2 items-center gap-10 lg:gap-16">
+<section class="intro">
+<div class="eyebrow flex items-center gap-3"><span class="w-9 border-t"></span> Upcycling studio</div>
+<h1>Give your fabric <br>a <em>second life.</em></h1>
+<p class="lead">Check the fabric style and see what fits your scrap.</p>
+<div class="fan" id="fan" aria-label="Sample fabric photos"></div>
+<p class="text-sm text-center muted">Select a swatch to try a sample</p>
+</section>
+<section class="panel" aria-label="Fabric scanner">
+<div class="flex items-center justify-between gap-2"><div class="flex gap-2" id="steps"><i></i><i></i><i></i></div><span class="eyebrow" id="step">01 / 03</span></div>
+<div id="screen" aria-live="polite"></div>
+</section>
+</main>
+<footer class="flex flex-wrap justify-between gap-3 py-5 border-t border-black/10 text-xs muted">
+<span>History stores results and dates only. Photos are never saved.</span>
+<button id="credits">Model & sample credits ↗</button><button id="helpMobile" class="sm:hidden">How it works</button></footer>
+<dialog><button id="close" class="float-right outlineBtn" aria-label="Close dialog">✕</button><div id="content"></div></dialog>
+</body></html>
+

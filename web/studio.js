@@ -1,0 +1,253 @@
+const $=id=>document.getElementById(id);
+const dialog=document.querySelector('dialog');
+let stream,photo,run=0,projects;
+const samples=['Denim','Satin','Velvet','Lace'];
+const icon=(path)=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+const cameraIcon=icon('M3 6h4l2-3h6l2 3h4v15H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0');
+function stop(){stream?.getTracks().forEach(t=>t.stop());stream=null}
+window.addEventListener('pagehide',stop);
+function show(n,html){
+  $('step').textContent='0'+n+' / 03';
+  [...$('steps').children].forEach((el,i)=>el.classList.toggle('on',i<n));
+  $('screen').innerHTML='<div class="appear">'+html+'</div>';
+  if($('back')) $('back').onclick=home;
+}
+const back='<button id="back" class="link mt-5">Start over</button>';
+function home(){
+  ++run;stop();if(photo) URL.revokeObjectURL(photo);photo=null;
+  show(1,`<h2>Scan your fabric</h2><p class="muted">Fill the frame with one fabric in natural light. The scanner checks denim, lace, satin and velvet.</p>
+  <div id="drop" class="drop">${icon('M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5')}
+  <strong>Drop a fabric photo here</strong><small>JPG, PNG or WebP · Up to 10 MB</small>
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+  <button class="primary mt-1" id="browse">Choose photo &nbsp; ↗</button></div>
+  <button id="camera" class="outlineBtn flex items-center justify-center gap-2 w-full">${cameraIcon} Use camera</button>
+  <div class="text-center mt-5"><button class="link" id="manual">I know my fabric</button></div><div id="error" role="alert"></div>`);
+  $('browse').onclick=()=>$('file').click();
+  $('file').onchange=e=>scan(e.target.files[0]);
+  $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
+  $('drop').ondragleave=()=>$('drop').classList.remove('over');
+  $('drop').ondrop=e=>{e.preventDefault();scan(e.dataTransfer.files[0])};
+  $('camera').onclick=camera;
+  $('manual').onclick=()=>details([], '');
+}
+function fail(message){home();$('error').className='warning';$('error').textContent=message}
+async function camera(){
+  const ticket=++run;
+  show(1,'<h2>Frame your fabric</h2><video autoplay playsinline muted></video><button class="primary w-full" id="snap" disabled>Take photo</button>'+back);
+  try{
+    const live=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+    if(ticket!==run){live.getTracks().forEach(t=>t.stop());return}
+    stream=live;
+    const video=document.querySelector('video');
+    video.srcObject=stream; await video.play();
+    if(ticket!==run)return;
+    $('snap').disabled=false;
+    $('snap').onclick=()=>{
+      const c=document.createElement('canvas');c.width=video.videoWidth;c.height=video.videoHeight;
+      c.getContext('2d').drawImage(video,0,0);stop();
+      c.toBlob(blob=>{if(ticket===run)scan(blob)},'image/jpeg',.94);
+    };
+  }catch{if(ticket===run) fail('Camera unavailable. Check camera permissions or choose a saved photo.')}
+}
+async function scan(blob){
+  if(!blob||blob.size>10485760)return fail('Choose an image up to 10 MB.');
+  home();const ticket=run;
+  photo=URL.createObjectURL(blob);
+  show(1,'<h2>Reading the texture…</h2><div class="scan"><img alt="Fabric being analyzed" src="'+photo+'"></div><p>Comparing your photo with four fabric styles.</p>'+back);
+  try{
+    const response=await fetch('/scan',{method:'POST',body:blob});
+    if(response.status===401)return location.replace('/?mode=login');
+    const data=await response.json();
+    if(ticket!==run)return;
+    if(!response.ok)return fail(data.detail);
+    details(data.matches,data.warning); refreshDashboard();
+  }catch{if(ticket===run)fail('Scan unavailable. Retry or select your fabric manually.')}
+}
+function details(matches,warning,chosen='',size=[],condition=0){
+  if(warning==='Possible non-fabric photo')warning='We could not isolate a fabric texture. Fill the frame with one fabric';
+  if(warning==='Possible unsupported fabric')warning='No clear match among denim, lace, satin and velvet';
+
+  stop();
+  show(2,`<h2>Check your fabric</h2>
+  ${photo?'<img class="rounded-xl w-full h-28 object-cover mb-3" alt="Selected fabric" src="'+photo+'">':''}
+  ${warning?'<p class="warning">'+warning+'. Choose manually or <button class="link" id="retry">try another photo</button>.</p>':''}
+  ${matches.length?'<p class="muted text-sm">Closest looks, in order. Confirm by sight and touch.</p><div class="flex flex-wrap gap-2 mt-3">'+matches.map((m,i)=>'<button class="chip" data-label="'+m+'">'+(i+1)+' · '+m+'</button>').join('')+'</div>':''}
+  <p class="text-xs muted mt-2">A photo can suggest a style but cannot confirm fibre content.</p><form id="measure"><label>Fabric style<select required id="fabric"><option value="">Choose a style</option>${styles().map(x=>'<option>'+x+'</option>').join('')}</select></label>
+  <label>Condition<select id="condition"><option>Clean and intact</option><option>Some damage</option><option>Needs cleaning or repair</option></select></label>
+  <p class="text-sm muted mt-4" id="tip">Measure one usable rectangle, excluding holes and seams.</p>
+  <div class="grid grid-cols-2 gap-4" id="dimensions">${['Width','Height'].map((s,i)=>'<label>'+s+' (cm)<input type="number" id="d'+i+'" min="0.1" max="10000" step="0.1" required value="'+(size[i]||'')+'"></label>').join('')}</div>
+  <button class="primary w-full mt-5" id="find">Find a project →</button></form>${back}`);
+  if($('retry')) $('retry').onclick=home;
+  $('fabric').value=chosen;
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('fabric').value=b.dataset.label});
+  $('condition').onchange=()=>{
+    const pause=$('condition').selectedIndex===2;
+    $('tip').textContent=pause?'Clean or repair the piece first, then measure it again.':$('condition').selectedIndex?'Measure only the largest undamaged rectangle.':'Measure one usable rectangle, excluding holes and seams.';
+    $('dimensions').hidden=$('find').hidden=pause;
+    $('find').disabled=pause;
+  };
+  $('condition').selectedIndex=condition; $('condition').onchange();
+  $('measure').onsubmit=e=>{
+    e.preventDefault();if($('find').disabled)return;
+    const label=$('fabric').value,w=+$('d0').value,h=+$('d1').value;
+    const savedCondition=$('condition').selectedIndex;
+    const options=Object.keys(projects).filter(key=>{
+      const [,a,b]=projects[key];
+      return styleOf(key)===label && Math.min(w,h)>=Math.min(a,b) && Math.max(w,h)>=Math.max(a,b);
+    });
+    const plan=options.length?
+      '<div class="mt-4"><strong>'+options.length+' fitting '+(options.length===1?'project':'projects')+'</strong><p class="text-sm muted">Choose one for this '+(savedCondition?'undamaged area':'piece')+'. Times are estimates.</p></div>'+
+      '<div class="options">'+options.map(key=>option(key)).join('')+'</div><div id="chosenGuide"></div>':
+      '<h2>Save this small piece</h2><p>None of the five '+label.toLowerCase()+' patterns fits this rectangle. Try a scrap collage instead.</p><ol class="list-decimal pl-5 mt-5"><li>Arrange scraps on a backing cloth.</li><li>Overlap raw edges.</li><li>Secure each piece with small stitches.</li></ol>';
+    const summary='<p class="muted mt-4 text-sm">'+(matches.length?'First match: '+matches[0]+' · ':'')+'Selected: '+label+' · '+w+' × '+h+' cm</p>';
+    const actions='<div id="feedback" class="mt-4 text-sm">Was this suggestion useful? <button class="link" data-vote="yes">Yes</button> / <button class="link" data-vote="no">No</button></div>';
+    show(3,summary+plan+actions+'<button class="primary w-full mt-6" id="edit">Change fabric or size</button>'+back);
+    let choice=options[0]||label;
+    const select=key=>{
+      choice=key;
+      document.querySelectorAll('[data-option]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.option===key)));
+      $('chosenGuide').innerHTML='<div class="appear">'+guide(key)+'</div>';
+    };
+    if(options.length)select(choice);
+    document.querySelectorAll('[data-option]').forEach(btn=>btn.onclick=()=>{select(btn.dataset.option);$('chosenGuide').scrollIntoView({block:'nearest'})});
+    $('screen').scrollIntoView({block:'start'});
+    document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=async()=>{
+      const panel=$('feedback');
+      panel.querySelectorAll('button').forEach(btn=>btn.disabled=true);
+      if(await refreshDashboard('/feedback',{label:choice,value:b.dataset.vote==='yes'}))panel.textContent='Thanks for your feedback.';
+      else panel.querySelectorAll('button').forEach(btn=>btn.disabled=false);
+    });
+    $('edit').onclick=()=>details(matches,warning,label,[w,h],savedCondition);
+  };
+}
+const styleOf=key=>key.split(':')[0];
+const styles=()=>Object.keys(projects).filter(k=>!k.includes(':')).sort();
+const previewRows=['Denim','Lace','Velvet','Satin','Corduroy','Fleece','Mesh','Chiffon','Knitted','Terry Cloth'];
+function preview(key){
+  const row=previewRows.indexOf(styleOf(key)), col=Number(key.split(':')[1]||0);
+  return '<span aria-hidden="true" class="productPic" style="background-image:url(/projects-'+(row<5?'a':'b')+'.png);background-position:'+col*25+'% '+(row%5)*25+'%"></span>';
+}
+function option(key){
+  const [title,w,h,,time]=projects[key];
+  return '<button data-option="'+key+'">'+preview(key)+'<strong>'+title+'</strong><small>'+w+' × '+h+' cm · '+time+' min</small></button>';
+}
+function guide(label){
+  const [name,w,h,steps,minutes,supplies]=projects[label];
+  const scale=Math.min(155/w,100/h),x=w*scale,y=h*scale;
+  return `<figure class="finished">${preview(label)}<figcaption>AI illustration · Actual results may vary</figcaption></figure><h2>${name}</h2><p>${styleOf(label)} · Cut one ${w} × ${h} cm piece</p>
+  <p class="muted text-sm mt-2">About ${minutes} min · ${minutes>=35?'Intermediate':'Beginner'}</p>
+  <p class="mt-2 text-sm"><strong>Gather</strong> · ${supplies}. Keep scissors, a ruler and sewing supplies nearby.</p>
+  <svg class="mt-4 w-full rounded-xl bg-[#eff3e9]" viewBox="0 0 320 148" role="img" aria-label="Cutting layout, ${w} by ${h} centimetres">
+  <g transform="translate(${160-x/2} ${80-y/2})"><rect width="${x}" height="${y}" fill="#36725f" rx="2"/>
+  <rect x="4" y="4" width="${x-8}" height="${y-8}" stroke="#fff" fill="none" stroke-dasharray="3 3"/>
+  <text x="${x/2}" y="-9" font-size="11" text-anchor="middle">${w} cm</text><text x="${x+9}" y="${y/2+4}" font-size="11">${h} cm</text></g></svg>
+  <button class="outlineBtn mt-4" data-save="${label}">${saveText(label)}</button> <button class="link ml-2 mt-3" data-download="${label}">Download guide</button>
+  <h3>How to make it</h3><ol class="list-decimal pl-5 space-y-2">${steps.split(/\. /).map(s=>'<li>'+s.replace(/\.?$/,'.')+'</li>').join('')}</ol><small class="block mt-4">Check the grain and stretch before cutting. Allow for any extra lining or trim.</small>`;
+}
+function modal(html){$('content').innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
+$('close').onclick=()=>dialog.close();
+$('how').onclick=()=>modal('<h2>How it works</h2><h3>1. Scan</h3>Use a photo of one fabric. The model compares denim, lace, satin and velvet. A visual match cannot verify fibre composition.<h3>2. Confirm</h3>Pick a suggestion or choose from ten styles. Measure the usable area.<h3>3. Make</h3>Check your cutting diagram and follow the sewing guide.');
+$('credits').onclick=()=>modal('<h2>Studio credits</h2><p>Visual suggestions use <a class="link" href="https://huggingface.co/Marqo/marqo-fashionCLIP">Marqo FashionCLIP</a> on this computer.</p><p class="mt-4">Sample swatches from <a class="link" href="https://github.com/kolon3d-prog/FabNet-3k">FabNet-3k</a> by Isadchenko Yevhen (2026), <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Thumbnails cropped for display.</p>');
+function library(filter='All fabrics'){
+  modal('<h2>Project library</h2><p class="muted">50 guides · Five ideas per fabric · AI illustrations</p><label>Filter by fabric<select id="category">'+['All fabrics',...styles()].map(l=>'<option>'+l+'</option>').join('')+'</select></label><div id="cards"></div>');
+  const render=()=>{
+    const fabric=$('category').value;
+    $('cards').innerHTML=Object.entries(projects).filter(([l])=>fabric==='All fabrics'||styleOf(l)===fabric).map(([key,[name,w,h,,time]])=>'<button data-project="'+key+'" class="historyItem">'+preview(key)+'<span><strong>'+name+'</strong><small class="block">'+styleOf(key)+' · '+w+' × '+h+' cm</small></span><small>'+time+' min ↗</small></button>').join('');
+    document.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>{modal(guide(b.dataset.project)+'<button id="list" class="link block mt-4">Back to library</button>');$('list').onclick=()=>library(fabric)});
+  };
+  $('category').value=filter;
+  $('category').onchange=render;
+  render();
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-download]');
+  if(!btn)return;
+  const key=btn.dataset.download;
+  const [title,w,h,steps,time,materials]=projects[key];
+  const text=[title,styleOf(key)+' · '+w+' × '+h+' cm · about '+time+' min',materials,'',steps,'','Check grain and stretch before cutting.','Textile Loop AI'].join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  a.download=title+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+$('library').onclick=()=>library();
+async function init(){
+  try{
+    const res=await fetch('/projects');
+    if(res.status===401)return location.replace('/?mode=login');
+    projects=await res.json();
+    await refreshDashboard();
+    home();
+    samples.forEach((label,i)=>{
+      const b=document.createElement('button');
+      b.className='swatch';b.style.cssText='--r:'+[-12,-4,5,13][i]+'deg;--y:'+([0,-9,-9,0][i])+'px;--d:'+i*.08+'s';
+      b.innerHTML='<img alt="" src="/sample/'+label+'"><span>'+label+'</span>';
+      b.onclick=async()=>{try{const r=await fetch('/sample/'+label);if(!r.ok)throw Error();scan(await r.blob());if(innerWidth<1024)$('screen').scrollIntoView({block:'center'})}catch{fail('Sample unavailable. Try a different photo.')}};
+      $('fan').append(b);
+    });
+  }catch{$('screen').textContent='Cannot load the local project library. Restart server.py and refresh this page.'}
+}
+
+$('logout').onclick=async()=>{
+  try{
+    const res=await fetch('/logout',{method:'POST'});
+    if(!res.ok)throw Error();
+    stop();document.body.classList.add('signed-out');
+    setTimeout(()=>location.replace('/?mode=login'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:320);
+  }catch{modal('<h2>Sign-out failed</h2>Please check the local server and try again.')}
+};
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+let dashboard={saved:[],history:[],name:'',count:0};
+const saveText=label=>dashboard.saved.includes(label)?'Saved · Remove':'Save project';
+async function refreshDashboard(path='/dashboard',payload){
+  try{
+    const res=await fetch(path,payload?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}:{});
+    if(res.status===401){location.replace('/?mode=login');return false}
+    if(!res.ok)throw Error();
+    dashboard=await res.json();
+    $('username').textContent=dashboard.name;
+    $('total').textContent=dashboard.count;
+    $('savedCount').textContent=dashboard.saved.length;
+    document.querySelectorAll('[data-save]').forEach(b=>b.textContent=saveText(b.dataset.save));
+    return true;
+  }catch{modal('<h2>Could not update your account</h2>Check the local connection and try again.');return false}
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-save]');
+  if(!b)return;
+  const label=b.dataset.save;
+  b.disabled=true;
+  await refreshDashboard('/saved',{label,value:!dashboard.saved.includes(label)});
+  b.disabled=false;
+});
+$('profileBtn').onclick=()=>{
+  modal('<h2>Your profile</h2><p id="address" class="muted break-all"></p><form id="rename"><label>Display name<input id="display" required maxlength="60"></label><button class="primary mt-5">Save changes</button></form>');
+  $('address').textContent=dashboard.email;
+  $('display').value=dashboard.name;
+  $('rename').onsubmit=async e=>{
+    e.preventDefault();
+    const name=$('display').value.trim();
+    if(!name){$('display').value='';$('display').reportValidity();return}
+    if(await refreshDashboard('/profile',{name}))dialog.close();
+  };
+};
+$('history').onclick=()=>{
+  modal('<h2>Recent scans</h2><p class="muted">'+(dashboard.count?'Last ten scans, including sample photos. Choose a result to review the suggested styles.':'Your scan results will appear here. Try a sample or upload a photo.')+'</p>'+
+  dashboard.history.map((item,i)=>'<button class="historyItem" data-review="'+i+'"><strong>'+(item.matches[0]||'No clear match')+'</strong><small>'+new Date(item.created*1000).toLocaleString()+' ↗</small></button>').join(''));
+  document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{
+    const matches=dashboard.history[b.dataset.review].matches;
+    dialog.close();home();details(matches,matches.length?'':'No clear match');
+    $('screen').scrollIntoView({block:'center'});
+  });
+};
+function savedProjects(){
+  modal('<h2>Saved projects</h2>'+(dashboard.saved.length?dashboard.saved.map(label=>'<button class="historyItem" data-saved="'+label+'">'+preview(label)+'<strong>'+projects[label][0]+'</strong><small>'+styleOf(label)+' ↗</small></button>').join(''):'<p>Use “Save project” in any guide to keep it here.</p>')+'<button class="link mt-5" id="explore">Browse project library</button>');
+  $('explore').onclick=()=>library();
+  document.querySelectorAll('[data-saved]').forEach(b=>b.onclick=()=>{
+    modal(guide(b.dataset.saved)+'<button class="link block mt-4" id="returnSaved">Back to saved projects</button>');
+    $('returnSaved').onclick=savedProjects;
+  });
+}
+$('saved').onclick=savedProjects;
+$('helpMobile').onclick=()=>$('how').click();
+init();
+dialog.addEventListener('close',()=>{if(!dialog.open)$('content').replaceChildren()});

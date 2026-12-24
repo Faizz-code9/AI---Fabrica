@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create account · Textile Loop AI</title>
+<script src="/tailwind.js"></script>
+<link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/auth.css">
+<script defer src="/auth.js"></script>
+</head>
+<body>
+<div class="shell">
+<section class="art" aria-label="Textile Loop AI">
+<a href="/" class="flex items-center gap-3 font-semibold text-xl tracking-tight">
+<svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#184f40"/><g fill="none" stroke="#fdf9ec" stroke-width="2.5" transform="rotate(37 22 22)"><rect x="11" y="6" width="13" height="26" rx="7"/><rect x="20" y="12" width="13" height="26" rx="7"/></g></svg>
+Textile Loop <sup class="text-xs">AI</sup></a>
+<svg class="thread" viewBox="0 0 560 320" fill="none" aria-hidden="true">
+<path d="M-12 216 C110 254 141 47 259 86 C353 117 281 250 223 186 C173 130 337 80 398 172 S536 221 584 65" stroke="#ffdf97" stroke-width="2.5" stroke-dasharray="7 6"/>
+</svg>
+<div class="story">
+<p class="eyebrow">The upcycling studio</p>
+<h2>One small scrap.<br><em>So many ideas.</em></h2>
+<p>Scan your fabric, check the fit and find a sewing project you can make today.</p>
+</div>
+</section>
+<main>
+<div class="sheet">
+<div class="switch" role="group" aria-label="Account action">
+<button id="register" aria-pressed="true">Register</button>
+<button id="login" aria-pressed="false">Sign in</button>
+</div>
+<div id="formBody">
+<h1 id="title">Create your account</h1>
+<p id="subtitle" class="muted">Your account is stored on this computer.</p>
+<form id="account" method="post">
+<div id="profile"><label for="name">Name</label><input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" maxlength="60" required></div>
+<label for="email">Email address</label>
+<input type="email" id="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+<label for="password">Password</label>
+<div class="secret"><input type="password" id="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="At least 12 characters" required>
+<button type="button" id="reveal" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path id="slash" d="M3 3L21 21" visibility="hidden"/></svg></button></div>
+<p id="message" role="alert"></p>
+<button id="submit" class="primary w-full mt-6">Create account &nbsp; →</button>
+</form>
+<p class="mt-5 text-center text-sm"><span id="question">Already registered?</span> <button class="link" id="swap">Sign in</button></p>
+</div>
+</div>
+</main>
+</div>
+</body></html>
+
+

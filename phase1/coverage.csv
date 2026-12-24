@@ -1,0 +1,40 @@
+split,source,capture,label,files,groups,physical_items
+pilot_test,FabNet,catalogue,Other,15,8,unknown
+pilot_test,FabNet,catalogue,Satin,6,3,unknown
+pilot_test,FabNet,catalogue,Velvet,6,2,unknown
+pilot_test,Flickr,texture device unknown,Denim,20,1,unknown
+pilot_test,Wikimedia,camera,Lace,9,5,unknown
+pilot_test,Wikimedia,camera,Satin,3,2,unknown
+pilot_test,Wikimedia,phone,Other,1,1,unknown
+train,FabNet,catalogue,Denim,11,1,unknown
+train,FabNet,catalogue,Lace,10,7,unknown
+train,FabNet,catalogue,Other,59,32,unknown
+train,FabNet,catalogue,Satin,34,8,unknown
+train,FabNet,catalogue,Velvet,18,8,unknown
+train,Flickr,texture device unknown,Lace,3,3,unknown
+train,Met,museum,Lace,6,4,unknown
+train,TC7,field device unknown,Denim,254,4,unknown
+train,Wikimedia,camera,Denim,1,1,unknown
+train,Wikimedia,camera,Lace,13,12,unknown
+train,Wikimedia,camera,Other,7,7,unknown
+train,Wikimedia,camera,Satin,4,3,unknown
+train,Wikimedia,camera,Velvet,5,5,unknown
+train,Wikimedia,phone,Denim,7,2,unknown
+train,Wikimedia,phone,Lace,4,3,unknown
+train,Wikimedia,phone,Other,5,5,unknown
+train,Wikimedia,phone,Satin,2,1,unknown
+train,Wikimedia,phone,Velvet,2,2,unknown
+validation,FabNet,catalogue,Denim,3,3,unknown
+validation,FabNet,catalogue,Lace,1,1,unknown
+validation,FabNet,catalogue,Other,6,6,unknown
+validation,FabNet,catalogue,Satin,7,2,unknown
+validation,FabNet,catalogue,Velvet,3,3,unknown
+validation,Met,museum,Lace,1,1,unknown
+validation,Wikimedia,camera,Denim,2,2,unknown
+validation,Wikimedia,camera,Lace,1,1,unknown
+validation,Wikimedia,camera,Other,2,2,unknown
+validation,Wikimedia,camera,Velvet,2,1,unknown
+validation,Wikimedia,phone,Denim,2,2,unknown
+validation,Wikimedia,phone,Lace,5,2,unknown
+validation,Wikimedia,phone,Other,1,1,unknown
+validation,Wikimedia,phone,Satin,1,1,unknown
