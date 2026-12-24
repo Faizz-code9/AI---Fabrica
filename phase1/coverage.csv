@@ -14,6 +14,7 @@ train,FabNet,catalogue,Velvet,18,8,unknown
 train,Flickr,texture device unknown,Lace,3,3,unknown
 train,Met,museum,Lace,6,4,unknown
 train,TC7,field device unknown,Denim,254,4,unknown
+train,TC7,field device unknown,Other,156,42,unknown
 train,Wikimedia,camera,Denim,1,1,unknown
 train,Wikimedia,camera,Lace,13,12,unknown
 train,Wikimedia,camera,Other,7,7,unknown

@@ -49,10 +49,13 @@ phase1/wikimedia/*.jpg
 phase1/wikimedia/*.png
 phase1/wikimedia_t2/*.jpg
 phase1/wikimedia_t2/*.png
+phase1/tc7_other/*.jpg
+phase1/tc7_other/*.png
 
 # Generated visual review sheets (reproducible via make_review_sheets.py)
 phase1/wm_sheets/
 phase1/wm_sheets_t2/
+phase1/tc7_other_sheets/
 phase1/review-*.png
 phase1/review-*.html
 

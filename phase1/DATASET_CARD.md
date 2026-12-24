@@ -7,7 +7,8 @@
 
 - **v1** (`1dad3ba7...89`): 1,417 audited, 463 pilot files, 97 groups, 0 verified phone items.
 - **v2** (`02b1549a...fa`): Added 526 visually screened Wikimedia Commons candidates → **79** kept (**30 verified phone-EXIF across 21 models**, **49 camera-EXIF**), **447** rejected (`phase1/wikimedia_curated.json`). Total: 1,943 audited, 542 pilot, 152 groups.
-- **v3** (`44e2909b...53`, current): Fixed two broad `wm:unknown` artist groups (`152 → 156` disjoint groups; group split ratios `67.9% / 17.9% / 14.1%`). Added strict manifest schema fields (`image_id`, `near_dup_group`) and preprocessing audit fields (`color_mode`, `exif_orientation`, `aspect_ratio`, `app_quality_warning`) with `ImageOps.exif_transpose()` orientation normalization — **without modifying any original image**.
+- **v3** (`44e2909b...53`): Fixed two broad `wm:unknown` artist groups (`152 → 156` disjoint groups; group split ratios `67.9% / 17.9% / 14.1%`). Added strict manifest schema fields (`image_id`, `near_dup_group`) and preprocessing audit fields (`color_mode`, `exif_orientation`, `aspect_ratio`, `app_quality_warning`) with `ImageOps.exif_transpose()` orientation normalization — **without modifying any original image**.
+- **v4** (`d68fc96e...70`, current): Fixed `TC7 = Denim` field-capture shortcut learning by extracting 205 unaugmented base photos from `TC7 train/{Cotton, Cotton MIxed, Wool, Polyester, Viscose, Silk}` (`phase1_tc7_other.py`), visually screening all 11 sheets (`phase1/tc7_other_sheets/`), and adding **156** clean non-Denim `Other` photos (excluded all `Silk`, swatch label cards, fuzzy/shiny/denim-like items; `phase1/tc7_other_curated.json`) strictly to `train` — leaving `validation` (37) and `pilot_test` (60) **100% identical** to v3. Total: **2,148** audited, **698** pilot, **198** disjoint groups (`phase1_status.py --full` passed).
 
 ## Summary counts (v3)
 

@@ -105,6 +105,16 @@ for n,s in read(base/'textileclass/sources.csv'):
     elif 441<=idx<=462 or idx in [597,618,630,636,642,669,690,840,888]:reason='prominent trim, label or unclear surface'
     add(p,'TC7',s,'Denim','tc:'+date,reason,checksum='CRC verified')
 
+tc_other_keep=set(json.loads((base/'tc7_other_curated.json').read_text(encoding='utf8'))['keep'])
+for row in list(csv.DictReader((base/'tc7_other'/'sources.csv').open(encoding='utf-8-sig'))):
+    p=base/'tc7_other'/row['file']
+    if not p.exists():continue
+    assert zlib.crc32(p.read_bytes())==z.getinfo(row['member']).CRC
+    date=re.sub('[^0-9]','',Path(row['member']).name)[:8]
+    reason='' if row['file'] in tc_other_keep else 'tc7 other visual screen rejected'
+    # Prefix group with tc_other: so TC7 Other stays strictly in train alongside TC7 Denim.
+    add(p,'TC7',row['member'],'Other',f"tc_other:{row['tc7_class'].replace(' ','')}:{date}",reason,checksum='CRC verified')
+
 wm_curated=json.loads((base/'wikimedia_curated.json').read_text(encoding='utf8'))
 for wm_folder in ('wikimedia','wikimedia_t2'):
     credits_file=base/wm_folder/'credits.csv'
@@ -169,8 +179,8 @@ for idx,comp in enumerate(sorted(comp_members.values(),key=lambda vs:sorted(vs)[
 for r in records:
     r['near_dup_group']=nd_map.get(r['path'],'none')
 pilot=[r for r in records if not r['reason']]
-# Keep the entire externally augmented set in training. Do not count it as evaluation.
-pool=[r for r in pilot if r['label']!='Denim']
+# Keep the entire externally augmented TC7 set in training. Do not count it as evaluation.
+pool=[r for r in pilot if r['label']!='Denim' and not r['group'].startswith('tc_other:')]
 def split(items,part):
     best=None
     for a,b in GroupShuffleSplit(600,test_size=part,random_state=1024).split(items,groups=[r['group'] for r in items]):
@@ -184,7 +194,9 @@ def split(items,part):
 rest,test=split(pool,.15)
 train,val=split(rest,.15/.85)
 for r in pilot:
-    if r['label']=='Denim':
+    if r['group'].startswith('tc_other:'):
+        train.append(r)
+    elif r['label']=='Denim':
         if r['source']=='Flickr':test.append(r)
         elif r['source']=='FabNet' and r['group']!='fab:cotton denim twill':val.append(r)
         elif r['source']=='Wikimedia':

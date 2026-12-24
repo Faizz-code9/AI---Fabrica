@@ -1,0 +1,51 @@
+{
+  "keep": [
+    "Cotton_001.jpg", "Cotton_002.jpg", "Cotton_003.jpg", "Cotton_004.jpg",
+    "Cotton_005.jpg", "Cotton_006.jpg", "Cotton_007.jpg", "Cotton_008.jpg",
+    "Cotton_009.jpg", "Cotton_010.jpg", "Cotton_012.jpg", "Cotton_013.jpg",
+    "Cotton_014.jpg", "Cotton_015.jpg", "Cotton_016.jpg", "Cotton_017.jpg",
+    "Cotton_018.jpg", "Cotton_019.jpg", "Cotton_020.jpg", "Cotton_021.jpg",
+    "Cotton_022.jpg", "Cotton_023.jpg", "Cotton_025.jpg", "Cotton_026.jpg",
+    "Cotton_027.jpg", "Cotton_028.jpg", "Cotton_029.jpg", "Cotton_030.jpg",
+    "Cotton_031.jpg", "Cotton_032.jpg", "Cotton_033.jpg", "Cotton_034.jpg",
+    "Cotton_035.jpg", "Cotton_036.jpg", "Cotton_037.jpg", "Cotton_038.jpg",
+    "Cotton_039.jpg",
+
+    "CottonMIxed_000.jpg", "CottonMIxed_001.jpg", "CottonMIxed_002.jpg", "CottonMIxed_003.jpg",
+    "CottonMIxed_004.jpg", "CottonMIxed_006.jpg", "CottonMIxed_007.jpg", "CottonMIxed_008.jpg",
+    "CottonMIxed_013.jpg", "CottonMIxed_014.jpg", "CottonMIxed_015.jpg", "CottonMIxed_016.jpg",
+    "CottonMIxed_017.jpg", "CottonMIxed_020.jpg", "CottonMIxed_023.jpg", "CottonMIxed_024.jpg",
+    "CottonMIxed_025.jpg", "CottonMIxed_026.jpg", "CottonMIxed_028.jpg", "CottonMIxed_029.jpg",
+    "CottonMIxed_030.jpg", "CottonMIxed_031.jpg", "CottonMIxed_032.jpg", "CottonMIxed_033.jpg",
+    "CottonMIxed_034.jpg",
+
+    "Wool_000.jpg", "Wool_001.jpg", "Wool_002.jpg", "Wool_003.jpg",
+    "Wool_004.jpg", "Wool_005.jpg", "Wool_006.jpg", "Wool_007.jpg",
+    "Wool_008.jpg", "Wool_009.jpg", "Wool_010.jpg", "Wool_011.jpg",
+    "Wool_012.jpg", "Wool_013.jpg", "Wool_014.jpg", "Wool_015.jpg",
+    "Wool_016.jpg", "Wool_017.jpg", "Wool_018.jpg", "Wool_021.jpg",
+    "Wool_022.jpg", "Wool_023.jpg", "Wool_024.jpg", "Wool_025.jpg",
+    "Wool_027.jpg", "Wool_028.jpg", "Wool_029.jpg", "Wool_030.jpg",
+    "Wool_031.jpg", "Wool_032.jpg", "Wool_033.jpg", "Wool_034.jpg",
+    "Wool_035.jpg", "Wool_036.jpg", "Wool_037.jpg", "Wool_038.jpg",
+    "Wool_039.jpg",
+
+    "Polyester_000.jpg", "Polyester_001.jpg", "Polyester_002.jpg", "Polyester_003.jpg",
+    "Polyester_004.jpg", "Polyester_005.jpg", "Polyester_006.jpg", "Polyester_007.jpg",
+    "Polyester_008.jpg", "Polyester_009.jpg", "Polyester_010.jpg", "Polyester_011.jpg",
+    "Polyester_013.jpg", "Polyester_014.jpg", "Polyester_015.jpg", "Polyester_016.jpg",
+    "Polyester_019.jpg", "Polyester_020.jpg", "Polyester_023.jpg", "Polyester_024.jpg",
+    "Polyester_026.jpg", "Polyester_028.jpg", "Polyester_029.jpg", "Polyester_031.jpg",
+    "Polyester_032.jpg", "Polyester_033.jpg", "Polyester_034.jpg",
+
+    "Viscose_000.jpg", "Viscose_001.jpg", "Viscose_002.jpg", "Viscose_003.jpg",
+    "Viscose_007.jpg", "Viscose_008.jpg", "Viscose_009.jpg", "Viscose_010.jpg",
+    "Viscose_011.jpg", "Viscose_012.jpg", "Viscose_013.jpg", "Viscose_015.jpg",
+    "Viscose_017.jpg", "Viscose_018.jpg", "Viscose_019.jpg", "Viscose_020.jpg",
+    "Viscose_021.jpg", "Viscose_022.jpg", "Viscose_023.jpg", "Viscose_024.jpg",
+    "Viscose_025.jpg", "Viscose_026.jpg", "Viscose_027.jpg", "Viscose_028.jpg",
+    "Viscose_029.jpg", "Viscose_030.jpg", "Viscose_031.jpg", "Viscose_032.jpg",
+    "Viscose_033.jpg", "Viscose_034.jpg"
+  ],
+  "notes": "Excluded ALL TC7 Silk (glossy satin-like), prominent white swatch cards/labels, blurry Cotton_024, velvet/fur Polyester_012 & Wool_026, shiny Polyester_030 & CottonMIxed_021/022, and denim-like CottonMIxed_009/011. Visually screened from phase1/tc7_other_sheets/."
+}

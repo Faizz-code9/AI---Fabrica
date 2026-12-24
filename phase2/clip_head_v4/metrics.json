@@ -1,0 +1,1565 @@
+{
+  "cv_macro_recall": {
+    "1.0": 0.7833,
+    "3.0": 0.8163,
+    "10.0": 0.8201,
+    "30.0": 0.8228
+  },
+  "best_C": 30.0,
+  "configs": {
+    "v4_weighted_C30_m0": {
+      "validation": {
+        "n": 37,
+        "macro_recall_5cls": 0.762,
+        "macro_f1_5cls": 0.7475,
+        "supported_correct": "21/28",
+        "supported_acc": 0.75,
+        "unsupported_false_pos": "2/9",
+        "unsupported_fp_rate": 0.2222,
+        "suggestion_rate": 0.6757,
+        "shown_precision": 0.84,
+        "per_class": {
+          "Denim": {
+            "precision": 0.8571,
+            "recall": 0.8571,
+            "f1": 0.8571,
+            "support": 7
+          },
+          "Lace": {
+            "precision": 0.8889,
+            "recall": 1.0,
+            "f1": 0.9412,
+            "support": 8
+          },
+          "Satin": {
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1": 0.5455,
+            "support": 8
+          },
+          "Velvet": {
+            "precision": 0.6667,
+            "recall": 0.8,
+            "f1": 0.7273,
+            "support": 5
+          },
+          "Other": {
+            "precision": 0.5833,
+            "recall": 0.7778,
+            "f1": 0.6667,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            7
+          ]
+        ]
+      },
+      "pilot_test": {
+        "n": 60,
+        "macro_recall_5cls": 0.9194,
+        "macro_f1_5cls": 0.9241,
+        "supported_correct": "42/44",
+        "supported_acc": 0.9545,
+        "unsupported_false_pos": "2/16",
+        "unsupported_fp_rate": 0.125,
+        "suggestion_rate": 0.7333,
+        "shown_precision": 0.9545,
+        "per_class": {
+          "Denim": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 20
+          },
+          "Lace": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9474,
+            "support": 9
+          },
+          "Satin": {
+            "precision": 0.8889,
+            "recall": 0.8889,
+            "f1": 0.8889,
+            "support": 9
+          },
+          "Velvet": {
+            "precision": 1.0,
+            "recall": 0.8333,
+            "f1": 0.9091,
+            "support": 6
+          },
+          "Other": {
+            "precision": 0.875,
+            "recall": 0.875,
+            "f1": 0.875,
+            "support": 16
+          }
+        },
+        "confusion_matrix": [
+          [
+            20,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            14
+          ]
+        ]
+      },
+      "kaggle_phone": {
+        "n": 44,
+        "macro_recall_5cls": 0.7167,
+        "macro_f1_5cls": 0.2872,
+        "supported_correct": "12/20",
+        "supported_acc": 0.6,
+        "unsupported_false_pos": "4/24",
+        "unsupported_fp_rate": 0.1667,
+        "suggestion_rate": 0.3636,
+        "shown_precision": 0.75,
+        "per_class": {
+          "Denim": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6667,
+            "support": 20
+          },
+          "Lace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Satin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Velvet": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Other": {
+            "precision": 0.7143,
+            "recall": 0.8333,
+            "f1": 0.7692,
+            "support": 24
+          }
+        },
+        "confusion_matrix": [
+          [
+            12,
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            20
+          ]
+        ]
+      },
+      "kaggle_breakdown": {
+        "canvas": {
+          "Other": 8
+        },
+        "cord": {
+          "Denim": 1,
+          "Other": 7
+        },
+        "denim": {
+          "Denim": 12,
+          "Other": 8
+        },
+        "fleece": {
+          "Denim": 3,
+          "Other": 5
+        }
+      }
+    },
+    "v4_weighted_C10_m0": {
+      "validation": {
+        "n": 37,
+        "macro_recall_5cls": 0.762,
+        "macro_f1_5cls": 0.7451,
+        "supported_correct": "21/28",
+        "supported_acc": 0.75,
+        "unsupported_false_pos": "2/9",
+        "unsupported_fp_rate": 0.2222,
+        "suggestion_rate": 0.7027,
+        "shown_precision": 0.8077,
+        "per_class": {
+          "Denim": {
+            "precision": 0.8571,
+            "recall": 0.8571,
+            "f1": 0.8571,
+            "support": 7
+          },
+          "Lace": {
+            "precision": 0.8889,
+            "recall": 1.0,
+            "f1": 0.9412,
+            "support": 8
+          },
+          "Satin": {
+            "precision": 0.75,
+            "recall": 0.375,
+            "f1": 0.5,
+            "support": 8
+          },
+          "Velvet": {
+            "precision": 0.6667,
+            "recall": 0.8,
+            "f1": 0.7273,
+            "support": 5
+          },
+          "Other": {
+            "precision": 0.6364,
+            "recall": 0.7778,
+            "f1": 0.7,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            6,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            7
+          ]
+        ]
+      },
+      "pilot_test": {
+        "n": 60,
+        "macro_recall_5cls": 0.9292,
+        "macro_f1_5cls": 0.9246,
+        "supported_correct": "43/44",
+        "supported_acc": 0.9773,
+        "unsupported_false_pos": "3/16",
+        "unsupported_fp_rate": 0.1875,
+        "suggestion_rate": 0.7667,
+        "shown_precision": 0.9348,
+        "per_class": {
+          "Denim": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 20
+          },
+          "Lace": {
+            "precision": 0.8182,
+            "recall": 1.0,
+            "f1": 0.9,
+            "support": 9
+          },
+          "Satin": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9474,
+            "support": 9
+          },
+          "Velvet": {
+            "precision": 1.0,
+            "recall": 0.8333,
+            "f1": 0.9091,
+            "support": 6
+          },
+          "Other": {
+            "precision": 0.9286,
+            "recall": 0.8125,
+            "f1": 0.8667,
+            "support": 16
+          }
+        },
+        "confusion_matrix": [
+          [
+            20,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            1
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            13
+          ]
+        ]
+      },
+      "kaggle_phone": {
+        "n": 44,
+        "macro_recall_5cls": 0.725,
+        "macro_f1_5cls": 0.29,
+        "supported_correct": "14/20",
+        "supported_acc": 0.7,
+        "unsupported_false_pos": "6/24",
+        "unsupported_fp_rate": 0.25,
+        "suggestion_rate": 0.4545,
+        "shown_precision": 0.7,
+        "per_class": {
+          "Denim": {
+            "precision": 0.7,
+            "recall": 0.7,
+            "f1": 0.7,
+            "support": 20
+          },
+          "Lace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Satin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Velvet": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Other": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 24
+          }
+        },
+        "confusion_matrix": [
+          [
+            14,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0,
+            0,
+            18
+          ]
+        ]
+      },
+      "kaggle_breakdown": {
+        "canvas": {
+          "Other": 8
+        },
+        "cord": {
+          "Denim": 3,
+          "Other": 5
+        },
+        "denim": {
+          "Denim": 14,
+          "Other": 6
+        },
+        "fleece": {
+          "Denim": 3,
+          "Other": 5
+        }
+      }
+    },
+    "v4_weighted_C30_m0.15": {
+      "validation": {
+        "n": 37,
+        "macro_recall_5cls": 0.7334,
+        "macro_f1_5cls": 0.7312,
+        "supported_correct": "20/28",
+        "supported_acc": 0.7143,
+        "unsupported_false_pos": "2/9",
+        "unsupported_fp_rate": 0.2222,
+        "suggestion_rate": 0.6216,
+        "shown_precision": 0.8696,
+        "per_class": {
+          "Denim": {
+            "precision": 1.0,
+            "recall": 0.7143,
+            "f1": 0.8333,
+            "support": 7
+          },
+          "Lace": {
+            "precision": 0.8889,
+            "recall": 1.0,
+            "f1": 0.9412,
+            "support": 8
+          },
+          "Satin": {
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1": 0.5455,
+            "support": 8
+          },
+          "Velvet": {
+            "precision": 0.6667,
+            "recall": 0.8,
+            "f1": 0.7273,
+            "support": 5
+          },
+          "Other": {
+            "precision": 0.5,
+            "recall": 0.7778,
+            "f1": 0.6087,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            7
+          ]
+        ]
+      },
+      "pilot_test": {
+        "n": 60,
+        "macro_recall_5cls": 0.9219,
+        "macro_f1_5cls": 0.9309,
+        "supported_correct": "41/44",
+        "supported_acc": 0.9318,
+        "unsupported_false_pos": "1/16",
+        "unsupported_fp_rate": 0.0625,
+        "suggestion_rate": 0.7,
+        "shown_precision": 0.9762,
+        "per_class": {
+          "Denim": {
+            "precision": 1.0,
+            "recall": 0.95,
+            "f1": 0.9744,
+            "support": 20
+          },
+          "Lace": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9474,
+            "support": 9
+          },
+          "Satin": {
+            "precision": 1.0,
+            "recall": 0.8889,
+            "f1": 0.9412,
+            "support": 9
+          },
+          "Velvet": {
+            "precision": 1.0,
+            "recall": 0.8333,
+            "f1": 0.9091,
+            "support": 6
+          },
+          "Other": {
+            "precision": 0.8333,
+            "recall": 0.9375,
+            "f1": 0.8824,
+            "support": 16
+          }
+        },
+        "confusion_matrix": [
+          [
+            19,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            15
+          ]
+        ]
+      },
+      "kaggle_phone": {
+        "n": 44,
+        "macro_recall_5cls": 0.7542,
+        "macro_f1_5cls": 0.3018,
+        "supported_correct": "11/20",
+        "supported_acc": 0.55,
+        "unsupported_false_pos": "1/24",
+        "unsupported_fp_rate": 0.0417,
+        "suggestion_rate": 0.2727,
+        "shown_precision": 0.9167,
+        "per_class": {
+          "Denim": {
+            "precision": 0.9167,
+            "recall": 0.55,
+            "f1": 0.6875,
+            "support": 20
+          },
+          "Lace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Satin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Velvet": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Other": {
+            "precision": 0.7188,
+            "recall": 0.9583,
+            "f1": 0.8214,
+            "support": 24
+          }
+        },
+        "confusion_matrix": [
+          [
+            11,
+            0,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            23
+          ]
+        ]
+      },
+      "kaggle_breakdown": {
+        "canvas": {
+          "Other": 8
+        },
+        "cord": {
+          "Denim": 1,
+          "Other": 7
+        },
+        "denim": {
+          "Denim": 11,
+          "Other": 9
+        },
+        "fleece": {
+          "Other": 8
+        }
+      }
+    },
+    "v4_weighted_C10_m0.15": {
+      "validation": {
+        "n": 37,
+        "macro_recall_5cls": 0.762,
+        "macro_f1_5cls": 0.7475,
+        "supported_correct": "21/28",
+        "supported_acc": 0.75,
+        "unsupported_false_pos": "2/9",
+        "unsupported_fp_rate": 0.2222,
+        "suggestion_rate": 0.6757,
+        "shown_precision": 0.84,
+        "per_class": {
+          "Denim": {
+            "precision": 0.8571,
+            "recall": 0.8571,
+            "f1": 0.8571,
+            "support": 7
+          },
+          "Lace": {
+            "precision": 0.8889,
+            "recall": 1.0,
+            "f1": 0.9412,
+            "support": 8
+          },
+          "Satin": {
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1": 0.5455,
+            "support": 8
+          },
+          "Velvet": {
+            "precision": 0.6667,
+            "recall": 0.8,
+            "f1": 0.7273,
+            "support": 5
+          },
+          "Other": {
+            "precision": 0.5833,
+            "recall": 0.7778,
+            "f1": 0.6667,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            7
+          ]
+        ]
+      },
+      "pilot_test": {
+        "n": 60,
+        "macro_recall_5cls": 0.9219,
+        "macro_f1_5cls": 0.9309,
+        "supported_correct": "41/44",
+        "supported_acc": 0.9318,
+        "unsupported_false_pos": "1/16",
+        "unsupported_fp_rate": 0.0625,
+        "suggestion_rate": 0.7,
+        "shown_precision": 0.9762,
+        "per_class": {
+          "Denim": {
+            "precision": 1.0,
+            "recall": 0.95,
+            "f1": 0.9744,
+            "support": 20
+          },
+          "Lace": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9474,
+            "support": 9
+          },
+          "Satin": {
+            "precision": 1.0,
+            "recall": 0.8889,
+            "f1": 0.9412,
+            "support": 9
+          },
+          "Velvet": {
+            "precision": 1.0,
+            "recall": 0.8333,
+            "f1": 0.9091,
+            "support": 6
+          },
+          "Other": {
+            "precision": 0.8333,
+            "recall": 0.9375,
+            "f1": 0.8824,
+            "support": 16
+          }
+        },
+        "confusion_matrix": [
+          [
+            19,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            15
+          ]
+        ]
+      },
+      "kaggle_phone": {
+        "n": 44,
+        "macro_recall_5cls": 0.7375,
+        "macro_f1_5cls": 0.2956,
+        "supported_correct": "12/20",
+        "supported_acc": 0.6,
+        "unsupported_false_pos": "3/24",
+        "unsupported_fp_rate": 0.125,
+        "suggestion_rate": 0.3409,
+        "shown_precision": 0.8,
+        "per_class": {
+          "Denim": {
+            "precision": 0.8,
+            "recall": 0.6,
+            "f1": 0.6857,
+            "support": 20
+          },
+          "Lace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Satin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Velvet": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Other": {
+            "precision": 0.7241,
+            "recall": 0.875,
+            "f1": 0.7925,
+            "support": 24
+          }
+        },
+        "confusion_matrix": [
+          [
+            12,
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            21
+          ]
+        ]
+      },
+      "kaggle_breakdown": {
+        "canvas": {
+          "Other": 8
+        },
+        "cord": {
+          "Denim": 1,
+          "Other": 7
+        },
+        "denim": {
+          "Denim": 12,
+          "Other": 8
+        },
+        "fleece": {
+          "Denim": 2,
+          "Other": 6
+        }
+      }
+    },
+    "v4_unweighted_bal_C10_m0": {
+      "validation": {
+        "n": 37,
+        "macro_recall_5cls": 0.6862,
+        "macro_f1_5cls": 0.6604,
+        "supported_correct": "19/28",
+        "supported_acc": 0.6786,
+        "unsupported_false_pos": "3/9",
+        "unsupported_fp_rate": 0.3333,
+        "suggestion_rate": 0.7027,
+        "shown_precision": 0.7308,
+        "per_class": {
+          "Denim": {
+            "precision": 0.8333,
+            "recall": 0.7143,
+            "f1": 0.7692,
+            "support": 7
+          },
+          "Lace": {
+            "precision": 0.7273,
+            "recall": 1.0,
+            "f1": 0.8421,
+            "support": 8
+          },
+          "Satin": {
+            "precision": 0.6667,
+            "recall": 0.25,
+            "f1": 0.3636,
+            "support": 8
+          },
+          "Velvet": {
+            "precision": 0.6667,
+            "recall": 0.8,
+            "f1": 0.7273,
+            "support": 5
+          },
+          "Other": {
+            "precision": 0.5455,
+            "recall": 0.6667,
+            "f1": 0.6,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            2,
+            1,
+            3
+          ],
+          [
+            1,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            6
+          ]
+        ]
+      },
+      "pilot_test": {
+        "n": 60,
+        "macro_recall_5cls": 0.9042,
+        "macro_f1_5cls": 0.8827,
+        "supported_correct": "43/44",
+        "supported_acc": 0.9773,
+        "unsupported_false_pos": "5/16",
+        "unsupported_fp_rate": 0.3125,
+        "suggestion_rate": 0.8167,
+        "shown_precision": 0.8776,
+        "per_class": {
+          "Denim": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 20
+          },
+          "Lace": {
+            "precision": 0.6923,
+            "recall": 1.0,
+            "f1": 0.8182,
+            "support": 9
+          },
+          "Satin": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9474,
+            "support": 9
+          },
+          "Velvet": {
+            "precision": 0.8333,
+            "recall": 0.8333,
+            "f1": 0.8333,
+            "support": 6
+          },
+          "Other": {
+            "precision": 1.0,
+            "recall": 0.6875,
+            "f1": 0.8148,
+            "support": 16
+          }
+        },
+        "confusion_matrix": [
+          [
+            20,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            1,
+            11
+          ]
+        ]
+      },
+      "kaggle_phone": {
+        "n": 44,
+        "macro_recall_5cls": 0.7458,
+        "macro_f1_5cls": 0.3025,
+        "supported_correct": "14/20",
+        "supported_acc": 0.7,
+        "unsupported_false_pos": "5/24",
+        "unsupported_fp_rate": 0.2083,
+        "suggestion_rate": 0.4318,
+        "shown_precision": 0.7368,
+        "per_class": {
+          "Denim": {
+            "precision": 0.7778,
+            "recall": 0.7,
+            "f1": 0.7368,
+            "support": 20
+          },
+          "Lace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Satin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Velvet": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Other": {
+            "precision": 0.76,
+            "recall": 0.7917,
+            "f1": 0.7755,
+            "support": 24
+          }
+        },
+        "confusion_matrix": [
+          [
+            14,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            1,
+            19
+          ]
+        ]
+      },
+      "kaggle_breakdown": {
+        "canvas": {
+          "Other": 8
+        },
+        "cord": {
+          "Denim": 2,
+          "Other": 6
+        },
+        "denim": {
+          "Denim": 14,
+          "Other": 6
+        },
+        "fleece": {
+          "Denim": 2,
+          "Other": 5,
+          "Velvet": 1
+        }
+      }
+    },
+    "v4_unweighted_bal_C30_m0": {
+      "validation": {
+        "n": 37,
+        "macro_recall_5cls": 0.7334,
+        "macro_f1_5cls": 0.7239,
+        "supported_correct": "20/28",
+        "supported_acc": 0.7143,
+        "unsupported_false_pos": "2/9",
+        "unsupported_fp_rate": 0.2222,
+        "suggestion_rate": 0.6486,
+        "shown_precision": 0.8333,
+        "per_class": {
+          "Denim": {
+            "precision": 0.8333,
+            "recall": 0.7143,
+            "f1": 0.7692,
+            "support": 7
+          },
+          "Lace": {
+            "precision": 0.8889,
+            "recall": 1.0,
+            "f1": 0.9412,
+            "support": 8
+          },
+          "Satin": {
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1": 0.5455,
+            "support": 8
+          },
+          "Velvet": {
+            "precision": 0.6667,
+            "recall": 0.8,
+            "f1": 0.7273,
+            "support": 5
+          },
+          "Other": {
+            "precision": 0.5385,
+            "recall": 0.7778,
+            "f1": 0.6364,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            7
+          ]
+        ]
+      },
+      "pilot_test": {
+        "n": 60,
+        "macro_recall_5cls": 0.9194,
+        "macro_f1_5cls": 0.9221,
+        "supported_correct": "42/44",
+        "supported_acc": 0.9545,
+        "unsupported_false_pos": "2/16",
+        "unsupported_fp_rate": 0.125,
+        "suggestion_rate": 0.75,
+        "shown_precision": 0.9333,
+        "per_class": {
+          "Denim": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 20
+          },
+          "Lace": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571,
+            "support": 9
+          },
+          "Satin": {
+            "precision": 1.0,
+            "recall": 0.8889,
+            "f1": 0.9412,
+            "support": 9
+          },
+          "Velvet": {
+            "precision": 1.0,
+            "recall": 0.8333,
+            "f1": 0.9091,
+            "support": 6
+          },
+          "Other": {
+            "precision": 0.9333,
+            "recall": 0.875,
+            "f1": 0.9032,
+            "support": 16
+          }
+        },
+        "confusion_matrix": [
+          [
+            20,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            14
+          ]
+        ]
+      },
+      "kaggle_phone": {
+        "n": 44,
+        "macro_recall_5cls": 0.7583,
+        "macro_f1_5cls": 0.3041,
+        "supported_correct": "12/20",
+        "supported_acc": 0.6,
+        "unsupported_false_pos": "2/24",
+        "unsupported_fp_rate": 0.0833,
+        "suggestion_rate": 0.3182,
+        "shown_precision": 0.8571,
+        "per_class": {
+          "Denim": {
+            "precision": 0.8571,
+            "recall": 0.6,
+            "f1": 0.7059,
+            "support": 20
+          },
+          "Lace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Satin": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Velvet": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Other": {
+            "precision": 0.7333,
+            "recall": 0.9167,
+            "f1": 0.8148,
+            "support": 24
+          }
+        },
+        "confusion_matrix": [
+          [
+            12,
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            22
+          ]
+        ]
+      },
+      "kaggle_breakdown": {
+        "canvas": {
+          "Other": 8
+        },
+        "cord": {
+          "Denim": 1,
+          "Other": 7
+        },
+        "denim": {
+          "Denim": 12,
+          "Other": 8
+        },
+        "fleece": {
+          "Denim": 1,
+          "Other": 7
+        }
+      }
+    }
+  }
+}

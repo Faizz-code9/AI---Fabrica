@@ -35,7 +35,7 @@ for i,r in enumerate(pilot):
     check(not any((int(r['phash'],16)^int(t['phash'],16)).bit_count()<=6 for t in pilot[:i]),'Perceptual conflict')
     if r['split']=='train':weights[r['label']]+=float(r['train_weight'])
 check(max(weights.values())-min(weights.values())<.001,'Unbalanced weight totals')
-print('Phase 1 v3 | schema-complete pilot + EXIF phone subset |',len(all_rows),'files audited')
+print('Phase 1 v4 | schema-complete pilot + EXIF phone + matched TC7 Other |',len(all_rows),'files audited')
 print('Split         '+' '.join(f'{l:>7}' for l in labels)+'   Total   Phone')
 for part in parts:
     rs=[r for r in pilot if r['split']==part]
