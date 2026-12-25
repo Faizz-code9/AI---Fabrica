@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Textile Loop AI · Paper fit trials</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eee9;color:#163a33;font:10pt/1.35 system-ui}
+header,article{margin:6mm auto;padding:10mm;width:210mm;background:white}
+button{padding:8px 16px;background:#163a33;color:white;border:none;border-radius:6px;cursor:pointer}
+h1{font-size:17pt;margin:1mm 0}p{margin:1.5mm 0}b{letter-spacing:.1em;font-size:9pt}
+svg{display:block;margin:3mm auto;overflow:visible}rect,path{fill:none;stroke:#163a33;stroke-width:.35}
+path{stroke-dasharray:2 1.5}text{font:4px system-ui;text-anchor:middle;fill:#163a33}
+footer{border-top:1px solid;padding-top:2mm;display:flex;gap:6mm;align-items:center}
+.scale{width:50mm;height:3mm;border:solid;border-width:0 .3mm .3mm;flex:none}
+@page{size:A4 portrait;margin:10mm}
+@media print{header{display:none}body{background:white}article{width:190mm;padding:0;margin:0;break-inside:avoid}article+article{break-before:page}}
+</style>
+<header><h1>Paper fit trials</h1>
+<p>Print on A4 at actual size (100%). Disable page headers, footers and fit-to-page. Each sheet has a 5 cm check line. Measure it before using the pattern.</p>
+<p>Cut the paper on the solid outline and place it on an intact area. Dashed lines mark folds. Check grain and stretch before cutting fabric. Record any issues in the practical trial log.</p>
+<button onclick="window.print()">Print three sheets</button></header>
+<article data-key="Satin">
+<b>TEXTILE LOOP AI · 01 / 03</b>
+<h1>Satin ribbon bookmark · 6 × 24 cm</h1>
+<p>Turn 90° for a 24 × 6 cm scrap. Fold the edges in 1 cm, fold lengthwise and stitch closed.</p>
+<svg width="60mm" height="240mm" viewBox="0 0 60 240" aria-label="Bookmark cut with one centimetre folds and vertical centre fold">
+<rect width="60" height="240"/><path d="M10 0V240 M50 0V240 M0 10H60 M0 230H60 M30 10V230"/>
+<text x="20" y="120" transform="rotate(-90 20 120)">Centre fold →</text></svg>
+<footer><span class="scale"></span>5 cm check line · Measure before use.</footer>
+</article>
+<article data-key="Denim:2">
+<b>TEXTILE LOOP AI · 02 / 03</b>
+<h1>Denim mug coaster · 13 × 13 cm</h1>
+<p>Centre an 11 × 11 cm felt square on the reverse. Turn each edge over the felt by 1 cm. Stitch around the perimeter.</p>
+<svg width="130mm" height="130mm" viewBox="0 0 130 130" aria-label="Coaster cut and felt backing">
+<rect width="130" height="130"/><path d="M10 10H120V120H10Z"/><text x="65" y="65">11 × 11 cm felt backing</text></svg>
+<footer><span class="scale"></span>5 cm check line · Measure before use.</footer>
+<p>Check that corners sit flat and the felt stays covered. A 12.9 × 13 cm piece is too narrow.</p>
+</article>
+<article data-key="Denim">
+<b>TEXTILE LOOP AI · 03 / 03</b>
+<h1>Denim patch pocket · 14 × 16 cm</h1>
+<p>Fold the top twice by 1 cm. Turn the sides and bottom under by 1 cm. Stitch these three edges onto a bag and leave the top open.</p>
+<svg width="140mm" height="160mm" viewBox="0 0 140 160" aria-label="Pocket cut with a double top fold and single side and bottom folds">
+<rect width="140" height="160"/><path d="M0 10H140 M0 20H140 M10 20V160 M130 20V160 M0 150H140"/><text x="70" y="32">Top opening</text>
+<text x="70" y="82">12 × 13 cm after folding</text></svg>
+<footer><span class="scale"></span>5 cm check line · Measure before use.</footer>
+<p>Check that the pocket opens and lies flat. A 13.9 × 16 cm piece is too narrow.</p>
+</article>
+</html>

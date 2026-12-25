@@ -1,5 +1,7 @@
 # Textile Loop AI | Project review
 
+Historical snapshot. See the [current slide-by-slide checklist](../CORE_FEATURES.md) for the fine-tuned model, 50 guides and updated evaluation.
+
 Reviewed against Textile_Loop_AI_Updated_Editable.pptx. The original slides remain unchanged.
 
 | Slides | Requirement | Status and evidence |

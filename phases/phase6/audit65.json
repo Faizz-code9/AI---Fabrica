@@ -1,0 +1,47 @@
+{
+  "train": {
+    "images": 1753,
+    "boxes": 681,
+    "small": 245,
+    "near_duplicate": 1
+  },
+  "val": {
+    "images": 217,
+    "boxes": 79,
+    "small": 21
+  },
+  "test": {
+    "images": 654,
+    "boxes": 608,
+    "small": 85,
+    "near_duplicate": 2
+  },
+  "phase64_pixel_duplicates": [],
+  "phase65_pixel_duplicates": [],
+  "reviewed_changes": {
+    "test/train_0412_IMG_20260506_030425.txt": {
+      "reason": "one hole in woven fabric",
+      "original": [
+        "0 0.492909 0.310043 0.164183 0.273077",
+        "0 0.493029 0.310470 0.163942 0.270513"
+      ],
+      "kept": "0 0.492909 0.310043 0.164183 0.273077"
+    },
+    "test/val_0069_IMG_20260506_002910.txt": {
+      "reason": "same dark mark at the upper left",
+      "original": [
+        "1 0.084615 0.199359 0.068750 0.128632",
+        "1 0.084135 0.198932 0.070192 0.129487"
+      ],
+      "kept": "1 0.084135 0.198932 0.070192 0.129487"
+    },
+    "train/train_0994_IMG_20260714_183321.txt": {
+      "reason": "one diagonal tear in blue fabric",
+      "original": [
+        "0 0.581490 0.404167 0.264423 0.319231",
+        "0 0.576923 0.399038 0.254808 0.317308"
+      ],
+      "kept": "0 0.581490 0.404167 0.264423 0.319231"
+    }
+  }
+}

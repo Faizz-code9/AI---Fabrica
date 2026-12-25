@@ -4,6 +4,8 @@ Run in conda env 'aifabric':
     C:\\Users\\acer\\miniconda3\\envs\\aifabric\\python.exe phases/phase4/staging_server.py
 """
 import os
+import logging
+from importlib.util import find_spec
 import sys
 from io import BytesIO
 import time
@@ -34,12 +36,28 @@ accounts.DB = staging_data / "TextileLoopAI" / "accounts.sqlite3"
 accounts.COOKIE = "loop_staging_session"
 accounts.initialize()
 app.include_router(accounts.router)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+_allowed_hosts = ["127.0.0.1", "localhost", "testserver"]
+_extra_hosts = [h.strip() for h in os.environ.get("LOOP_ALLOWED_HOSTS", "").split(",") if h.strip()]
+if os.environ.get("LOOP_TUNNEL") == "1":
+    for _h in ("*.trycloudflare.com", "*.ngrok-free.app", "*.ngrok-free.dev"):
+        if _h not in _extra_hosts:
+            _extra_hosts.append(_h)
+_allowed_hosts.extend(_extra_hosts)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=_allowed_hosts)
+
+
+def _expected_origin(request: Request) -> str:
+    proto = request.headers.get("x-forwarded-proto")
+    host = request.headers.get("host")
+    if _extra_hosts and proto in ("http", "https") and host:
+        return f"{proto}://{host}".rstrip("/")
+    return str(request.base_url).rstrip("/")
 
 
 @app.middleware("http")
 async def local_only(request: Request, call_next):
-    if request.method == "POST" and request.headers.get("origin", str(request.base_url).rstrip("/")) != str(request.base_url).rstrip("/"):
+    expected = _expected_origin(request)
+    if request.method == "POST" and request.headers.get("origin", expected) != expected:
         return JSONResponse({"detail": "Invalid origin"}, status_code=403)
     response = await call_next(request)
     if request.url.path.endswith((".png", ".jpg", ".webp")):
@@ -50,6 +68,8 @@ async def local_only(request: Request, call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Model-Version"] = "unfreeze_last2_fp32_q10"
     response.headers["X-Fabric-Review"] = "satin"
+    if request.url.path == "/projects" and YOLO_PATH.is_file() and find_spec("ultralytics"):
+        response.headers["X-Defect-Preview"] = "hole,stain"
     return response
 
 
@@ -162,13 +182,20 @@ def analyze(raw: bytes) -> dict:
     try:
         out = backend.analyze_bytes(raw)
         run_det = (not out["warning"]) or out["warning"] == "Possible unsupported fabric"
-        det = detect_bytes(raw) if run_det else {"boxes": [], "enabled": YOLO_PATH.exists(), "inference_ms": 0.0}
+        det = {"boxes": [], "enabled": False}
+        if run_det and YOLO_PATH.is_file():
+            try:
+                det = detect_bytes(raw)
+            except Exception:
+                # Optional localization must not discard a successful fabric scan.
+                logging.exception("Defect localization unavailable")
         return {
             "matches": out["matches"],
             "warning": out["warning"],
             "scores": out.get("scores", {}),
             "defect": out.get("defect"),
             "boxes": det["boxes"],
+            "detector_available": det["enabled"] if run_det else None,
         }
     except ValueError as e:
         raise HTTPException(422, str(e))

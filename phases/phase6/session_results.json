@@ -1,0 +1,99 @@
+{
+  "grouped_test": {
+    "images": 654,
+    "negative_images": 316,
+    "flagged_negatives": 0,
+    "hole": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 176,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "stain": {
+      "tp": 4,
+      "fp": 3,
+      "fn": 428,
+      "precision": 0.57143,
+      "recall": 0.00926,
+      "f1": 0.01822
+    },
+    "macro_f1": 0.00911
+  },
+  "manifest": "1846a437d44ce6bdc650007dffe2a0db9757468b9fbc63cfb3d991a95aa80a4f",
+  "train_split": {
+    "test": 654,
+    "train": 1753,
+    "val": 217
+  },
+  "candidate": {
+    "weights": "6ee8bade050e11fc0bfb5f1e3a0c17900664c55245aa64a271d4fbc126c1670c",
+    "external": {
+      "hole": {
+        "images": 23,
+        "any": 0,
+        "hole": 0,
+        "stain": 0
+      },
+      "stain": {
+        "images": 24,
+        "any": 0,
+        "hole": 0,
+        "stain": 0
+      },
+      "clean": {
+        "images": 24,
+        "any": 0,
+        "hole": 0,
+        "stain": 0
+      }
+    }
+  },
+  "focused": {
+    "weights": "e60b0feab0417470f18e5fc7a7327b489e5274469bfcb1d7a7b2c4b92b1c4677",
+    "external": {
+      "hole": {
+        "images": 23,
+        "any": 1,
+        "hole": 1,
+        "stain": 0
+      },
+      "stain": {
+        "images": 24,
+        "any": 1,
+        "hole": 1,
+        "stain": 0
+      },
+      "clean": {
+        "images": 24,
+        "any": 0,
+        "hole": 0,
+        "stain": 0
+      }
+    }
+  },
+  "incumbent": {
+    "weights": "5a78fbfab60db8c4656a000f16e4087ea5fc698e9c1fc082d85f6ed6e08fc9f3",
+    "external": {
+      "hole": {
+        "images": 23,
+        "any": 5,
+        "hole": 5,
+        "stain": 0
+      },
+      "stain": {
+        "images": 24,
+        "any": 8,
+        "hole": 0,
+        "stain": 8
+      },
+      "clean": {
+        "images": 24,
+        "any": 0,
+        "hole": 0,
+        "stain": 0
+      }
+    }
+  }
+}

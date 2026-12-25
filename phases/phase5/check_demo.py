@@ -28,7 +28,7 @@ def main():
         require(digest(ROOT/path) == digest(ROOT/"phases/phase4/backup"/Path(path).name), path)
     require(len(CATALOG) == 50, "Expected 50 project guides")
     for name in ("Denim_01","Lace_00","Satin_09","Velvet_00"):
-        require((ROOT/f"visual_pilot/{name}.jpg").is_file(), name)
+        require((ROOT/f"datasets/visual_pilot/{name}.jpg").is_file(), name)
     for name in ("index.html","auth.html","auth.js","auth.css","studio.js","studio.css",
                  "projects-a.png","projects-b.png","tailwind.js"):
         require((ROOT/"web"/name).stat().st_size > 0, name)

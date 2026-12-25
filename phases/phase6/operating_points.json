@@ -1,0 +1,154 @@
+{
+  "weights": "5a78fbfab60db8c4656a000f16e4087ea5fc698e9c1fc082d85f6ed6e08fc9f3",
+  "baseline": [
+    0.35,
+    0.35
+  ],
+  "candidate": [
+    0.25,
+    0.35
+  ],
+  "val": {
+    "baseline": {
+      "images": 495,
+      "negative_images": 316,
+      "flagged_negatives": 3,
+      "hole": {
+        "tp": 38,
+        "fp": 14,
+        "fn": 66,
+        "precision": 0.73077,
+        "recall": 0.36538,
+        "f1": 0.48718
+      },
+      "stain": {
+        "tp": 65,
+        "fp": 23,
+        "fn": 88,
+        "precision": 0.73864,
+        "recall": 0.42484,
+        "f1": 0.53942
+      },
+      "macro_f1": 0.5133
+    },
+    "candidate": {
+      "images": 495,
+      "negative_images": 316,
+      "flagged_negatives": 3,
+      "hole": {
+        "tp": 47,
+        "fp": 18,
+        "fn": 57,
+        "precision": 0.72308,
+        "recall": 0.45192,
+        "f1": 0.55621
+      },
+      "stain": {
+        "tp": 65,
+        "fp": 23,
+        "fn": 88,
+        "precision": 0.73864,
+        "recall": 0.42484,
+        "f1": 0.53942
+      },
+      "macro_f1": 0.54781
+    }
+  },
+  "capture_audit": {
+    "train_timestamps": 1766,
+    "test_timestamps": 438,
+    "within_60s": 434
+  },
+  "test": {
+    "baseline": {
+      "images": 475,
+      "negative_images": 291,
+      "flagged_negatives": 5,
+      "hole": {
+        "tp": 40,
+        "fp": 12,
+        "fn": 83,
+        "precision": 0.76923,
+        "recall": 0.3252,
+        "f1": 0.45714
+      },
+      "stain": {
+        "tp": 57,
+        "fp": 18,
+        "fn": 89,
+        "precision": 0.76,
+        "recall": 0.39041,
+        "f1": 0.51584
+      },
+      "macro_f1": 0.48649
+    },
+    "candidate": {
+      "images": 475,
+      "negative_images": 291,
+      "flagged_negatives": 8,
+      "hole": {
+        "tp": 54,
+        "fp": 25,
+        "fn": 69,
+        "precision": 0.68354,
+        "recall": 0.43902,
+        "f1": 0.53465
+      },
+      "stain": {
+        "tp": 57,
+        "fp": 18,
+        "fn": 89,
+        "precision": 0.76,
+        "recall": 0.39041,
+        "f1": 0.51584
+      },
+      "macro_f1": 0.52524
+    }
+  },
+  "test_jpeg82": {
+    "baseline": {
+      "images": 475,
+      "negative_images": 291,
+      "flagged_negatives": 5,
+      "hole": {
+        "tp": 40,
+        "fp": 11,
+        "fn": 83,
+        "precision": 0.78431,
+        "recall": 0.3252,
+        "f1": 0.45977
+      },
+      "stain": {
+        "tp": 55,
+        "fp": 19,
+        "fn": 91,
+        "precision": 0.74324,
+        "recall": 0.37671,
+        "f1": 0.5
+      },
+      "macro_f1": 0.47989
+    },
+    "candidate": {
+      "images": 475,
+      "negative_images": 291,
+      "flagged_negatives": 7,
+      "hole": {
+        "tp": 53,
+        "fp": 26,
+        "fn": 70,
+        "precision": 0.67089,
+        "recall": 0.43089,
+        "f1": 0.52475
+      },
+      "stain": {
+        "tp": 55,
+        "fp": 19,
+        "fn": 91,
+        "precision": 0.74324,
+        "recall": 0.37671,
+        "f1": 0.5
+      },
+      "macro_f1": 0.51238
+    }
+  }
+}

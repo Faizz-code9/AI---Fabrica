@@ -8,7 +8,7 @@ Upcycling studio that identifies a fabric scrap's visible style (`Denim`, `Lace`
 # Start upgraded fp32 Marqo FashionCLIP v4 studio (port 8766)
 C:\Users\acer\miniconda3\envs\aifabric\python.exe phases/phase4/staging_server.py
 ```
-Open **http://127.0.0.1:8766/** *(isolated account database under `phases/phase4/staging_data/`, minimum 8-char password, shows relative confidence scores on top-3 chips + Phase 6.1 stain warning)*.
+Open **http://127.0.0.1:8766/** *(isolated account database under `phases/phase4/staging_data/`, minimum 8-char password, shows relative confidence scores on top-3 chips + experimental spot warning and Phase 6.2 hole and stain boxes)*.
 
 The original live baseline (`server.py`, INT8 ONNX, port `8765`) remains intact for comparison and rollback.
 
@@ -79,6 +79,10 @@ C:\Users\acer\miniconda3\envs\aifabric\python.exe phases/phase4/test_staging.py
 ```
 
 ## Key docs
+
+The [original presentation checklist](docs/CORE_FEATURES.md) tracks core features and remaining user trials.
+
+Start with the [three-minute demo](phases/phase5/DEMO.md) and [model card](phases/phase5/MODEL.md).
 
 - **[demo/README.md](demo/README.md)** — Live demo photo guide (what to upload for each moment)
 - **[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)** — Master roadmap & decision log

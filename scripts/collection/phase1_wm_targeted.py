@@ -12,7 +12,7 @@ from urllib.parse import quote
 import requests
 from PIL import Image, ImageDraw, ImageOps
 
-ROOT = Path("phase1/wikimedia_t2")
+ROOT = Path(__file__).resolve().parents[2] / "phases/phase1/wikimedia_t2"
 ROOT.mkdir(parents=True, exist_ok=True)
 API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "TextileLoopAIResearch/1.0 (https://github.com/textile-loop; educational prototype)"}

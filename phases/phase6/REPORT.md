@@ -1,5 +1,7 @@
 # Phase 6 Report — Bonus AI Spot / Stain Detector
 
+**Phase 6.4 decision.** The [capture-month and external evaluation](SESSION_REVIEW.md) found substantial misses outside the existing dataset. Keep the current detector as an experimental inspection aid. Neither new checkpoint is deployed.
+
 **Status:** Complete & integrated on staging server (`phase4/staging_server.py`, port `8766`). Live baseline (`server.py`, port `8765`) remains untouched.
 
 ## Design (zero extra encoder latency)
@@ -63,10 +65,22 @@ C:\Users\acer\miniconda3\envs\aifabric\python.exe phases/phase6/train_defect.py
 
 ### False-alarm & demo checks (`conf=0.35`, `YOLO_CLASSES=[1, 3]` = `hole`, `stain`)
 - **Clean studio swatches (`demo/01–04`):** **`0/4 (0.0%)` FP** even down to `conf=0.25`.
-- **Full clean `pilot_test` (`60` images):** **`0/60 (0.0%)` FP** at `conf=0.30` and `0.35`! *(All-4-classes had `2/60` `missing yarn` FPs on Denim twill at `0.30`, confirming `hole + stain` filtering is cleaner.)*
+- **Full `pilot_test` (60 images)** returned **0/60 flags** at `conf=0.30` and `0.35`! *(All-4-classes had `2/60` `missing yarn` FPs on Denim twill at `0.30`, confirming `hole + stain` filtering is cleaner.)*
 - **`demo/10_defect_hole.jpg`:** tight box **`hole 82%`**.
 - **`demo/11_defect_stain.jpg`:** **3 tight boxes** **`stain 91% / 89% / 88%`**.
 - **`POST /detect` & `/scan`:** Verified end-to-end by `phases/phase4/test_staging.py` (`401`/`422`/`413` guards, live viewfinder `750 ms` polling, `object-fit: contain` overlay on Step `02 / 03`, auto-sets `Condition = Some damage` when boxes found).
+
+### Phase 6.3 decision, 25 December 2026
+
+Keep both thresholds at 0.35. The [operating-point review](OPERATING_POINTS.md) measures the two enabled classes under the actual website settings. It also covers cross-source failures, camera simulation and possible overlap between capture sessions.
+
+### Integration review, 25 December 2026
+
+The [repeatable detector check](check_detector.py) loaded all 60 pilot images with the two enabled classes and IoU 0.45. It returned zero flagged images at 0.30 and 0.35. The earlier training JSON records a smaller sweep. These fabric images lack verified defect annotations, so the flag count alone cannot establish a false-positive rate on user photos.
+
+The table above reports model evaluation metrics. The deployed threshold of 0.35 needs its own precision and recall evaluation on independently annotated photos. The spot classifier was evaluated on cropped patches. Its metrics may differ on full uploads. Class selection and threshold comparisons used existing diagnostics, so reserve fresh photos for final evaluation.
+
+Chrome verified the spot warning, both uploaded box examples, editable damage selection, simulated live polling and fallback after a failed request. Physical webcam checks are pending.
 
 ### Honest limitations
 - Only **`hole`** and **`stain`** are enabled in live UI (`needle mark` and `missing yarn` are intentionally filtered off until stronger training data is added).

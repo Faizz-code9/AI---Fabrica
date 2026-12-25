@@ -1,0 +1,58 @@
+{
+  "full": {
+    "images": 475,
+    "negative_images": 291,
+    "flagged_negatives": 5,
+    "hole": {
+      "tp": 40,
+      "fp": 12,
+      "fn": 83,
+      "precision": 0.76923,
+      "recall": 0.3252,
+      "f1": 0.45714
+    },
+    "stain": {
+      "tp": 57,
+      "fp": 18,
+      "fn": 89,
+      "precision": 0.76,
+      "recall": 0.39041,
+      "f1": 0.51584
+    },
+    "macro_f1": 0.48649,
+    "areas": {
+      "larger": 183,
+      "larger_matched": 80,
+      "small": 86,
+      "small_matched": 17
+    }
+  },
+  "combined": {
+    "images": 475,
+    "negative_images": 291,
+    "flagged_negatives": 22,
+    "hole": {
+      "tp": 47,
+      "fp": 40,
+      "fn": 76,
+      "precision": 0.54023,
+      "recall": 0.38211,
+      "f1": 0.44762
+    },
+    "stain": {
+      "tp": 65,
+      "fp": 71,
+      "fn": 81,
+      "precision": 0.47794,
+      "recall": 0.44521,
+      "f1": 0.46099
+    },
+    "macro_f1": 0.45431,
+    "areas": {
+      "larger": 183,
+      "larger_matched": 86,
+      "small": 86,
+      "small_matched": 26
+    }
+  }
+}

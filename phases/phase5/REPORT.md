@@ -1,6 +1,8 @@
 # Textile Loop AI pilot report
 
-24 December 2026 · [Demo guide](DEMO.md) · [Presentation](Textile_Loop_AI_Pilot.pptx) · [Model card](../docs/history/MODEL.md)
+24 December 2026 · [Demo guide](DEMO.md) · [Presentation](Textile_Loop_AI_Pilot.pptx) · [Model card](MODEL.md)
+
+**25 December update.** The presentation covers the fabric pilot. Staging now also offers [experimental hole and stain checks](../phase6/REPORT.md). The timing below predates the additional detector.
 
 **Decision — demonstrate v4 locally and keep the current live model.** On the same 49 catalogue images, v4 identified five more supported samples correctly and made one additional false suggestion. All three false suggestions were Chiffon labelled Satin. That error matters because a user may choose a project based on the wrong fabric.
 
@@ -46,15 +48,16 @@ A supported success requires the correct first suggestion. A withheld answer cou
 |---|---:|---:|---:|---:|
 | Catalogue | 24/34 | 29/34 (85.3%) | 2/15 | 3/15 (20.0%) |
 | Pilot test | 23/44 | 43/44 (97.7%) | 0/16 | 2/16 (12.5%) |
-| Galaxy A34 diagnostic | 1/20 | 18/20 (90.0%) | 2/24 | 0/24 (0%) |
+| Galaxy A34 diagnostic (1st, 44 items) | 1/20 | 18/20 (90.0%) | 2/24 | 0/24 (0%) |
+| [Galaxy A34 diagnostic (2nd, 26 screened)](../phase3/PHONE_CHECK.md) | 2/8 Denim (`18/26` incl. rejections) | **7/8 Denim (`23/26` incl. rejections)** | 2/18 (`11.1%`) | 2/18 (`11.1%`, Corduroy→Denim) |
 
-The [paired results](../phase3/paired_metrics.json) use 49 common catalogue items. An earlier 30/35 result included an extra Lace entry. The phone diagnostic covers only Denim among supported styles. These sets answer different questions and should stay separate.
+The [paired results](../phase3/paired_metrics.json) and [class confusion matrices](../phase3/MATCHED_CLASSES.md) use 49 common catalogue items (`41/49` overall for v4 vs. `37/49` baseline). An earlier 30/35 result included an extra Lace entry. Both phone diagnostics cover only Denim among supported styles. Four follow-up [style alternatives](../phase3/STYLE_REVIEW.md) scored `23–25/28` on unmodified validation vs. v4 at `26/28`, so v4 was retained. These sets answer different questions and should stay separate.
 
 Synthetic blur reduced validation successes from 26/28 to 18/28. Eight images received no suggestion and two Velvet images were called Satin. Warm CPU measurements on the test machine reached 180.2 ms median and 201.6 ms at the 95th percentile. See the [evaluation report](../phase3/EVAL_REPORT.md) for conditions.
 
 ## Release criteria
 
-- Collect 292 more independent phone examples. The [unscored reserve](../phase3/phone_review/README.md) holds three Lace and five Other images. The remaining quotas are 50 each for Denim, Satin and Velvet, 47 Lace and 95 Other. Keep them out of training and threshold selection.
+- Collect 287 more independent phone examples. The [unscored reserve](../phase3/phone_review/README.md) holds one Denim, three Lace and nine Other images across three batches. The remaining quotas are 49 Denim, 47 Lace, 50 Satin, 50 Velvet and 91 Other. Keep them out of training and threshold selection.
 - Freeze both configurations and score the same photos. Target at least 85% correct overall on supported inputs, at least 80% per style and at most 10% false suggestions on unsupported inputs. Catalogue Denim reached 6/8 and both catalogue and pilot exceeded the false suggestion limit.
 - Run the [real camera and sewing checks](../phase4/PRACTICAL_QA.md). Staging HTTP and browser tests passed, including simulated camera flows, five viewport widths and 350 sizing checks across 50 guides. Physical fit remains unverified.
 

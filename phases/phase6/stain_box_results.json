@@ -1,0 +1,35 @@
+{
+  "pilot": {
+    "weights": "6ee8bade050e11fc0bfb5f1e3a0c17900664c55245aa64a271d4fbc126c1670c",
+    "stain": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 43,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "focused": {
+    "weights": "e60b0feab0417470f18e5fc7a7327b489e5274469bfcb1d7a7b2c4b92b1c4677",
+    "stain": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 43,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "incumbent": {
+    "weights": "5a78fbfab60db8c4656a000f16e4087ea5fc698e9c1fc082d85f6ed6e08fc9f3",
+    "stain": {
+      "tp": 6,
+      "fp": 3,
+      "fn": 37,
+      "precision": 0.66667,
+      "recall": 0.13953,
+      "f1": 0.23077
+    }
+  }
+}

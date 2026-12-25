@@ -1,0 +1,338 @@
+[
+  {
+    "member": "MergedDataset/denim/D3_Denim92.jpg",
+    "sha256": "9e7c53ce65ea8fbaa364255bda54e4363768b34f48a781ee9464fbc660036f1e",
+    "device": "Galaxy A34 5G",
+    "distance": 0,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim236.jpg",
+    "sha256": "e8928cf2d1214f84489b9ea7e539441750ea2b366fe34c2a22df126c051a5173",
+    "device": "Galaxy A34 5G",
+    "distance": 0,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D3_Denim91.jpg",
+    "sha256": "6f6e5e79f3c0dec1c00fb938dbe3f25d30f6df5e8f1fb915cae1f7d915c30f36",
+    "device": "Galaxy A34 5G",
+    "distance": 0,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D3_Denim25.jpg",
+    "sha256": "9c1cab3e63d22de8c5382987c99d01e13148285f2caa35c0b92115c7bdd5bc18",
+    "device": "Galaxy A34 5G",
+    "distance": 12,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/denim/D1_denim54.jpg",
+    "sha256": "2e8cae2073d941fc68387eb27378c86d27f04550bdcc0d6379b93556c272c0bd",
+    "device": "Galaxy A34 5G",
+    "distance": 14,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim171.jpg",
+    "sha256": "b07dabde35f0bd3b252d10451bc8e9de034ccf9b9a1b3e58fce2a64f98217f7c",
+    "device": "Galaxy A34 5G",
+    "distance": 0,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D3_Denim31.jpg",
+    "sha256": "36ba7760aadf683f01e22a804f7cefb0389f09813e7f92101d09bef8bee00f3d",
+    "device": "Galaxy A34 5G",
+    "distance": 0,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim130.jpg",
+    "sha256": "49ac42a14333bfe16069f086e8baba33ce86327470828a6532edab86e8e0d415",
+    "device": "Galaxy A34 5G",
+    "distance": 4,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim195.jpg",
+    "sha256": "2d4f9ca761473d66bc6c2ff34e1082234751035e090c360f471a5a03ffa41e48",
+    "device": "Galaxy A34 5G",
+    "distance": 0,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim13.jpg",
+    "sha256": "3b7c79d1904c3ca9bee03cbdbdb2958a8c08a726c83f0b55779549ff968300ff",
+    "device": "Galaxy A34 5G",
+    "distance": 16,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim75.jpg",
+    "sha256": "2a92f85d010673c16e71f9dad5d049dd94f885b754f5e4075ef76550625b12be",
+    "device": "Galaxy A34 5G",
+    "distance": 14,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/denim/D1_denim5.jpg",
+    "sha256": "e280f320a2ddae786be7d6b24c8519c38f6ca135089ea2e4f6699b7ff9597961",
+    "device": "Galaxy A34 5G",
+    "distance": 2,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim215.jpg",
+    "sha256": "52c925bffc25bee95227a0a9cf8d7aadac098e48114e94eedb4bb89d54f3a06f",
+    "device": "Galaxy A34 5G",
+    "distance": 2,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim50.jpg",
+    "sha256": "f88d23da4a7c0147b1d4d63395fefebd42c7adb20f96a69ec6b66d63ad09955a",
+    "device": "Galaxy A34 5G",
+    "distance": 18,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim17.jpg",
+    "sha256": "6d0849bd189208594f3bbf4c113031ca1d2655982912e2a913c9235552c34968",
+    "device": "Galaxy A34 5G",
+    "distance": 0,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim70.jpg",
+    "sha256": "82357566aa1c8a92f74ccb4dcaec4164215a3b28c76932db93f562a9263aacc5",
+    "device": "Galaxy A34 5G",
+    "distance": 0,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D1_denim1.jpg",
+    "sha256": "c282ccc38c1a287fe6084e67299f077dbedef6ca4c9fc65f1a256234c09e6374",
+    "device": "Galaxy A34 5G",
+    "distance": 2,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim25.jpg",
+    "sha256": "0f76f8f5317c3ffba2b727fb2d0cd97d616910a8d2b43ba263c6c358ba5df8de",
+    "device": "Galaxy A34 5G",
+    "distance": 0,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim264.jpg",
+    "sha256": "cd7adafcc47cfbd92ba7f7164639fcac7acdaf685030d574843aa55f437e0d40",
+    "device": "Galaxy A34 5G",
+    "distance": 14,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/denim/D3_Denim45.jpg",
+    "sha256": "43e9e51608a0a126812448997700bb07bcb5d01228533bb5f11287d97911d084",
+    "device": "Galaxy A34 5G",
+    "distance": 12,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim243.jpg",
+    "sha256": "156c787475134c2a56a0d367eed315958b8cf924db3627a1895f29bd074c32cc",
+    "device": "Galaxy A34 5G",
+    "distance": 2,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D1_denim55.jpg",
+    "sha256": "e2f7d9959167d6f5e8d648e2ada38798288bb16d8cf826daaf27adfc14902b15",
+    "device": "Galaxy A34 5G",
+    "distance": 0,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim164.jpg",
+    "sha256": "bb12e5722be67f40f27e453f6f90d000ebe52c223b7e215aaee27d60cefc9598",
+    "device": "Galaxy A34 5G",
+    "distance": 18,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/denim/D2_denim52.jpg",
+    "sha256": "7740775083d2e873bf558e93ec3d4e5fd71c7e018a4574f29bbe8b0d15b81665",
+    "device": "Galaxy A34 5G",
+    "distance": 4,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/cord/D2_cord192.jpg",
+    "sha256": "1876068fa4cf54c911dc13f84d825fea444afcb62809db1af6c551f6ba2da071",
+    "device": "Galaxy A34 5G",
+    "distance": 20,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/cord/D2_cord198.jpg",
+    "sha256": "7242847c43cad3f29c00a605dba1b99488834d8cdfac908c836dc20232a88409",
+    "device": "Galaxy A34 5G",
+    "distance": 18,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/cord/D2_cord266.jpg",
+    "sha256": "8bc8e15d89af1d6b88269ecb815cb8a797a6a316679bbc92d3c0c2ce4095336b",
+    "device": "Galaxy A34 5G",
+    "distance": 18,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/cord/D3_cord124.jpg",
+    "sha256": "9fe6394fd7912b421d2f60699829f755ce6c474f41272c4725d47c95e99eacaf",
+    "device": "Galaxy A34 5G",
+    "distance": 0,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/cord/D2_cord77.jpg",
+    "sha256": "d8b71bd0de81225fd12270d154f64ff64f152d877204aafcd257f77a25a8d8f1",
+    "device": "Galaxy A34 5G",
+    "distance": 18,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/cord/D3_cord164.jpg",
+    "sha256": "22f11339769e2d7b1595a63541541606fb1ec56a87b729f2885c9bccdd966abe",
+    "device": "Galaxy A34 5G",
+    "distance": 14,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/cord/D2_cord19.jpg",
+    "sha256": "e80ea9253d677c67e855de93d08cd0e945b8388cfd1bb409ccde6ca79f535084",
+    "device": "Galaxy A34 5G",
+    "distance": 18,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/cord/D3_cord18.jpg",
+    "sha256": "6f965aa913d87a9f5a607e90270fef74bf5fa166ca694438d5857a9ba3ad870c",
+    "device": "Galaxy A34 5G",
+    "distance": 18,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/canvas/D1_canvas11.jpg",
+    "sha256": "53b94d56c6eb252dd895b40c6ac2f2feb0338e8048de1fe6a0d1057e8443d1cf",
+    "device": "Galaxy A34 5G",
+    "distance": 20,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/canvas/D2_canvas102.jpg",
+    "sha256": "0407eed493206b99532cfd5324657532f8b297c0654722252fe7f4adf34319d6",
+    "device": "Galaxy A34 5G",
+    "distance": 4,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/canvas/D2_canvas353.jpg",
+    "sha256": "49a9d5af67b53b2a7b163c48c9b5729957cdf0320012b4bae8fdf9e24f261bbe",
+    "device": "Galaxy A34 5G",
+    "distance": 16,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/canvas/D2_canvas158.jpg",
+    "sha256": "f6a2975133fdcb2ce1898b1cf5a356fda32081e528ffd81157262be12784a38e",
+    "device": "Galaxy A34 5G",
+    "distance": 10,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/canvas/D2_canvas2.jpg",
+    "sha256": "7abb5a6aff850b44d4d88909fa9dcd3e29d40e4980fd6aace70ffcbbc9a55d59",
+    "device": "Galaxy A34 5G",
+    "distance": 0,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/canvas/D2_canvas4.jpg",
+    "sha256": "0e7178a144b3dfccf7891c74fba25329a6cf1ef421d18277043c8d30c7052f56",
+    "device": "Galaxy A34 5G",
+    "distance": 2,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/canvas/D2_canvas90.jpg",
+    "sha256": "6fea5ceae6dff46e770eac257508ac5c4f2d2e16dd4ceae17e6bbc90a56b703d",
+    "device": "Galaxy A34 5G",
+    "distance": 2,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/canvas/D2_canvas60.jpg",
+    "sha256": "a33205f01167c34359d303a1c0ef646345be7e820d3766bf8ead6e179b48a82c",
+    "device": "Galaxy A34 5G",
+    "distance": 6,
+    "status": "near_duplicate"
+  },
+  {
+    "member": "MergedDataset/fleece/D3_Fleece11.jpg",
+    "sha256": "93dc001aeea55827bf411461d352d3833ac9eae5742bdda7b234dda08c4aba46",
+    "device": "Galaxy A34 5G",
+    "distance": 14,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/fleece/D2_fleece156.jpg",
+    "sha256": "d38439e6ecec40ceb027e889407de2d1c253165640db9eca3a31f6f8cddade60",
+    "device": "Galaxy A34 5G",
+    "distance": 16,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/fleece/D1_fleece101.jpg",
+    "sha256": "52f395a6c3dce07fb60d8d259677c081956c22cd08cc265a4c0865cd4cd22b6e",
+    "device": "Galaxy A34 5G",
+    "distance": 18,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/fleece/D3_Fleece284.jpg",
+    "sha256": "aa7b9df5f233c2bc346237ad2747bd72e14bc94245f7adf1665d176039f48fb7",
+    "device": "Galaxy A34 5G",
+    "distance": 14,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/fleece/D1_fleece54.jpg",
+    "sha256": "0a19d3b7516cdfd91d5169b053c312b4ac43578f96a14efdf51be848f684a34f",
+    "device": "Galaxy A34 5G",
+    "distance": 18,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/fleece/D1_fleece39.jpg",
+    "sha256": "af014cb462d19aef977d67fd5f5ca14b4ec78a4b459f940da266953da6ce3935",
+    "device": "Galaxy A34 5G",
+    "distance": 18,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/fleece/D3_Fleece143.jpg",
+    "sha256": "103d249dcd9fc1b72e603f4c2c6310cafbddffe79a28babe60fa91d1af7b9e94",
+    "device": "Galaxy A34 5G",
+    "distance": 16,
+    "status": "include"
+  },
+  {
+    "member": "MergedDataset/fleece/D3_Fleece72.jpg",
+    "sha256": "42033decdc1b6a041ff7860826c60c1e15c72a9c8fcada5ad3e2ec9cb88caef7",
+    "device": "Galaxy A34 5G",
+    "distance": 8,
+    "status": "include"
+  }
+]

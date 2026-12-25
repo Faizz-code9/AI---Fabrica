@@ -1,0 +1,228 @@
+{
+  "external_annotations": {
+    "boxes": 54,
+    "small": 11
+  },
+  "manifest_sha256": "d7c96c46955754311d9a9e4eb1d5e6d50c9e6c9caf868d265c39eaa2af190818",
+  "incumbent": {
+    "weights": "5a78fbfab60db8c4656a000f16e4087ea5fc698e9c1fc082d85f6ed6e08fc9f3",
+    "full": {
+      "hole": {
+        "images": 23,
+        "hole": 1,
+        "stain": 0,
+        "any": 1
+      },
+      "stain": {
+        "images": 24,
+        "hole": 0,
+        "stain": 16,
+        "any": 16
+      },
+      "clean": {
+        "images": 24,
+        "hole": 0,
+        "stain": 0,
+        "any": 0
+      },
+      "localization": {
+        "tp": 10,
+        "fp": 11,
+        "fn": 44,
+        "precision": 0.47619,
+        "recall": 0.18519,
+        "f1": 0.26667
+      }
+    },
+    "combined": {
+      "hole": {
+        "images": 23,
+        "hole": 1,
+        "stain": 0,
+        "any": 1
+      },
+      "stain": {
+        "images": 24,
+        "hole": 0,
+        "stain": 16,
+        "any": 16
+      },
+      "clean": {
+        "images": 24,
+        "hole": 0,
+        "stain": 0,
+        "any": 0
+      },
+      "localization": {
+        "tp": 10,
+        "fp": 16,
+        "fn": 44,
+        "precision": 0.38462,
+        "recall": 0.18519,
+        "f1": 0.25
+      }
+    }
+  },
+  "focused": {
+    "weights": "e60b0feab0417470f18e5fc7a7327b489e5274469bfcb1d7a7b2c4b92b1c4677",
+    "full": {
+      "hole": {
+        "images": 23,
+        "hole": 0,
+        "stain": 0,
+        "any": 0
+      },
+      "stain": {
+        "images": 24,
+        "hole": 0,
+        "stain": 1,
+        "any": 1
+      },
+      "clean": {
+        "images": 24,
+        "hole": 0,
+        "stain": 0,
+        "any": 0
+      },
+      "localization": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 54,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "combined": {
+      "hole": {
+        "images": 23,
+        "hole": 0,
+        "stain": 3,
+        "any": 3
+      },
+      "stain": {
+        "images": 24,
+        "hole": 0,
+        "stain": 1,
+        "any": 1
+      },
+      "clean": {
+        "images": 24,
+        "hole": 0,
+        "stain": 0,
+        "any": 0
+      },
+      "localization": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 54,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "validation": {
+      "images": 217,
+      "negative_images": 162,
+      "flagged_negatives": 0,
+      "hole": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 10,
+        "precision": 0.75,
+        "recall": 0.23077,
+        "f1": 0.35294
+      },
+      "stain": {
+        "tp": 5,
+        "fp": 2,
+        "fn": 61,
+        "precision": 0.71429,
+        "recall": 0.07576,
+        "f1": 0.13699
+      },
+      "macro_f1": 0.24496
+    }
+  },
+  "larger": {
+    "weights": "ed171ee4c6454e243eb8ee6f91fa0fec4a35cec04fa8ae289a99beb5a3ba8496",
+    "full": {
+      "hole": {
+        "images": 23,
+        "hole": 0,
+        "stain": 0,
+        "any": 0
+      },
+      "stain": {
+        "images": 24,
+        "hole": 0,
+        "stain": 1,
+        "any": 1
+      },
+      "clean": {
+        "images": 24,
+        "hole": 0,
+        "stain": 0,
+        "any": 0
+      },
+      "localization": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 54,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "combined": {
+      "hole": {
+        "images": 23,
+        "hole": 2,
+        "stain": 0,
+        "any": 2
+      },
+      "stain": {
+        "images": 24,
+        "hole": 2,
+        "stain": 1,
+        "any": 3
+      },
+      "clean": {
+        "images": 24,
+        "hole": 0,
+        "stain": 0,
+        "any": 0
+      },
+      "localization": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 54,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "validation": {
+      "images": 217,
+      "negative_images": 162,
+      "flagged_negatives": 10,
+      "hole": {
+        "tp": 5,
+        "fp": 17,
+        "fn": 8,
+        "precision": 0.22727,
+        "recall": 0.38462,
+        "f1": 0.28571
+      },
+      "stain": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 61,
+        "precision": 1.0,
+        "recall": 0.07576,
+        "f1": 0.14085
+      },
+      "macro_f1": 0.21328
+    }
+  }
+}

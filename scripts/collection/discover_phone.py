@@ -7,7 +7,8 @@ from pathlib import Path
 import requests
 from phase1_wm_targeted import API, HEADERS, OPEN_LIC_RE, BAD_LIC_RE, PHONE_RE, strip_html
 
-OUT = Path('phase3/phone_review')
+PHASES = Path(__file__).resolve().parents[2]/'phases'
+OUT = PHASES/'phase3/phone_review'
 QUERIES = {
     'Satin':['"satin fabric" OR "silk satin" OR "satin cloth"', '"satin ribbon" OR "satin weave" OR "satin textile"', 'intitle:satin -stitch -bird -car -dress -guitar', '"atlas kumaş" OR "атласная ткань" OR "kain satin" OR "satin de soie"'],
     'Velvet':['"velvet fabric" OR "velvet cloth" OR "velvet texture"', '"velvet textile" OR "velvet curtains" OR "velvet curtain"', 'intitle:velvet -cake -red_velvet -band -plant -worm -ant -flower -bird -underground', '"tissu velours" OR "samtstoff" OR "бархат ткань" OR "kadife kumaş"'],
@@ -34,19 +35,28 @@ REGIONAL = {
     'Velvet':['Velvet','Red velvet','Velvet by color','Velvet textiles','Silk velvet'],
 }
 
+TEXTILES = {
+    'Denim':['Denim','Denim jeans','Denim clothing','Jeans by brand','Levi’s jeans','Jeans jackets','Jeans shorts','Jeans skirts'],
+    'Satin':['Satin (fabric)','Satin textiles','Satin ribbons by color','Satin clothing','Duchess satin'],
+    'Velvet':['Velvet (fabric)','Velvet clothing','Velvet fabric','Velvet upholstery','Velvet cushions','Velour'],
+    'Other':['Chiffon (fabric)','Chiffon','Chiffon dresses','Corduroy','Corduroy trousers','Terrycloth','Fleece (fabric)','Polar fleece','Waffle fabric','Rib knitting','Stockinette stitch','Garter stitch'],
+    'Lace':['Crochet lace','Bobbin lace','Needle lace','Lace-making','Doilies','Torchon lace','Lace borders','Lace from Spain','Lace from Portugal','Lace from Slovenia'],
+}
+
 def main():
     OUT.mkdir(exist_ok=True)
     old = set()
     for group in ('wikimedia','wikimedia_t2'):
-        with open(f'phase1/{group}/credits.csv',encoding='utf-8-sig') as f:
+        with open(PHASES/f'phase1/{group}/credits.csv',encoding='utf-8-sig') as f:
             old.update(r['title'] for r in csv.DictReader(f))
     session = requests.Session()
     session.headers.update(HEADERS)
     regional = '--regional' in sys.argv
-    categories = '--categories' in sys.argv or regional
-    for label, queries in (REGIONAL if regional else CATEGORIES if categories else QUERIES).items():
+    textiles = '--textiles' in sys.argv
+    categories = '--categories' in sys.argv or regional or textiles
+    for label, queries in (TEXTILES if textiles else REGIONAL if regional else CATEGORIES if categories else QUERIES).items():
         for i,q in enumerate(queries):
-            dest=OUT/('regional' if regional else 'cat_' if categories else '')/f'{label}_{i}.json'
+            dest=OUT/('textiles' if textiles else 'regional' if regional else 'cat_' if categories else '')/f'{label}_{i}.json'
             dest.parent.mkdir(exist_ok=True)
             if dest.exists():
                 continue
@@ -57,12 +67,15 @@ def main():
                 for key in ('gsrnamespace','gsrsearch','gsrlimit'): del params[key]
                 params.update(generator='categorymembers',gcmtitle='Category:'+q,gcmtype='file',gcmlimit=50)
             try:
-                r=session.get(API,params=params,timeout=40)
+                r=session.get(API,params=params,timeout=12)
+                if r.status_code==429:
+                    print("Rate limited, resume later")
+                    return
+                r.raise_for_status()
+                body=r.json()
             except requests.RequestException as exc:
                 print(dest,type(exc).__name__,flush=True)
                 continue
-            r.raise_for_status()
-            body=r.json()
             if 'error' in body:
                 print(dest,body['error']['code'],flush=True)
                 time.sleep(5)

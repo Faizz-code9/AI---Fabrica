@@ -10,23 +10,25 @@ import numpy as np
 import requests
 from PIL import Image, ImageOps, ImageDraw
 from scipy.fft import dctn
-from discover_phone import OUT as FIRST, HEADERS
-OUT = FIRST/'batch2' if '--batch2' in sys.argv else FIRST
+from discover_phone import OUT as FIRST, HEADERS, PHASES
+OUT = FIRST/'batch3' if '--batch3' in sys.argv else FIRST/'batch2' if '--batch2' in sys.argv else FIRST
 
 def rows(path):
     with open(path, encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 def main():
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(exist_ok=True,parents=True)
     leads = {x['sha1'][:8]:x for p in sorted(FIRST.rglob('*.json')) for x in json.loads(p.read_text(encoding='utf8'))}
-    existing = rows('phase1/manifest.csv')
+    existing = rows(PHASES/'phase1/manifest.csv')
     known = {x['sha256'] for x in existing}
     phashes = [int(x['phash'],16) for x in existing]
-    paths = sorted(Path('phase1/v5_review').glob('????????.jpg'))
+    paths = sorted((PHASES/'phase1/v5_review').glob('????????.jpg'))
     if OUT != FIRST:
         paths.extend(sorted(FIRST.glob('????????.jpg')))
-    selected = [x for x in sys.argv[1:] if x != '--batch2']
+    if OUT.name == 'batch3':
+        paths.extend(sorted((FIRST/'batch2').glob('????????.jpg')))
+    selected = [x for x in sys.argv[1:] if x not in ('--batch2','--batch3')]
     if selected == ['--restore']:
         selected = [r['sha1'][:8] for r in json.loads((OUT/'shortlist.json').read_text(encoding='utf8'))]
     for key in selected:
@@ -49,8 +51,12 @@ def main():
             print(key,type(err).__name__,flush=True)
     files=sorted(OUT.glob('????????.jpg'))
     missing = set(selected) - {p.stem for p in files}
-    if missing:
+    if missing and '--restore' in sys.argv:
         raise RuntimeError(f'Incomplete download: {missing}')
+    if missing:
+        print('Unavailable originals:',sorted(missing))
+    if OUT.name=='batch3' and '--restore' not in sys.argv:
+        (OUT/'shortlist.json').write_text(json.dumps([leads[p.stem] for p in files],indent=2),encoding='utf8')
     sheet=Image.new('RGB',(900,235*max(1,(len(files)+3)//4)),'white')
     draw=ImageDraw.Draw(sheet)
     checks=[]

@@ -1,0 +1,15 @@
+{
+  "images": 70,
+  "unique_hashes": 70,
+  "weights": "5a78fbfab60db8c4656a000f16e4087ea5fc698e9c1fc082d85f6ed6e08fc9f3",
+  "spot_as_stain": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 260,
+    "precision": 0.33333,
+    "recall": 0.00383,
+    "f1": 0.00758
+  },
+  "images_with_spot_labels": 70,
+  "images_with_stain_predictions": 3
+}

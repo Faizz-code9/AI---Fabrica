@@ -1,0 +1,178 @@
+{
+  "checkpoint": "dcc2cd291171b0d528819bd56b5a1a12987251443ce91db719ce5490f8d3a266",
+  "manifest": "5140346cb14bef78814b7b03f40c621d8ef095a7e9a1cbf10be4dfd40cc9b139",
+  "summary": {
+    "denim": {
+      "Denim": 7,
+      "Other": 1
+    },
+    "cord": {
+      "Denim": 2,
+      "Other": 5
+    },
+    "canvas": {
+      "Other": 3
+    },
+    "fleece": {
+      "Other": 8
+    }
+  },
+  "results": [
+    {
+      "member": "MergedDataset/denim/D3_Denim25.jpg",
+      "category": "denim",
+      "first": "Denim",
+      "warning": ""
+    },
+    {
+      "member": "MergedDataset/denim/D1_denim54.jpg",
+      "category": "denim",
+      "first": "Denim",
+      "warning": ""
+    },
+    {
+      "member": "MergedDataset/denim/D2_denim13.jpg",
+      "category": "denim",
+      "first": "Denim",
+      "warning": ""
+    },
+    {
+      "member": "MergedDataset/denim/D2_denim75.jpg",
+      "category": "denim",
+      "first": "Denim",
+      "warning": ""
+    },
+    {
+      "member": "MergedDataset/denim/D2_denim50.jpg",
+      "category": "denim",
+      "first": "Denim",
+      "warning": ""
+    },
+    {
+      "member": "MergedDataset/denim/D2_denim264.jpg",
+      "category": "denim",
+      "first": "Denim",
+      "warning": ""
+    },
+    {
+      "member": "MergedDataset/denim/D3_Denim45.jpg",
+      "category": "denim",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/denim/D2_denim164.jpg",
+      "category": "denim",
+      "first": "Denim",
+      "warning": ""
+    },
+    {
+      "member": "MergedDataset/cord/D2_cord192.jpg",
+      "category": "cord",
+      "first": "Denim",
+      "warning": ""
+    },
+    {
+      "member": "MergedDataset/cord/D2_cord198.jpg",
+      "category": "cord",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/cord/D2_cord266.jpg",
+      "category": "cord",
+      "first": "Denim",
+      "warning": ""
+    },
+    {
+      "member": "MergedDataset/cord/D2_cord77.jpg",
+      "category": "cord",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/cord/D3_cord164.jpg",
+      "category": "cord",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/cord/D2_cord19.jpg",
+      "category": "cord",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/cord/D3_cord18.jpg",
+      "category": "cord",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/canvas/D1_canvas11.jpg",
+      "category": "canvas",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/canvas/D2_canvas353.jpg",
+      "category": "canvas",
+      "first": "Other",
+      "warning": "Possible non-fabric photo"
+    },
+    {
+      "member": "MergedDataset/canvas/D2_canvas158.jpg",
+      "category": "canvas",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/fleece/D3_Fleece11.jpg",
+      "category": "fleece",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/fleece/D2_fleece156.jpg",
+      "category": "fleece",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/fleece/D1_fleece101.jpg",
+      "category": "fleece",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/fleece/D3_Fleece284.jpg",
+      "category": "fleece",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/fleece/D1_fleece54.jpg",
+      "category": "fleece",
+      "first": "Other",
+      "warning": "Possible non-fabric photo"
+    },
+    {
+      "member": "MergedDataset/fleece/D1_fleece39.jpg",
+      "category": "fleece",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/fleece/D3_Fleece143.jpg",
+      "category": "fleece",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    },
+    {
+      "member": "MergedDataset/fleece/D3_Fleece72.jpg",
+      "category": "fleece",
+      "first": "Other",
+      "warning": "Possible unsupported fabric"
+    }
+  ]
+}

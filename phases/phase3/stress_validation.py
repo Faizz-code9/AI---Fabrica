@@ -9,9 +9,14 @@ from pathlib import Path
 
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from phase4.fp32_backend import StagingModel, CKPT_PATH
+from phases.phase4.fp32_backend import StagingModel, CKPT_PATH
+
+
+def resolve_photo(relative):
+    base = "phases" if relative.startswith("phase1/") else "datasets"
+    return ROOT / base / relative
 
 
 def views(path):
@@ -33,12 +38,12 @@ def views(path):
 
 def main(checkpoint_path=CKPT_PATH, output=None, device="cpu"):
     model = StagingModel(ckpt_path=checkpoint_path, device=device)
-    split = ROOT / "phase1/validation.csv"
+    split = ROOT / "phases/phase1/validation.csv"
     with split.open(encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     results = {}
     for row in rows:
-        for name, raw in views(ROOT / row["path"]):
+        for name, raw in views(resolve_photo(row["path"])):
             pred = model.analyze_bytes(raw)
             results.setdefault(name, []).append(dict(path=row["path"], label=row["label"], **pred))
     summary = {}

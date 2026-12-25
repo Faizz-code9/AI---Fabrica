@@ -67,6 +67,8 @@ phases/phase3/phone_review/**/*.json
 !phases/phase3/phone_review/shortlist.json
 phases/phase3/phone_review/batch2/*.jpg
 !phases/phase3/phone_review/batch2/shortlist.json
+phases/phase3/phone_review/batch3/*.jpg
+!phases/phase3/phone_review/batch3/shortlist.json
 
 # Temporary UI screenshots (local checks only)
 docs/screenshots/*.png
@@ -94,3 +96,4 @@ phases/phase6/yolo_gt_check.jpg
 phases/phase6/fabrid_gt_check.jpg
 phases/phase6/fabrid_demo_preds.jpg
 phases/phase6/defect_clip_feats.npz
+/Ultralytics/

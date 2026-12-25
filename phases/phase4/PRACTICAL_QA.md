@@ -4,11 +4,15 @@ Use the [staging instructions](ROLLOUT_GUIDE.md) and a test account. The automat
 
 ## Camera
 
+For detector trials, include intact fabric, a known hole and a known stain. Record a physical item ID, device, session, lighting, distance, expected marks, preview boxes and final scan boxes. Check whether multiple boxes refer to one mark. Verify that restarting capture clears old boxes. Record misses, false alarms and any difference between preview and capture. The 25 December Chrome replay used sample images and cannot establish physical camera performance.
+
 Use a known scrap in even daylight and again under indoor lighting. Repeat with a shiny or dark fabric. Include a distracting object outside the square to check the preview boundary. Record the device, lighting, actual fabric, first match or warning, and whether the preview matched the analyzed area. Verify that the camera indicator turns off after capture and after Start over. Check that a denied permission leaves photo upload and manual selection available.
 
 Keep these trials separate from the independent model evaluation. Do not add trial photos to training.
 
 ## Project trials
+
+Open the [three paper patterns](paper_trials.html) and print at 100% on A4. Check the 5 cm line with a ruler first. Chrome print preview produced three pages with the intended cut dimensions. The automated browser tests confirmed the bookmark rotation, pocket and coaster cutoffs, condition changes and scrap fallback. Physical checks below remain pending.
 
 Measure one usable rectangle excluding damage. Dimensions below include the folds specified in the guide. Before cutting, check the grain, pile and stretch. A geometric fit may still be unsuitable for a directional fabric.
 

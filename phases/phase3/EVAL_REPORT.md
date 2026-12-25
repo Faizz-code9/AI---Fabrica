@@ -1,5 +1,7 @@
 # Phase 3 Diagnostic Evaluation Report
 
+Use the [matched class metrics](MATCHED_CLASSES.md) for the 49-photo comparison and the [style experiments](STYLE_REVIEW.md) for the latest validation results. The 50-photo matrix below is historical.
+
 **Frozen candidate:** `phase2/clip_lora_v4/unfreeze_last2_best.pt` (`open_clip` fp32 Marqo FashionCLIP, LP-FT fine-tuned `resblocks[10:12]+ln_post+proj` on Phase 1 v4, `ep=3, m=0.0, q10` dark-fabric threshold, CPU inference via `phase4/fp32_backend.py`).
 **Live baseline:** `marqo/vision_model_quantized.onnx` (INT8) + `experiment/clip_head.npz` (`q18` dark-fabric threshold).
 

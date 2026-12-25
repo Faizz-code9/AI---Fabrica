@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const dialog=document.querySelector('dialog');
 let stream,photo,run=0,projects,detectTimer=null,detectBusy=false;
-let reviewSatin=false;
+let reviewSatin=false,previewEnabled=false,previewObserver;
 const samples=['Denim','Satin','Velvet','Lace'];
 const icon=(path)=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
 const cameraIcon=icon('M3 6h4l2-3h6l2 3h4v15H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0');
@@ -47,6 +47,7 @@ window.addEventListener('pagehide',stop);
 function show(n,html){
   $('step').textContent='0'+n+' / 03';
   [...$('steps').children].forEach((el,i)=>el.classList.toggle('on',i<n));
+  previewObserver?.disconnect();
   $('screen').innerHTML='<div class="appear">'+html+'</div>';
   if($('back')) $('back').onclick=home;
 }
@@ -72,8 +73,8 @@ function fail(message){home();$('error').className='warning';$('error').textCont
 async function camera(){
   const ticket=++run;
   show(1,`<h2>Frame your fabric</h2>
-    <p class="muted">Fill the square with one fabric. Live boxes highlight holes, stains & yarn flaws automatically.</p>
-    <div class="viewfinder"><video aria-label="Live fabric preview" autoplay playsinline muted></video><canvas class="boxOverlay" id="liveBoxes"></canvas><span id="liveBadge">Scanning live…</span></div>
+    <p class="muted">Fill the square with one fabric. ${previewEnabled?'Boxes suggest possible holes or stains. ':''}Check the fabric by hand too.</p>
+    <div class="viewfinder"><video aria-label="Live fabric preview" autoplay playsinline muted></video><canvas class="boxOverlay" id="liveBoxes"></canvas>${previewEnabled?'<span id="liveBadge">Scanning live…</span>':''}</div>
     <p id="cameraTip" role="status">Starting camera…</p>
     <button class="primary w-full mt-3" id="snap" disabled>Take photo</button>`+back);
   $('screen').scrollIntoView({block:'nearest'});
@@ -90,6 +91,13 @@ async function camera(){
     const probe=document.createElement('canvas');
     const liveCanvas=$('liveBoxes');
     const liveBadge=$('liveBadge');
+    const unavailable=()=>{
+      if(ticket!==run||!stream)return;
+      clearInterval(detectTimer);
+      drawBoxes(liveCanvas,[]);
+      liveBadge.className='';
+      liveBadge.textContent='Live check unavailable';
+    };
     const tickDetect=()=>{
       if(ticket!==run||!stream||detectBusy||!video.videoWidth)return;
       const vw=video.videoWidth,vh=video.videoHeight,side=Math.min(vw,vh);
@@ -101,20 +109,24 @@ async function camera(){
         if(!blob||ticket!==run){detectBusy=false;return}
         try{
           const res=await fetch('/detect',{method:'POST',body:blob});
-          if(ticket!==run||!res.ok)return;
+          if(ticket!==run||!stream)return;
+          if(!res.ok)return unavailable();
           const out=await res.json();
-          if(!out.enabled){if(liveBadge)liveBadge.hidden=true;return}
+          if(ticket!==run||!stream)return;
+          if(!out.enabled)return unavailable();
           drawBoxes(liveCanvas,out.boxes);
           if(liveBadge){
             const n=out.boxes.length;
             liveBadge.className=n?'spot':'';
-            liveBadge.textContent=n?`${n} defect${n>1?'s':''} detected`:'No defects seen';
+            liveBadge.textContent=n?`${n} possible defect${n>1?'s':''}`:'No areas flagged';
           }
-        }catch{}finally{detectBusy=false}
+        }catch{unavailable()}finally{if(ticket===run)detectBusy=false}
       },'image/jpeg',.82);
     };
-    detectTimer=setInterval(tickDetect,750);
-    setTimeout(tickDetect,250);
+    if(previewEnabled){
+      detectTimer=setInterval(tickDetect,750);
+      setTimeout(tickDetect,250);
+    }
     $('snap').onclick=()=>{
       const w=video.videoWidth,h=video.videoHeight,side=Math.min(w,h);
       if(side<150)return fail('Camera resolution is too low. Choose a higher-resolution photo.');
@@ -147,6 +159,18 @@ async function scan(blob){
     details(data.matches,data.warning,'',[],(hasBoxes||data.defect?.flagged)?1:0,data.scores||{},data.defect||null,data.boxes||[]); refreshDashboard();
   }catch{if(ticket===run)fail('Scan unavailable. Retry or select your fabric manually.')}
 }
+const styleCue={
+  Denim:'Look for fine diagonal lines. If you feel raised, velvety ribs running in parallel, check Corduroy instead.',
+  Satin:'Tilt it in the light. Look for a smooth face with a moving highlight. If it is sheer and grainy, check Chiffon.',
+  Chiffon:'Hold it against the light. Look for a sheer, lightweight weave and a slightly grainy feel.',
+  Velvet:'Brush the surface both ways. A short, dense pile often changes shade with direction.',
+  Lace:'Look for a decorative pattern formed by connected threads and open spaces.',
+  Mesh:'Look for a regular network of small openings.',
+  Corduroy:'Feel for parallel raised ribs running along the fabric.',
+  Fleece:'Check for a soft, fuzzy surface that feels warm and springy.',
+  Knitted:'Gently stretch the piece and look for interlocking loops.',
+  'Terry Cloth':'Look for tiny raised loops like those on a bath towel.'
+};
 function details(matches,warning,chosen='',size=[],condition=0,scores={},defect=null,boxes=[]){
   if(warning==='Possible non-fabric photo')warning='We could not isolate a fabric texture. Fill the frame with one fabric';
   if(warning==='Possible unsupported fabric')warning='No clear match among denim, lace, satin and velvet';
@@ -172,9 +196,11 @@ function details(matches,warning,chosen='',size=[],condition=0,scores={},defect=
   ${warning?'<p class="warning"><span id="scanWarning"></span> Choose manually or <button class="link" id="retry">try another photo</button>.</p>':''}
   ${matches.length?'<p class="muted text-sm">Closest looks, in order. Confirm by sight and touch.</p><div class="flex flex-wrap gap-2 mt-3">'+matches.map((m,i)=>'<button type="button" class="chip" data-label="'+m+'">'+chipText(m,i)+'</button>').join('')+'</div>':''}
   <p class="text-xs muted mt-2">${hasScores?'Relative visual scores — not fibre %.':'A photo can suggest a style but cannot confirm fibre content.'}</p><form id="measure"><label>Fabric style<select required id="fabric"><option value="">Choose a style</option>${styles().map(x=>'<option>'+x+'</option>').join('')}</select></label>
+  <p id="styleCue" class="text-sm muted mt-2" aria-live="polite" hidden></p>
   <label>Condition<select id="condition"><option>Clean and intact</option><option>Some damage</option><option>Needs cleaning or repair</option></select></label>
   <p class="text-sm muted mt-4" id="tip">Measure one usable rectangle, excluding holes and seams.</p>
   <div class="grid grid-cols-2 gap-4" id="dimensions">${['Width','Height'].map((s,i)=>'<label>'+s+' (cm)<input type="number" id="d'+i+'" min="0.1" max="10000" step="0.1" required value="'+(size[i]||'')+'"></label>').join('')}</div>
+  <p id="fitPreview" class="text-sm mt-3" role="status" hidden></p>
   <button class="primary w-full mt-5" id="find">Find a project →</button></form>${back}`);
   if($('scanWarning')) $('scanWarning').textContent=warning.replace(/[.]+$/,'')+'.';
   if(nBoxes&&$('previewImg')&&$('scanBoxes')){
@@ -188,6 +214,8 @@ function details(matches,warning,chosen='',size=[],condition=0,scores={},defect=
       drawBoxes(cvs,boxes,{x:ox,y:oy,w:iw,h:ih});
     };
     if($('previewImg').complete)paint(); else $('previewImg').onload=paint;
+    previewObserver=new ResizeObserver(paint);
+    previewObserver.observe($('previewImg'));
   }
   if($('retry')) $('retry').onclick=home;
   if($('chooseChiffon')) $('chooseChiffon').onclick=()=>{
@@ -195,8 +223,23 @@ function details(matches,warning,chosen='',size=[],condition=0,scores={},defect=
     $('fabric').dispatchEvent(new Event('change'));
     $('fabric').focus();
   };
+  const previewFit=()=>{
+    const msg=$('fitPreview'),label=$('fabric').value;
+    const ready=label&&$('condition').selectedIndex!==2&&$('d0').validity.valid&&$('d1').validity.valid;
+    msg.hidden=!ready;
+    if(!ready){msg.textContent='';$('find').textContent='Find a project →';return}
+    const count=fittingProjects(label,+$('d0').value,+$('d1').value).length;
+    msg.textContent=count?(count===1?'1 project fits':count+' projects fit')+' this rectangle.':
+      'No pattern fits this size. You can still use the scrap.';
+    $('find').textContent=count?'See fitting projects →':'See a scrap idea →';
+  };
+  $('dimensions').oninput=previewFit;
   const syncChips=()=>{
     const cur=$('fabric').value;
+    const cue=$('styleCue');
+    cue.textContent=styleCue[cur]||'';
+    cue.hidden=!cue.textContent||Boolean(cur==='Satin'&&$('satinCheck'));
+    previewFit();
     document.querySelectorAll('.chip').forEach(b=>{
       const on=b.dataset.label===cur;
       b.classList.toggle('active',on);
@@ -212,41 +255,67 @@ function details(matches,warning,chosen='',size=[],condition=0,scores={},defect=
     $('tip').textContent=pause?'Clean or repair the piece first, then measure it again.':$('condition').selectedIndex?'Measure only the largest undamaged rectangle.':'Measure one usable rectangle, excluding holes and seams.';
     $('dimensions').hidden=$('find').hidden=pause;
     $('find').disabled=pause;
+    previewFit();
   };
   $('condition').selectedIndex=condition; $('condition').onchange();
   $('measure').onsubmit=e=>{
     e.preventDefault();if($('find').disabled)return;
     const label=$('fabric').value,w=+$('d0').value,h=+$('d1').value;
     const savedCondition=$('condition').selectedIndex;
-    const options=Object.keys(projects).filter(key=>{
-      return styleOf(key)===label && fitProject(key,w,h);
-    });
+    const options=fittingProjects(label,w,h);
     const plan=options.length?
-      '<div class="mt-4"><strong>'+options.length+' fitting '+(options.length===1?'project':'projects')+'</strong><p class="text-sm muted">Choose one for this '+(savedCondition?'undamaged area':'piece')+'. Times are estimates.</p></div>'+
+      '<div class="mt-4"><strong>'+options.length+' fitting '+(options.length===1?'project':'projects')+'</strong><p class="text-sm muted">'+(options.length>1?'The largest cut comes first. ':'')+'Times are estimates.</p></div>'+
       '<div class="options">'+options.map(key=>option(key)).join('')+'</div><div id="chosenGuide"></div>':
       '<h2>Save this small piece</h2><p>None of the five '+label.toLowerCase()+' patterns fits this rectangle. Try a scrap collage instead.</p><ol class="list-decimal pl-5 mt-5"><li>Arrange scraps on a backing cloth.</li><li>Overlap raw edges.</li><li>Secure each piece with small stitches.</li></ol>';
     const summary='<p class="muted mt-4 text-sm">'+(matches.length?'First match: '+matches[0]+' · ':'')+'Selected: '+label+' · '+w+' × '+h+' cm</p>';
-    const actions='<div id="feedback" class="mt-4 text-sm">Was this suggestion useful? <button class="link" data-vote="yes">Yes</button> / <button class="link" data-vote="no">No</button></div>';
+    const actions='<div id="feedback" class="mt-4 text-sm" aria-live="polite"></div>';
     show(3,summary+plan+(options.length?actions:'')+'<button class="primary w-full mt-6" id="edit">Change fabric or size</button>'+back);
     let choice;
+    const votes=new Map();
+    const renderFeedback=()=>{
+      const panel=$('feedback'),status=votes.get(choice);
+      panel.textContent=status==='sent'?'Thanks for your feedback.':status==='pending'?'Saving feedback…':'';
+      if(status!=='sent'&&status!=='pending'){
+        panel.innerHTML=(status==='failed'?'Could not save. Try again. ':'')+
+          'Is this project useful for your piece? <button class="link" data-vote="yes">Yes</button> / <button class="link" data-vote="no">No</button>';
+      }
+    };
     const select=key=>{
       choice=key;
       document.querySelectorAll('[data-option]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.option===key)));
-      $('chosenGuide').innerHTML='<div class="appear">'+guide(key,fitProject(key,w,h))+'</div>';
+      const fit=fitProject(key,w,h);
+      const [,a,b]=projects[key];
+      const [across,down]=fit.rotated?[b,a]:[a,b];
+      const remaining=Math.max(0,Math.round((w*h-a*b)*100)/100);
+      const note=remaining===0?'Exact fit.':remaining.toLocaleString('en-US')+' cm² left after cutting.';
+      $('chosenGuide').innerHTML='<div class="appear"><p id="fitNote" class="mt-4 text-sm" role="status">'+
+        'The '+across+' × '+down+' cm cut fits your '+w+' × '+h+' cm '+(savedCondition?'undamaged area':'piece')+'. '+note+
+        '</p>'+guide(key,fit)+'</div>';
+      renderFeedback();
     };
     if(options.length)select(options[0]);
     document.querySelectorAll('[data-option]').forEach(btn=>btn.onclick=()=>{select(btn.dataset.option);$('chosenGuide').scrollIntoView({block:'nearest'})});
     $('screen').scrollIntoView({block:'start'});
-    document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=async()=>{
-      const panel=$('feedback');
-      panel.querySelectorAll('button').forEach(btn=>btn.disabled=true);
-      if(await refreshDashboard('/feedback',{label:choice,value:b.dataset.vote==='yes'}))panel.textContent='Thanks for your feedback.';
-      else panel.querySelectorAll('button').forEach(btn=>btn.disabled=false);
-    });
+    if(options.length)$('feedback').onclick=async e=>{
+      const b=e.target.closest('[data-vote]');
+      if(!b)return;
+      const key=choice,panel=$('feedback');
+      votes.set(key,'pending');
+      renderFeedback();
+      const ok=await refreshDashboard('/feedback',{label:key,value:b.dataset.vote==='yes'});
+      votes.set(key,ok?'sent':'failed');
+      if(panel.isConnected&&choice===key)renderFeedback();
+    };
     $('edit').onclick=()=>details(matches,warning,label,[w,h],savedCondition,scores,defect,boxes);
   };
 }
 const styleOf=key=>key.split(':')[0];
+function fittingProjects(label,w,h){
+  const area=key=>projects[key][1]*projects[key][2];
+  return Object.keys(projects)
+    .filter(key=>styleOf(key)===label&&fitProject(key,w,h))
+    .sort((a,b)=>area(b)-area(a)||projects[a][4]-projects[b][4]);
+}
 function fitProject(key,w,h){
   const [,a,b]=projects[key];
   if(w>=a && h>=b)return {rotated:false};
@@ -310,6 +379,7 @@ async function init(){
   try{
     const res=await fetch('/projects');
     reviewSatin=res.headers.get('X-Fabric-Review')==='satin';
+    previewEnabled=res.headers.get('X-Defect-Preview')==='hole,stain';
     if(res.status===401)return location.replace('/?mode=login');
     projects=await res.json();
     await refreshDashboard();
