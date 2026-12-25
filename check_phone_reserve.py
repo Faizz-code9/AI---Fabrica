@@ -10,7 +10,7 @@ from PIL import Image, ImageOps
 from scipy.fft import dctn
 
 ROOT = Path(__file__).resolve().parent
-BASE = ROOT / "phase3/phone_review"
+BASE = ROOT / "phases/phase3/phone_review"
 
 
 def rows(path):
@@ -25,16 +25,16 @@ def perceptual(im):
 
 
 def verify():
-    known = rows(ROOT / "phase1/manifest.csv") + rows(ROOT / "phase1/v5_review/queue.csv")
+    known = rows(ROOT / "phases/phase1/manifest.csv") + rows(ROOT / "phases/phase1/v5_review/queue.csv")
     hashes = {r["sha256"] for r in known}
-    for path in (ROOT / "phase2").glob("*/train.csv"):
+    for path in (ROOT / "phases/phase2").glob("*/train.csv"):
         hashes.update(r["sha256"] for r in rows(path) if "sha256" in r)
     groups = set()
     counts, statuses = Counter(), Counter()
     targets = dict(Denim=50, Lace=50, Satin=50, Velvet=50, Other=100)
     phashes = [int(r["phash"],16) for r in known if "phash" in r]
-    for row in rows(ROOT / "phase1/v5_review/queue.csv"):
-        path = ROOT / "phase1/v5_review" / row["file"]
+    for row in rows(ROOT / "phases/phase1/v5_review/queue.csv"):
+        path = ROOT / "phases/phase1/v5_review" / row["file"]
         if hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]:
             raise ValueError("Changed development file: "+str(path))
         with Image.open(path) as im:

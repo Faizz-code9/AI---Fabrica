@@ -7,7 +7,7 @@ import sys
 import xml.etree.ElementTree as ET
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from catalog import CATALOG
 from check_phone_reserve import verify
@@ -25,18 +25,18 @@ def require(condition, message):
 
 def main():
     for path in ("server.py", "screening.py", "fashionclip.py", "experiment/clip_head.npz"):
-        require(digest(ROOT/path) == digest(ROOT/"phase4/backup"/Path(path).name), path)
+        require(digest(ROOT/path) == digest(ROOT/"phases/phase4/backup"/Path(path).name), path)
     require(len(CATALOG) == 50, "Expected 50 project guides")
     for name in ("Denim_01","Lace_00","Satin_09","Velvet_00"):
         require((ROOT/f"visual_pilot/{name}.jpg").is_file(), name)
     for name in ("index.html","auth.html","auth.js","auth.css","studio.js","studio.css",
                  "projects-a.png","projects-b.png","tailwind.js"):
         require((ROOT/"web"/name).stat().st_size > 0, name)
-    stress = json.loads((ROOT/"phase3/validation_stress.json").read_text())
-    require(digest(ROOT/"phase2/clip_lora_v4/unfreeze_last2_best.pt") == stress["checkpoint"], "Wrong v4 weights")
-    require(digest(ROOT/"phase1/validation.csv") == stress["split_sha256"], "Validation split changed")
-    require(digest(ROOT/"phase1/manifest.csv") == (ROOT/"phase1/manifest.sha256").read_text().split()[0], "Manifest changed")
-    results = json.loads((ROOT/"phase3/paired_metrics.json").read_text())
+    stress = json.loads((ROOT/"phases/phase3/validation_stress.json").read_text())
+    require(digest(ROOT/"phases/phase2/clip_lora_v4/unfreeze_last2_best.pt") == stress["checkpoint"], "Wrong v4 weights")
+    require(digest(ROOT/"phases/phase1/validation.csv") == stress["split_sha256"], "Validation split changed")
+    require(digest(ROOT/"phases/phase1/manifest.csv") == (ROOT/"phases/phase1/manifest.sha256").read_text().split()[0], "Manifest changed")
+    results = json.loads((ROOT/"phases/phase3/paired_metrics.json").read_text())
     trial = results["holdout_49"]["predictions"]
     with (ROOT/"experiment/holdout_live.csv").open(encoding="utf-8-sig") as f:
         live = list(csv.DictReader(f))
@@ -49,7 +49,7 @@ def main():
     require(results["pilot_test_parity"]=={"supported_correct":"43/44","unsupported_fp":"2/16"}, "Pilot result changed")
     phone = results["kaggle_phone_parity"]
     require((phone["denim_correct"],phone["unsupported_fp"])==("18/20","0/24"), "Phone diagnostic changed")
-    with zipfile.ZipFile(ROOT/"phase5/Textile_Loop_AI_Pilot.pptx") as deck:
+    with zipfile.ZipFile(ROOT/"phases/phase5/Textile_Loop_AI_Pilot.pptx") as deck:
         require(deck.testzip() is None, "Damaged presentation")
         require(len(ET.fromstring(deck.read("ppt/presentation.xml")).findall(".//{*}sldId"))==15,"Slide count")
         for num in range(1,16):

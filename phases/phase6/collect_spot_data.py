@@ -18,8 +18,8 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "phase6"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "phases" / "phase6"
 DATA = OUT / "data"
 ARCHIVE = "https://data.mendeley.com/public-api/zip/6574nhzm8x/download/1"
 CD_OFFSET = 939581889

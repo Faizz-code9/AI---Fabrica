@@ -12,7 +12,7 @@ from pathlib import Path
 
 import requests
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 with socket.socket() as sock:
     sock.bind(("127.0.0.1", 0))
     PORT = sock.getsockname()[1]
@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as tmp:
     env.update(LOCALAPPDATA=str(Path(tmp)/"live"), LOOP_STAGE_DIR=tmp,
                LOOP_STAGE_PORT=str(PORT), HF_HUB_OFFLINE="1")
     proc = subprocess.Popen(
-        [sys.executable, "-u", str(ROOT / "phase4/staging_server.py")],
+        [sys.executable, "-u", str(ROOT / "phases/phase4/staging_server.py")],
         cwd=str(ROOT), env=env,
     )
     try:
@@ -73,7 +73,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
         # All 4 studio sample swatches
         for expected, fname in SAMPLES.items():
-            raw = (ROOT / "visual_pilot" / f"{fname}.jpg").read_bytes()
+            raw = (ROOT / "datasets/visual_pilot" / f"{fname}.jpg").read_bytes()
             r = s.post(f"{BASE}/scan", data=raw, timeout=90)
             assert r.status_code == 200, r.text
             d = r.json()
@@ -82,7 +82,7 @@ with tempfile.TemporaryDirectory() as tmp:
         print("PASS all 4 studio sample swatches recognized at rank 1")
 
         # Dark Velvet q10 rescue
-        dark_raw = (ROOT / "visual_pilot/Velvet_10.jpg").read_bytes()
+        dark_raw = (ROOT / "datasets/visual_pilot/Velvet_10.jpg").read_bytes()
         r = s.post(f"{BASE}/scan", data=dark_raw, timeout=30)
         assert r.status_code == 200 and r.json()["matches"][0] == "Velvet", r.text
         print("PASS dark Velvet rescued (q10):", r.json())
@@ -94,7 +94,7 @@ with tempfile.TemporaryDirectory() as tmp:
             ("cord_D2_cord211.jpg", None),
             ("canvas_D2_canvas311.jpg", None),
         ]:
-            raw = (ROOT / "phone_test/kaggle" / fname).read_bytes()
+            raw = (ROOT / "datasets/phone_test/kaggle" / fname).read_bytes()
             r = s.post(f"{BASE}/scan", data=raw, timeout=30)
             assert r.status_code == 200, r.text
             d = r.json()

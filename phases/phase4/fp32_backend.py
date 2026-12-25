@@ -13,8 +13,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 from PIL import Image, ImageOps
 
-ROOT = Path(__file__).resolve().parent.parent
-CKPT_PATH = ROOT / "phase2/clip_lora_v4/unfreeze_last2_best.pt"
+ROOT = Path(__file__).resolve().parents[2]
+CKPT_PATH = ROOT / "phases/phase2/clip_lora_v4/unfreeze_last2_best.pt"
 LABELS = ["Denim", "Lace", "Satin", "Velvet", "Other"]
 ACTIVE = ["Denim", "Lace", "Velvet", "Satin"]
 NEGATIVE = ["flower", "building", "food", "car", "animal", "landscape", "electronics", "paper", "wood", "metal"]
@@ -83,7 +83,7 @@ class StagingModel:
 
         # Optional Phase 6 bonus Clean-vs-Spot/Defect head (reuses same embedding, ~0 ms extra).
         self.defect_head = None
-        d_path = ROOT / "phase6" / "defect_head.npz"
+        d_path = ROOT / "phases" / "phase6" / "defect_head.npz"
         if d_path.exists():
             with np.load(d_path, allow_pickle=False) as df:
                 self.defect_head = (

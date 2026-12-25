@@ -28,8 +28,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score, classification_report, confusion_matrix, f1_score, roc_auc_score
 from torch.utils.data import DataLoader, Dataset
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "phase6"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "phases" / "phase6"
 CLIP_MEAN = np.array([0.48145466, 0.4578275, 0.40821073], dtype=np.float32)
 CLIP_STD = np.array([0.26862954, 0.26130258, 0.27577711], dtype=np.float32)
 SEED = 606
@@ -88,7 +88,7 @@ def load_encoder(device):
             return F.normalize(self.visual(x).float(), dim=-1)
 
     w = Wrap(visual)
-    ckpt = torch.load(ROOT / "phase2/clip_lora_v4/unfreeze_last2_best.pt", map_location="cpu", weights_only=False)
+    ckpt = torch.load(ROOT / "phases/phase2/clip_lora_v4/unfreeze_last2_best.pt", map_location="cpu", weights_only=False)
     w.load_state_dict(ckpt["state_dict"])
     return w.to(device).eval()
 
@@ -147,7 +147,7 @@ def main():
     print("Blank/flat crops (lap_var < 4.0):", dict(sorted(blank_ct.items())))
 
     # Also grab clean fabric pilot images for cross-dataset false-positive sanity check
-    pilot_clean = list(csv.DictReader((ROOT / "phase1/pilot_test.csv").open(encoding="utf-8-sig")))
+    pilot_clean = list(csv.DictReader((ROOT / "phases/phase1/pilot_test.csv").open(encoding="utf-8-sig")))
     pilot_paths = [ROOT / r["path"] for r in pilot_clean]
 
     cache_path = OUT / "defect_clip_feats.npz"

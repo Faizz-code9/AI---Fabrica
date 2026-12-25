@@ -1,11 +1,48 @@
 const $=id=>document.getElementById(id);
 const dialog=document.querySelector('dialog');
-let stream,photo,run=0,projects;
+let stream,photo,run=0,projects,detectTimer=null,detectBusy=false;
 let reviewSatin=false;
 const samples=['Denim','Satin','Velvet','Lace'];
 const icon=(path)=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
 const cameraIcon=icon('M3 6h4l2-3h6l2 3h4v15H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0');
-function stop(){stream?.getTracks().forEach(t=>t.stop());stream=null}
+function stop(){if(detectTimer){clearInterval(detectTimer);detectTimer=null}detectBusy=false;stream?.getTracks().forEach(t=>t.stop());stream=null}
+function drawBoxes(canvas,boxes,imgRect){
+  if(!canvas)return;
+  const rect=imgRect||canvas.getBoundingClientRect();
+  const cw=Math.max(1,Math.round(canvas.clientWidth||rect.width));
+  const ch=Math.max(1,Math.round(canvas.clientHeight||rect.height));
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=cw*dpr;canvas.height=ch*dpr;
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,cw,ch);
+  const ox=imgRect?imgRect.x:0,oy=imgRect?imgRect.y:0,iw=imgRect?imgRect.w:cw,ih=imgRect?imgRect.h:ch;
+  (boxes||[]).forEach(b=>{
+    const x=ox+b.x*iw,y=oy+b.y*ih,w=b.w*iw,h=b.h*ih;
+    ctx.fillStyle='rgba(217, 70, 42, 0.14)';
+    ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle='#e04f33';
+    ctx.lineWidth=2.5;
+    ctx.strokeRect(x,y,w,h);
+    // Crisp corner brackets
+    const k=Math.min(12,w*0.3,h*0.3);
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(x,y+k);ctx.lineTo(x,y);ctx.lineTo(x+k,y);
+    ctx.moveTo(x+w-k,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w,y+k);
+    ctx.moveTo(x,y+h-k);ctx.lineTo(x,y+h);ctx.lineTo(x+k,y+h);
+    ctx.moveTo(x+w-k,y+h);ctx.lineTo(x+w,y+h);ctx.lineTo(x+w,y+h-k);
+    ctx.stroke();
+    const tag=`${b.label||'spot'} ${Math.round(b.conf*100)}%`;
+    ctx.font='600 11px system-ui,sans-serif';
+    const tw=ctx.measureText(tag).width+10;
+    const ty=Math.max(0,y-18);
+    ctx.fillStyle='#c93b21';
+    ctx.fillRect(x,ty,tw,17);
+    ctx.fillStyle='#fff';
+    ctx.fillText(tag,x+5,ty+12);
+  });
+}
 window.addEventListener('pagehide',stop);
 function show(n,html){
   $('step').textContent='0'+n+' / 03';
@@ -35,8 +72,8 @@ function fail(message){home();$('error').className='warning';$('error').textCont
 async function camera(){
   const ticket=++run;
   show(1,`<h2>Frame your fabric</h2>
-    <p class="muted">Fill the square with one fabric. Keep seams and labels outside the frame.</p>
-    <div class="viewfinder"><video aria-label="Live fabric preview" autoplay playsinline muted></video></div>
+    <p class="muted">Fill the square with one fabric. Live spot boxes highlight stains automatically.</p>
+    <div class="viewfinder"><video aria-label="Live fabric preview" autoplay playsinline muted></video><canvas class="boxOverlay" id="liveBoxes"></canvas><span id="liveBadge">Scanning live…</span></div>
     <p id="cameraTip" role="status">Starting camera…</p>
     <button class="primary w-full mt-3" id="snap" disabled>Take photo</button>`+back);
   $('screen').scrollIntoView({block:'nearest'});
@@ -49,6 +86,35 @@ async function camera(){
     if(ticket!==run)return;
     $('cameraTip').textContent='Use even light and hold still until the texture looks sharp.';
     $('snap').disabled=false;
+    // Live YOLOv8n spot/stain detection overlay (~750 ms cadence, non-overlapping requests).
+    const probe=document.createElement('canvas');
+    const liveCanvas=$('liveBoxes');
+    const liveBadge=$('liveBadge');
+    const tickDetect=()=>{
+      if(ticket!==run||!stream||detectBusy||!video.videoWidth)return;
+      const vw=video.videoWidth,vh=video.videoHeight,side=Math.min(vw,vh);
+      if(side<150)return;
+      detectBusy=true;
+      probe.width=probe.height=Math.min(side,640);
+      probe.getContext('2d').drawImage(video,(vw-side)/2,(vh-side)/2,side,side,0,0,probe.width,probe.height);
+      probe.toBlob(async blob=>{
+        if(!blob||ticket!==run){detectBusy=false;return}
+        try{
+          const res=await fetch('/detect',{method:'POST',body:blob});
+          if(ticket!==run||!res.ok)return;
+          const out=await res.json();
+          if(!out.enabled){if(liveBadge)liveBadge.hidden=true;return}
+          drawBoxes(liveCanvas,out.boxes);
+          if(liveBadge){
+            const n=out.boxes.length;
+            liveBadge.className=n?'spot':'';
+            liveBadge.textContent=n?`${n} spot${n>1?'s':''} detected`:'No spots seen';
+          }
+        }catch{}finally{detectBusy=false}
+      },'image/jpeg',.82);
+    };
+    detectTimer=setInterval(tickDetect,750);
+    setTimeout(tickDetect,250);
     $('snap').onclick=()=>{
       const w=video.videoWidth,h=video.videoHeight,side=Math.min(w,h);
       if(side<150)return fail('Camera resolution is too low. Choose a higher-resolution photo.');
@@ -77,10 +143,11 @@ async function scan(blob){
     const data=await response.json();
     if(ticket!==run)return;
     if(!response.ok)return fail(data.detail);
-    details(data.matches,data.warning,'',[],data.defect?.flagged?1:0,data.scores||{},data.defect||null); refreshDashboard();
+    const hasBoxes=(data.boxes||[]).length>0;
+    details(data.matches,data.warning,'',[],(hasBoxes||data.defect?.flagged)?1:0,data.scores||{},data.defect||null,data.boxes||[]); refreshDashboard();
   }catch{if(ticket===run)fail('Scan unavailable. Retry or select your fabric manually.')}
 }
-function details(matches,warning,chosen='',size=[],condition=0,scores={},defect=null){
+function details(matches,warning,chosen='',size=[],condition=0,scores={},defect=null,boxes=[]){
   if(warning==='Possible non-fabric photo')warning='We could not isolate a fabric texture. Fill the frame with one fabric';
   if(warning==='Possible unsupported fabric')warning='No clear match among denim, lace, satin and velvet';
 
@@ -92,10 +159,13 @@ function details(matches,warning,chosen='',size=[],condition=0,scores={},defect=
     }
     return `${i+1} · ${m}`;
   };
-  const defectBanner=defect?.flagged?'<aside id="defectCheck" class="warning"><strong>Possible spot or stain detected ('+Math.round(defect.score*100)+'%).</strong> Inspect the fabric before measuring — you can change Condition below.</aside>':'';
+  const nBoxes=(boxes||[]).length;
+  const defectBanner=nBoxes
+    ?'<aside id="defectCheck" class="warning"><strong>'+nBoxes+' possible spot'+(nBoxes>1?'s':'')+' / stain'+(nBoxes>1?'s':'')+' highlighted.</strong> Measure only undamaged areas — you can change Condition below.</aside>'
+    :(defect?.flagged?'<aside id="defectCheck" class="warning"><strong>Possible spot or stain detected ('+Math.round(defect.score*100)+'%).</strong> Inspect the fabric before measuring — you can change Condition below.</aside>':'');
   stop();
   show(2,`<h2>Check your fabric</h2>
-  ${photo?'<img class="rounded-xl w-full h-28 object-cover mb-3" alt="Selected fabric" src="'+photo+'">':''}
+  ${photo?'<div class="scanPreviewWrap"><img id="previewImg" alt="Selected fabric" src="'+photo+'"><canvas class="boxOverlay" id="scanBoxes"></canvas></div>':''}
   ${defectBanner}
   ${reviewSatin && matches[0]==='Satin'?'<aside id="satinCheck" class="warning"><strong>Check the fabric in the light.</strong> Satin often has a smooth, glossy face. If the piece is sheer and slightly grainy, it may be chiffon. <button type="button" class="link" id="chooseChiffon">Select Chiffon</button> or <button type="button" class="link" id="retry">try a sharper photo</button>.</aside>':''}
   ${warning?'<p class="warning"><span id="scanWarning"></span> Choose manually or <button class="link" id="retry">try another photo</button>.</p>':''}
@@ -106,6 +176,18 @@ function details(matches,warning,chosen='',size=[],condition=0,scores={},defect=
   <div class="grid grid-cols-2 gap-4" id="dimensions">${['Width','Height'].map((s,i)=>'<label>'+s+' (cm)<input type="number" id="d'+i+'" min="0.1" max="10000" step="0.1" required value="'+(size[i]||'')+'"></label>').join('')}</div>
   <button class="primary w-full mt-5" id="find">Find a project →</button></form>${back}`);
   if($('scanWarning')) $('scanWarning').textContent=warning.replace(/[.]+$/,'')+'.';
+  if(nBoxes&&$('previewImg')&&$('scanBoxes')){
+    const paint=()=>{
+      const img=$('previewImg'),cvs=$('scanBoxes');
+      if(!img||!cvs||!img.naturalWidth)return;
+      const cw=cvs.clientWidth,ch=cvs.clientHeight;
+      const ir=img.naturalWidth/img.naturalHeight,cr=cw/Math.max(1,ch);
+      let iw=cw,ih=ch,ox=0,oy=0;
+      if(ir>cr){ih=cw/ir;oy=(ch-ih)/2}else{iw=ch*ir;ox=(cw-iw)/2}
+      drawBoxes(cvs,boxes,{x:ox,y:oy,w:iw,h:ih});
+    };
+    if($('previewImg').complete)paint(); else $('previewImg').onload=paint;
+  }
   if($('retry')) $('retry').onclick=home;
   if($('chooseChiffon')) $('chooseChiffon').onclick=()=>{
     $('fabric').value='Chiffon';
@@ -160,7 +242,7 @@ function details(matches,warning,chosen='',size=[],condition=0,scores={},defect=
       if(await refreshDashboard('/feedback',{label:choice,value:b.dataset.vote==='yes'}))panel.textContent='Thanks for your feedback.';
       else panel.querySelectorAll('button').forEach(btn=>btn.disabled=false);
     });
-    $('edit').onclick=()=>details(matches,warning,label,[w,h],savedCondition,scores,defect);
+    $('edit').onclick=()=>details(matches,warning,label,[w,h],savedCondition,scores,defect,boxes);
   };
 }
 const styleOf=key=>key.split(':')[0];

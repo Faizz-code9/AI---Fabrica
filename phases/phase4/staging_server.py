@@ -1,28 +1,30 @@
 """Isolated Phase 4 staging server on http://127.0.0.1:8766/ using unfreeze_last2_best.pt (fp32 + q10).
 Does NOT modify live server.py (8765), screening.py, or experiment/clip_head.npz.
 Run in conda env 'aifabric':
-    C:\\Users\\acer\\miniconda3\\envs\\aifabric\\python.exe phase4/staging_server.py
+    C:\\Users\\acer\\miniconda3\\envs\\aifabric\\python.exe phases/phase4/staging_server.py
 """
 import os
 import sys
+from io import BytesIO
+import time
 from threading import Lock
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
-from PIL import Image
+from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 # Isolate staging accounts DB completely from live user accounts.
-staging_data = Path(os.environ.get("LOOP_STAGE_DIR", ROOT / "phase4" / "staging_data"))
+staging_data = Path(os.environ.get("LOOP_STAGE_DIR", ROOT / "phases" / "phase4" / "staging_data"))
 
 import accounts  # noqa: E402
 from catalog import CATALOG as PROJECTS  # noqa: E402
-from phase4.fp32_backend import StagingModel  # noqa: E402
+from phases.phase4.fp32_backend import StagingModel  # noqa: E402
 
 SAMPLES = {"Denim": "Denim_01", "Satin": "Satin_09", "Velvet": "Velvet_00", "Lace": "Lace_00"}
 STATIC = {"projects-a.png", "projects-b.png", "tailwind.js", "tailwind-license.txt", "studio.js", "studio.css", "auth.js", "auth.css"}
@@ -53,6 +55,10 @@ async def local_only(request: Request, call_next):
 
 _model = None
 _load_lock = Lock()
+_yolo = None
+_yolo_lock = Lock()
+YOLO_PATH = ROOT / "phases" / "phase6" / "yolo_best.pt"
+YOLO_CONF = 0.35
 
 
 def model() -> StagingModel:
@@ -63,9 +69,57 @@ def model() -> StagingModel:
         return _model
 
 
+def yolo_detector():
+    global _yolo
+    with _yolo_lock:
+        if _yolo is None and YOLO_PATH.exists():
+            from ultralytics import YOLO
+            _yolo = YOLO(str(YOLO_PATH))
+        return _yolo
+
+
+def detect_bytes(raw: bytes, conf: float = YOLO_CONF) -> dict:
+    det = yolo_detector()
+    if det is None:
+        return {"boxes": [], "enabled": False, "inference_ms": 0.0}
+    with Image.open(BytesIO(raw)) as im:
+        if im.format not in ("JPEG", "MPO", "PNG", "WEBP") or im.width * im.height > 24_000_000:
+            raise ValueError("Choose a JPEG, PNG or WebP under 24 megapixels.")
+        rgb = ImageOps.exif_transpose(im).convert("RGB")
+    w, h = rgb.size
+    t0 = time.perf_counter()
+    with _yolo_lock:
+        res = det.predict(rgb, imgsz=640, conf=conf, iou=0.45, device="cpu", verbose=False)[0]
+    ms = round((time.perf_counter() - t0) * 1000.0, 1)
+    boxes = []
+    if res.boxes is not None and len(res.boxes):
+        xyxy = res.boxes.xyxy.cpu().numpy()
+        confs = res.boxes.conf.cpu().numpy()
+        for (x1, y1, x2, y2), c in zip(xyxy, confs):
+            bx, by = max(0.0, x1 / w), max(0.0, y1 / h)
+            bw, bh = min(1.0 - bx, (x2 - x1) / w), min(1.0 - by, (y2 - y1) / h)
+            if bw > 0.005 and bh > 0.005:
+                boxes.append({
+                    "x": round(float(bx), 4),
+                    "y": round(float(by), 4),
+                    "w": round(float(bw), 4),
+                    "h": round(float(bh), 4),
+                    "conf": round(float(c), 3),
+                    "label": "spot",
+                })
+    boxes.sort(key=lambda b: b["conf"], reverse=True)
+    return {"boxes": boxes[:12], "enabled": True, "inference_ms": ms}
+
+
 @app.get("/health")
 def health():
-    return {"status": "ok", "model": "unfreeze_last2_best.pt", "precision": "fp32", "dark_thresh": 10.0}
+    return {
+        "status": "ok",
+        "model": "unfreeze_last2_best.pt",
+        "precision": "fp32",
+        "dark_thresh": 10.0,
+        "spot_detector": YOLO_PATH.exists(),
+    }
 
 
 @app.get("/")
@@ -87,7 +141,7 @@ def studio(request: Request):
 def sample(label: str):
     if label not in SAMPLES:
         raise HTTPException(404)
-    return FileResponse(ROOT / "visual_pilot" / (SAMPLES[label] + ".jpg"))
+    return FileResponse(ROOT / "datasets" / "visual_pilot" / (SAMPLES[label] + ".jpg"))
 
 
 @app.get("/projects", dependencies=[Depends(accounts.required)])
@@ -102,7 +156,30 @@ def analyze(raw: bytes) -> dict:
         raise HTTPException(503, "Scanner unavailable. Choose your fabric manually or retry later.") from exc
     try:
         out = backend.analyze_bytes(raw)
-        return {"matches": out["matches"], "warning": out["warning"], "scores": out.get("scores", {}), "defect": out.get("defect")}
+        run_det = (not out["warning"]) or out["warning"] == "Possible unsupported fabric"
+        det = detect_bytes(raw) if run_det else {"boxes": [], "enabled": YOLO_PATH.exists(), "inference_ms": 0.0}
+        return {
+            "matches": out["matches"],
+            "warning": out["warning"],
+            "scores": out.get("scores", {}),
+            "defect": out.get("defect"),
+            "boxes": det["boxes"],
+        }
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    except (OSError, SyntaxError, Image.DecompressionBombError):
+        raise HTTPException(422, "Could not read that photo. Try another file.")
+
+
+@app.post("/detect")
+async def detect(request: Request, uid: int = Depends(accounts.required)):
+    data = bytearray()
+    async for chunk in request.stream():
+        if len(data) + len(chunk) > 10 * 1024 * 1024:
+            raise HTTPException(413, "Choose a photo under 10 MB.")
+        data.extend(chunk)
+    try:
+        return await run_in_threadpool(detect_bytes, bytes(data))
     except ValueError as e:
         raise HTTPException(422, str(e))
     except (OSError, SyntaxError, Image.DecompressionBombError):

@@ -26,46 +26,47 @@ experiment/keras/
 experiment/clip/
 experiment/mobile/
 experiment/efficient/
-phase2/features/
-expanded/vectors/
+phases/phase2/features/
+datasets/expanded/vectors/
 
 # External image datasets (do NOT redistribute unknown/unverified/SA raw copies;
 # credits, manifests, SHA-256 hashes, and fetch scripts remain tracked)
-phone_test/kaggle/*.jpg
-phone_test/kaggle/*.png
-phone_test/mendeley/*.jpg
-phone_test/mendeley/*.png
-texture_check/*.jpg
-texture_check/*.png
-evaluation/*.jpg
-holdout/*.jpg
+datasets/phone_test/kaggle/*.jpg
+datasets/phone_test/kaggle/*.png
+datasets/phone_test/mendeley/*.jpg
+datasets/phone_test/mendeley/*.png
+datasets/texture_check/*.jpg
+datasets/texture_check/*.png
+datasets/evaluation/*.jpg
+datasets/holdout/*.jpg
+datasets/visual_pilot/
 visual_pilot/*.jpg
-expanded/*.jpg
-phase1/fabnet/*.jpg
-phase1/open/*.jpg
-phase1/met/*.jpg
-phase1/textileclass/*.jpg
-phase1/wikimedia/*.jpg
-phase1/wikimedia/*.png
-phase1/wikimedia_t2/*.jpg
-phase1/wikimedia_t2/*.png
-phase1/tc7_other/*.jpg
-phase1/tc7_other/*.png
+datasets/expanded/*.jpg
+phases/phase1/fabnet/*.jpg
+phases/phase1/open/*.jpg
+phases/phase1/met/*.jpg
+phases/phase1/textileclass/*.jpg
+phases/phase1/wikimedia/*.jpg
+phases/phase1/wikimedia/*.png
+phases/phase1/wikimedia_t2/*.jpg
+phases/phase1/wikimedia_t2/*.png
+phases/phase1/tc7_other/*.jpg
+phases/phase1/tc7_other/*.png
 
 # Generated visual review sheets (reproducible via make_review_sheets.py)
-phase1/wm_sheets/
-phase1/wm_sheets_t2/
-phase1/tc7_other_sheets/
-phase1/review-*.png
-phase1/review-*.html
+phases/phase1/wm_sheets/
+phases/phase1/wm_sheets_t2/
+phases/phase1/tc7_other_sheets/
+phases/phase1/review-*.png
+phases/phase1/review-*.html
 
-phase4/staging_data/
-phase1/v5_review/*.jpg
-phase3/phone_review/*.jpg
-phase3/phone_review/**/*.json
-!phase3/phone_review/shortlist.json
-phase3/phone_review/batch2/*.jpg
-!phase3/phone_review/batch2/shortlist.json
+phases/phase4/staging_data/
+phases/phase1/v5_review/*.jpg
+phases/phase3/phone_review/*.jpg
+phases/phase3/phone_review/**/*.json
+!phases/phase3/phone_review/shortlist.json
+phases/phase3/phone_review/batch2/*.jpg
+!phases/phase3/phone_review/batch2/shortlist.json
 
 # Temporary UI screenshots (local checks only)
 docs/screenshots/*.png
@@ -75,7 +76,20 @@ project-mobile.png
 registration.png
 signin-mobile.png
 
+# Curated local demo showcase images (README.md stays tracked; raw images ignored)
+demo/*.jpg
+demo/*.png
+demo/*.jpeg
+demo/*.webp
+
 # Phase 6 raw paired crops & feature cache
-phase6/data/
-phase6/spot_preview.jpg
-phase6/defect_clip_feats.npz
+phases/phase6/data/
+phases/phase6/yolo_data/
+phases/phase6/fabrid_data/
+phases/phase6/yolo_runs/
+phases/phase6/yolov8n.pt
+yolo26n.pt
+phases/phase6/spot_preview.jpg
+phases/phase6/yolo_gt_check.jpg
+phases/phase6/fabrid_gt_check.jpg
+phases/phase6/defect_clip_feats.npz

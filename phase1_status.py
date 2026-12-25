@@ -3,7 +3,7 @@ from collections import Counter,defaultdict
 import csv,hashlib,sys
 from pathlib import Path
 root=Path(__file__).resolve().parent
-base=root/'phase1'
+base=root/'phases'/'phase1'
 def rows(name):
     with (base/name).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 def check(ok,msg):
@@ -19,8 +19,13 @@ labels=['Denim','Lace','Satin','Velvet','Other']
 parts=['train','validation','pilot_test']
 pilot=[r for r in all_rows if r['split'] in parts]
 check(len({r['path'] for r in all_rows})==len(all_rows),'Repeated file paths')
+def resolve_path(rel):
+    rel_n=rel.replace('\\','/')
+    for cand in (root/rel_n, root/'phases'/rel_n, root/'datasets'/rel_n):
+        if cand.is_file():return cand
+    return root/rel_n
 for r in all_rows:
-    p=root/r['path']
+    p=resolve_path(r['path'])
     check(p.is_file(),r['path'])
     if '--full' in sys.argv:check(digest(p)==r['sha256'],r['path'])
     check(r['source'] in sources,'Missing source')
@@ -53,4 +58,4 @@ q_warn=sum(bool(r['app_quality_warning']) for r in pilot)
 print(f'Preprocessing flags in pilot: non_RGB={non_rgb}, exif_orient!=1={non_ori1}, aspect>2.2={ar_hi}, app_quality_warning={q_warn}')
 print('File hashes verified.' if '--full' in sys.argv else 'For content integrity add --full.')
 print('P1.1, P1.3-P1.6: complete (limited pilot v4). P1.2: expanded with Wikimedia EXIF subset; below full scale targets.')
-print('Read IMPLEMENTATION_PLAN.md and phase1/DATASET_CARD.md before training.')
+print('Read IMPLEMENTATION_PLAN.md and phases/phase1/DATASET_CARD.md before training.')
