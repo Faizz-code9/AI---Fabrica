@@ -92,4 +92,5 @@ yolo26n.pt
 phases/phase6/spot_preview.jpg
 phases/phase6/yolo_gt_check.jpg
 phases/phase6/fabrid_gt_check.jpg
+phases/phase6/fabrid_demo_preds.jpg
 phases/phase6/defect_clip_feats.npz

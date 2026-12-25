@@ -57,8 +57,11 @@ _model = None
 _load_lock = Lock()
 _yolo = None
 _yolo_lock = Lock()
-YOLO_PATH = ROOT / "phases" / "phase6" / "yolo_best.pt"
+YOLO_PATH = ROOT / "phases" / "phase6" / "fabrid_yolo_best.pt"
 YOLO_CONF = 0.35
+# Ship only the two reliable FabriD classes (hole mAP50=0.515, stain mAP50=0.470);
+# exclude weaker needle mark (0.233) & missing yarn (0.111) to avoid false alarms on weave lines.
+YOLO_CLASSES = [1, 3]
 
 
 def model() -> StagingModel:
@@ -89,13 +92,15 @@ def detect_bytes(raw: bytes, conf: float = YOLO_CONF) -> dict:
     w, h = rgb.size
     t0 = time.perf_counter()
     with _yolo_lock:
-        res = det.predict(rgb, imgsz=640, conf=conf, iou=0.45, device="cpu", verbose=False)[0]
+        res = det.predict(rgb, imgsz=640, conf=conf, iou=0.45, classes=YOLO_CLASSES, device="cpu", verbose=False)[0]
     ms = round((time.perf_counter() - t0) * 1000.0, 1)
     boxes = []
     if res.boxes is not None and len(res.boxes):
         xyxy = res.boxes.xyxy.cpu().numpy()
         confs = res.boxes.conf.cpu().numpy()
-        for (x1, y1, x2, y2), c in zip(xyxy, confs):
+        clss = res.boxes.cls.cpu().numpy() if res.boxes.cls is not None else [0] * len(confs)
+        names = res.names or {}
+        for (x1, y1, x2, y2), c, cid in zip(xyxy, confs, clss):
             bx, by = max(0.0, x1 / w), max(0.0, y1 / h)
             bw, bh = min(1.0 - bx, (x2 - x1) / w), min(1.0 - by, (y2 - y1) / h)
             if bw > 0.005 and bh > 0.005:
@@ -105,7 +110,7 @@ def detect_bytes(raw: bytes, conf: float = YOLO_CONF) -> dict:
                     "w": round(float(bw), 4),
                     "h": round(float(bh), 4),
                     "conf": round(float(c), 3),
-                    "label": "spot",
+                    "label": str(names.get(int(cid), "defect")),
                 })
     boxes.sort(key=lambda b: b["conf"], reverse=True)
     return {"boxes": boxes[:12], "enabled": True, "inference_ms": ms}

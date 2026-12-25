@@ -1,0 +1,136 @@
+{
+  "model": "YOLOv8n (4-class FabriD v5: needle mark, hole, missing yarn, stain)",
+  "weights": "phases/phase6/fabrid_yolo_best.pt",
+  "size_mb": 5.94,
+  "val": {
+    "precision": 0.478,
+    "recall": 0.3741,
+    "mAP50": 0.3795,
+    "mAP50_95": 0.1818
+  },
+  "test": {
+    "precision": 0.4157,
+    "recall": 0.3711,
+    "mAP50": 0.3323,
+    "mAP50_95": 0.1498
+  },
+  "test_per_class": {
+    "needle mark": {
+      "precision": 0.4578,
+      "recall": 0.2793,
+      "mAP50": 0.2325,
+      "mAP50_95": 0.0714
+    },
+    "hole": {
+      "precision": 0.49,
+      "recall": 0.5203,
+      "mAP50": 0.5154,
+      "mAP50_95": 0.215
+    },
+    "missing yarn": {
+      "precision": 0.2096,
+      "recall": 0.2121,
+      "mAP50": 0.111,
+      "mAP50_95": 0.034
+    },
+    "stain": {
+      "precision": 0.5052,
+      "recall": 0.4726,
+      "mAP50": 0.4704,
+      "mAP50_95": 0.279
+    }
+  },
+  "fp_sweep": {
+    "0.25": {
+      "swatches_fp": "0/4",
+      "swatch_hits": [],
+      "pilot_sample_fp": "0/15"
+    },
+    "0.3": {
+      "swatches_fp": "0/4",
+      "swatch_hits": [],
+      "pilot_sample_fp": "0/15"
+    },
+    "0.35": {
+      "swatches_fp": "0/4",
+      "swatch_hits": [],
+      "pilot_sample_fp": "0/15"
+    },
+    "0.45": {
+      "swatches_fp": "0/4",
+      "swatch_hits": [],
+      "pilot_sample_fp": "0/15"
+    },
+    "0.5": {
+      "swatches_fp": "0/4",
+      "swatch_hits": [],
+      "pilot_sample_fp": "0/15"
+    }
+  },
+  "demo_checks_at_0.25": {
+    "01_denim_swatch.jpg": [],
+    "02_lace_swatch.jpg": [],
+    "03_satin_swatch.jpg": [],
+    "04_velvet_swatch.jpg": [],
+    "09_defect_stain_flagged.jpg": [
+      {
+        "label": "needle mark",
+        "conf": 0.451
+      },
+      {
+        "label": "needle mark",
+        "conf": 0.348
+      },
+      {
+        "label": "needle mark",
+        "conf": 0.347
+      },
+      {
+        "label": "needle mark",
+        "conf": 0.339
+      },
+      {
+        "label": "needle mark",
+        "conf": 0.327
+      },
+      {
+        "label": "needle mark",
+        "conf": 0.31
+      },
+      {
+        "label": "needle mark",
+        "conf": 0.251
+      }
+    ],
+    "10_defect_hole.jpg": [
+      {
+        "label": "hole",
+        "conf": 0.82
+      }
+    ],
+    "11_defect_stain.jpg": [
+      {
+        "label": "stain",
+        "conf": 0.909
+      },
+      {
+        "label": "stain",
+        "conf": 0.891
+      },
+      {
+        "label": "stain",
+        "conf": 0.878
+      },
+      {
+        "label": "stain",
+        "conf": 0.652
+      }
+    ],
+    "12_defect_missing_yarn.jpg": [],
+    "13_defect_needle_mark.jpg": []
+  },
+  "cpu_latency_ms": {
+    "median": 118.1,
+    "p95": 129.6
+  }
+}

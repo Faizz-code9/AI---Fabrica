@@ -135,19 +135,45 @@ def main():
             except Exception as exc:
                 return st, None, None, exc
 
-        saved = 0
+        # Resume support: preserve existing downloaded files matching *_<base_stem>.jpg
+        existing_by_base = {}
+        for p in (OUT / "images" / dst_sp).glob("*.jpg"):
+            if p.name.startswith("cleanbg_") or p.stat().st_size == 0:
+                continue
+            parts = p.stem.split("_", 1)
+            if len(parts) == 2 and parts[0].isdigit():
+                lp = OUT / "labels" / dst_sp / f"{p.stem}.txt"
+                if lp.exists():
+                    existing_by_base[parts[1]] = (p, lp)
+        next_idx = 0
+        for p, lp in existing_by_base.values():
+            idx = int(p.stem.split("_", 1)[0])
+            if idx >= next_idx:
+                next_idx = idx + 1
+            txt = lp.read_text(encoding="utf-8", errors="ignore").strip()
+            if not txt:
+                empty_counts[dst_sp] += 1
+            else:
+                for ln in txt.splitlines():
+                    ps = ln.split()
+                    if ps:
+                        cls_counts[(dst_sp, int(ps[0]))] += 1
+        todo = [st for st in stems if base_stem(st) not in existing_by_base]
+        saved = len(existing_by_base)
+        if saved:
+            print(f"  resuming: {saved} already saved, {len(todo)} remaining", flush=True)
         failed = 0
-        with ThreadPoolExecutor(12) as pool:
-            for st, img_b, lbl_b, err in pool.map(fetch_one, stems):
+        with ThreadPoolExecutor(10) as pool:
+            for st, img_b, lbl_b, err in pool.map(fetch_one, todo):
                 if err is not None:
                     failed += 1
                     if failed <= 5:
                         print(f"  WARN {st}: {err}", flush=True)
                     continue
                 try:
-                    # Skip if already present with exact size? We just overwrite cleanly on first run.
                     bbox_txt, cids = poly_to_bbox_txt(lbl_b)
-                    out_stem = f"{saved:04d}_{base_stem(st)}"
+                    out_stem = f"{next_idx:04d}_{base_stem(st)}"
+                    next_idx += 1
                     (OUT / "images" / dst_sp / f"{out_stem}.jpg").write_bytes(img_b)
                     (OUT / "labels" / dst_sp / f"{out_stem}.txt").write_text(bbox_txt, encoding="utf-8")
                     if not cids:

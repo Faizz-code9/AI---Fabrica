@@ -32,6 +32,48 @@
 
 ## Reproduce
 ```powershell
-python phase6/collect_spot_data.py
-C:\Users\acer\miniconda3\envs\aifabric\python.exe phase6/train_defect.py
+python phases/phase6/collect_spot_data.py
+C:\Users\acer\miniconda3\envs\aifabric\python.exe phases/phase6/train_defect.py
+```
+
+---
+
+## Phase 6.2 — Live-Camera & Uploaded-Photo Defect Bounding Boxes (`YOLOv8n`)
+
+**Status:** Complete & integrated on staging server (`phases/phase4/staging_server.py`, port `8766`). Live baseline (`server.py`, port `8765`) remains untouched.
+
+### Attempt 1 (Rejected): `FabricSpotDefect v1` (single-class `spot`)
+- Trained `YOLOv8n` (`31` ep, RTX 2050) on `235` train / `70` val / `70` test images from `Augmented/YOLOv8/` + clean negatives.
+- **Result:** `val mAP50 = 0.052`, `test mAP50 = 0.033` (`P = 0.123`, `R = 0.050`).
+- **Root cause (visual QA):** Heavy synthetic salt-and-pepper noise, black rotated borders, tiny faint boxes (~17 px), and missed obvious marks. Weights retired (`yolo_spot_v1_rejected.pt`, gitignored).
+
+### Attempt 2 (Shipped): **FabriD v5** (`DOI 10.17632/vncdwps24r.5`, `CC BY 4.0`, unaugmented)
+- **Dataset (`phases/phase6/collect_fabrid_data.py`):** **3,246** unique images (`0` duplicate groups, `0` cross-split exact-byte overlaps): `train 2,276` (`2,216` FabriD + `60` Phase 1 v4 clean negatives), `val 495` (`475` + `20`), `test 475`. Polygon masks converted to tight axis-aligned YOLO bounding boxes.
+- **Training (`phases/phase6/train_fabrid_yolo.py`):** `YOLOv8n` (`5.94 MB`, `3.0M` params), `40` epochs, `imgsz=640`, `batch=8`, `amp=True`, `cos_lr=True` on **NVIDIA GeForce RTX 2050** (`~50 min`). Best at epoch 40.
+- **Warm CPU latency:** **`118.1 ms` median / `129.6 ms` p95** (`5.9 ms` GPU).
+
+| Split / Class | Precision | Recall | **`mAP50`** | `mAP50-95` |
+|---|---:|---:|---:|---:|
+| **`val` (all 4 classes)** | `47.8%` | `37.4%` | `0.380` | `0.182` |
+| **`test` (all 4 classes, 475 imgs)** | `41.6%` | `37.1%` | **`0.332`** | `0.150` |
+| `test` — **`hole` (shipped)** | **`49.0%`** | **`52.0%`** | **`0.515`** | `0.215` |
+| `test` — **`stain` (shipped)** | **`50.5%`** | **`47.3%`** | **`0.470`** | `0.279` |
+| `test` — `needle mark` *(filtered off)* | `45.8%` | `27.9%` | `0.233` | `0.071` |
+| `test` — `missing yarn` *(filtered off)* | `21.0%` | `21.2%` | `0.111` | `0.034` |
+
+### False-alarm & demo checks (`conf=0.35`, `YOLO_CLASSES=[1, 3]` = `hole`, `stain`)
+- **Clean studio swatches (`demo/01–04`):** **`0/4 (0.0%)` FP** even down to `conf=0.25`.
+- **Full clean `pilot_test` (`60` images):** **`0/60 (0.0%)` FP** at `conf=0.30` and `0.35`! *(All-4-classes had `2/60` `missing yarn` FPs on Denim twill at `0.30`, confirming `hole + stain` filtering is cleaner.)*
+- **`demo/10_defect_hole.jpg`:** tight box **`hole 82%`**.
+- **`demo/11_defect_stain.jpg`:** **3 tight boxes** **`stain 91% / 89% / 88%`**.
+- **`POST /detect` & `/scan`:** Verified end-to-end by `phases/phase4/test_staging.py` (`401`/`422`/`413` guards, live viewfinder `750 ms` polling, `object-fit: contain` overlay on Step `02 / 03`, auto-sets `Condition = Some damage` when boxes found).
+
+### Honest limitations
+- Only **`hole`** and **`stain`** are enabled in live UI (`needle mark` and `missing yarn` are intentionally filtered off until stronger training data is added).
+- `fabrid_yolo_best.pt`, `fabrid_data/`, and `yolo_runs/` are gitignored; scripts, `fabrid_yolo_metrics.json`, and this report are tracked.
+
+### Reproduce
+```powershell
+C:\Users\acer\miniconda3\envs\aifabric\python.exe phases/phase6/collect_fabrid_data.py
+C:\Users\acer\miniconda3\envs\aifabric\python.exe phases/phase6/train_fabrid_yolo.py
 ```

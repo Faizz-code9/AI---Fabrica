@@ -110,6 +110,20 @@ with tempfile.TemporaryDirectory() as tmp:
         assert s.post(f"{BASE}/scan", data=b"\x00" * (10 * 1024 * 1024 + 10)).status_code == 413
         print("PASS corrupt (422) and oversized (413) upload guards")
 
+        # Phase 6.2 /detect endpoint (hole + stain bounding boxes)
+        assert requests.post(f"{BASE}/detect", data=b"123", headers={"Origin": BASE}).status_code == 401
+        r_clean = s.post(f"{BASE}/detect", data=(ROOT / "demo/01_denim_swatch.jpg").read_bytes(), timeout=30)
+        assert r_clean.status_code == 200 and r_clean.json()["enabled"] and r_clean.json()["boxes"] == [], r_clean.text
+        r_hole = s.post(f"{BASE}/detect", data=(ROOT / "demo/10_defect_hole.jpg").read_bytes(), timeout=30)
+        assert r_hole.status_code == 200, r_hole.text
+        hb = r_hole.json()["boxes"]
+        assert hb and hb[0]["label"] == "hole" and 0 <= hb[0]["x"] <= 1 and 0 < hb[0]["w"] <= 1, hb
+        r_stain = s.post(f"{BASE}/detect", data=(ROOT / "demo/11_defect_stain.jpg").read_bytes(), timeout=30)
+        assert r_stain.status_code == 200 and any(b["label"] == "stain" for b in r_stain.json()["boxes"]), r_stain.text
+        assert s.post(f"{BASE}/detect", data=b"not an image").status_code == 422
+        assert s.post(f"{BASE}/detect", data=b"\x00" * (10 * 1024 * 1024 + 10)).status_code == 413
+        print(f"PASS /detect hole={hb[0]} stain_n={len(r_stain.json()['boxes'])} clean=0 guards=401/422/413")
+
         # Dashboard history (no image storage)
         dash = s.get(f"{BASE}/dashboard").json()
         assert dash["count"] == 9, dash["count"]

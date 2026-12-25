@@ -15,10 +15,10 @@ Curated, verified photos to upload during a live demo of **Textile Loop AI** (`h
 | `07_other_corduroy_reject.jpg` | Unsupported fabric safety check | Rejected (*No clear match*) → choose manually |
 | `08_other_fleece_reject.jpg` | Unsupported fabric safety check | Rejected (*No clear match*) → choose manually |
 | `09_defect_stain_flagged.jpg` | Phase 6.1 AI stain hint (`defect_head.npz`) | Amber warning (*~66%*) + `Condition → Some damage` |
-| `10_defect_hole.jpg` | FabriD real fabric hole sample | Visual hole example (for Phase 6.2 `YOLOv8n` box demo once trained) |
-| `11_defect_stain.jpg` | FabriD real fabric stain sample | Visual stain example (for Phase 6.2 `YOLOv8n` box demo once trained) |
-| `12_defect_missing_yarn.jpg` | FabriD missing yarn sample | Visual missing-yarn example (for Phase 6.2 `YOLOv8n` box demo once trained) |
-| `13_defect_needle_mark.jpg` | FabriD needle mark sample | Visual needle-mark example (for Phase 6.2 `YOLOv8n` box demo once trained) |
+| `10_defect_hole.jpg` | Phase 6.2 `YOLOv8n` live bounding box | Red box **`hole 82%`** + amber warning + `Condition → Some damage` |
+| `11_defect_stain.jpg` | Phase 6.2 `YOLOv8n` live bounding boxes | Red boxes **`stain 91%` / `89%` / `88%` / `65%`** + `Condition → Some damage` |
+| `12_defect_missing_yarn.jpg` | FabriD missing yarn sample | Visual reference only *(class filtered off in live v2 — `mAP50=0.111`)* |
+| `13_defect_needle_mark.jpg` | FabriD needle mark sample | Visual reference only *(class filtered off in live v2 — `mAP50=0.233`)* |
 
 ## Quick tip
 - Start the staging server:

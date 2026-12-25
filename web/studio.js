@@ -72,7 +72,7 @@ function fail(message){home();$('error').className='warning';$('error').textCont
 async function camera(){
   const ticket=++run;
   show(1,`<h2>Frame your fabric</h2>
-    <p class="muted">Fill the square with one fabric. Live spot boxes highlight stains automatically.</p>
+    <p class="muted">Fill the square with one fabric. Live boxes highlight holes, stains & yarn flaws automatically.</p>
     <div class="viewfinder"><video aria-label="Live fabric preview" autoplay playsinline muted></video><canvas class="boxOverlay" id="liveBoxes"></canvas><span id="liveBadge">Scanning live…</span></div>
     <p id="cameraTip" role="status">Starting camera…</p>
     <button class="primary w-full mt-3" id="snap" disabled>Take photo</button>`+back);
@@ -108,7 +108,7 @@ async function camera(){
           if(liveBadge){
             const n=out.boxes.length;
             liveBadge.className=n?'spot':'';
-            liveBadge.textContent=n?`${n} spot${n>1?'s':''} detected`:'No spots seen';
+            liveBadge.textContent=n?`${n} defect${n>1?'s':''} detected`:'No defects seen';
           }
         }catch{}finally{detectBusy=false}
       },'image/jpeg',.82);
@@ -160,8 +160,9 @@ function details(matches,warning,chosen='',size=[],condition=0,scores={},defect=
     return `${i+1} · ${m}`;
   };
   const nBoxes=(boxes||[]).length;
+  const defectKinds=[...new Set((boxes||[]).map(b=>b.label).filter(Boolean))].join(', ');
   const defectBanner=nBoxes
-    ?'<aside id="defectCheck" class="warning"><strong>'+nBoxes+' possible spot'+(nBoxes>1?'s':'')+' / stain'+(nBoxes>1?'s':'')+' highlighted.</strong> Measure only undamaged areas — you can change Condition below.</aside>'
+    ?'<aside id="defectCheck" class="warning"><strong>'+nBoxes+' possible defect'+(nBoxes>1?'s':'')+' highlighted'+(defectKinds?' ('+defectKinds+')':'')+'.</strong> Measure only undamaged areas — you can change Condition below.</aside>'
     :(defect?.flagged?'<aside id="defectCheck" class="warning"><strong>Possible spot or stain detected ('+Math.round(defect.score*100)+'%).</strong> Inspect the fabric before measuring — you can change Condition below.</aside>':'');
   stop();
   show(2,`<h2>Check your fabric</h2>
